@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LMS PPLG - SMKS Kristen 2 Tomohon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -24,683 +24,612 @@
       --dark: #1A1A2E;
       --darker: #0F0F1A;
       --card: #16162A;
+      --card-hover: #1E1E38;
+      --border: rgba(255, 255, 255, 0.08);
       --light: #F8F9FD;
-      --gray: #A0A0B0;
-      --gray-dark: #6B6B7B;
+      --gray: #A0A0B8;
       --radius: 18px;
       --radius-sm: 12px;
-      --shadow: 0 10px 40px rgba(108, 99, 255, 0.2);
-      --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+      --shadow: 0 10px 40px rgba(108, 99, 255, 0.18);
     }
 
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--darker);
+      background: radial-gradient(circle at top right, #1D1B3A 0%, var(--darker) 55%);
       color: var(--light);
       min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.5;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
     }
 
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(108, 99, 255, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(255, 101, 132, 0.06) 0%, transparent 50%),
-        radial-gradient(circle at 50% 50%, rgba(0, 201, 167, 0.04) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-    @keyframes slideInRight { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
-    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    @keyframes glow { 0%, 100% { box-shadow: 0 0 20px rgba(108, 99, 255, 0.4); } 50% { box-shadow: 0 0 40px rgba(108, 99, 255, 0.8); } }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes confettiFall { 0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
-
-    .animate-in { animation: fadeInUp 0.6s ease forwards; }
     .hidden { display: none !important; }
 
+    /* STATUS BANNER */
+    .status-bar {
+      font-size: 13px;
+      text-align: center;
+      padding: 8px 16px;
+      background: rgba(255, 165, 2, 0.14);
+      border-bottom: 1px solid rgba(255, 165, 2, 0.3);
+      color: #FFD166;
+    }
+    .status-bar.online {
+      background: rgba(0, 201, 167, 0.12);
+      border-bottom-color: rgba(0, 201, 167, 0.25);
+      color: #6FFFE9;
+    }
+
+    /* HEADER */
     header {
-      background: rgba(26, 26, 46, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 16px 30px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(108, 99, 255, 0.15);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(15, 15, 26, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .logo { display: flex; align-items: center; gap: 14px; }
-    .logo-icon {
-      width: 52px; height: 52px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      border-radius: 14px;
+    .logo {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      font-weight: 900;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: grid;
+      place-items: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
       color: #fff;
-      box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
-      animation: pulse 3s infinite;
+      box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
     }
     .logo-text h1 {
       font-family: 'Poppins', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #fff, var(--primary-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-size: 18px;
+      line-height: 1.1;
     }
-    .logo-text span { font-size: 12px; color: var(--gray); font-weight: 400; display: block; margin-top: 2px; }
-    .header-right { display: flex; align-items: center; gap: 12px; }
-    .user-badge {
-      background: rgba(108, 99, 255, 0.15);
-      border: 1px solid rgba(108, 99, 255, 0.3);
-      padding: 8px 16px;
-      border-radius: 50px;
-      font-size: 13px;
-      color: var(--primary-light);
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dashboard { max-width: 1280px; margin: 0 auto; padding: 30px 20px 60px; position: relative; z-index: 1; }
-    .hero-card {
-      background: linear-gradient(135deg, rgba(108, 99, 255, 0.2) 0%, rgba(255, 101, 132, 0.12) 50%, rgba(0, 201, 167, 0.1) 100%);
-      border: 1px solid rgba(108, 99, 255, 0.25);
-      border-radius: 24px;
-      padding: 45px 40px;
-      margin-bottom: 30px;
-      position: relative;
-      overflow: hidden;
-      animation: fadeInUp 0.6s ease;
-    }
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      top: -100px; right: -100px;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(108, 99, 255, 0.3), transparent 70%);
-      border-radius: 50%;
-      animation: pulse 5s infinite;
-    }
-    .hero-card::after {
-      content: '';
-      position: absolute;
-      bottom: -80px; left: -80px;
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(255, 101, 132, 0.2), transparent 70%);
-      border-radius: 50%;
-    }
-    .hero-content { position: relative; z-index: 2; }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(0, 201, 167, 0.15);
-      border: 1px solid rgba(0, 201, 167, 0.4);
-      color: var(--accent);
-      padding: 6px 14px;
-      border-radius: 50px;
+    .logo-text span {
       font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 16px;
+      color: var(--gray);
     }
-    .hero-card h2 { font-family: 'Poppins', sans-serif; font-size: 34px; font-weight: 800; margin-bottom: 12px; line-height: 1.2; }
-    .hero-card h2 span {
-      background: linear-gradient(135deg, var(--primary-light), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-card p { color: var(--gray); font-size: 15px; max-width: 700px; line-height: 1.7; }
-    .hero-stats { display: flex; gap: 30px; margin-top: 25px; flex-wrap: wrap; position: relative; z-index: 2; }
-    .hero-stat { text-align: left; }
-    .hero-stat .val { font-size: 26px; font-weight: 800; color: var(--primary-light); font-family: 'Poppins', sans-serif; }
-    .hero-stat .lbl { font-size: 12px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
-
-    .section-title {
-      font-family: 'Poppins', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 18px;
+    .header-right {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
-    .section-title::before {
-      content: '';
-      width: 4px; height: 22px;
-      background: linear-gradient(180deg, var(--primary), var(--secondary));
-      border-radius: 4px;
-    }
-
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-bottom: 35px; }
-    .menu-card {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 20px;
-      padding: 28px 24px;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-      animation: fadeInUp 0.6s ease;
-    }
-    .menu-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s ease;
-    }
-    .menu-card:hover::before { transform: scaleX(1); }
-    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(108, 99, 255, 0.25); border-color: rgba(108, 99, 255, 0.3); }
-    .menu-card .icon-wrap {
-      width: 60px; height: 60px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      margin-bottom: 16px;
-      transition: transform 0.3s ease;
-    }
-    .menu-card:hover .icon-wrap { transform: scale(1.1) rotate(-5deg); }
-    .icon-quiz { background: rgba(108, 99, 255, 0.15); border: 1px solid rgba(108, 99, 255, 0.3); }
-    .icon-game { background: rgba(255, 101, 132, 0.15); border: 1px solid rgba(255, 101, 132, 0.3); }
-    .icon-board { background: rgba(0, 201, 167, 0.15); border: 1px solid rgba(0, 201, 167, 0.3); }
-    .icon-materi { background: rgba(255, 165, 2, 0.15); border: 1px solid rgba(255, 165, 2, 0.3); }
-
-    .menu-card h3 { font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 8px; }
-    .menu-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
-    .menu-card .tag {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 5px 12px;
-      border-radius: 50px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .tag-quiz { background: rgba(108, 99, 255, 0.18); color: var(--primary-light); }
-    .tag-game { background: rgba(255, 101, 132, 0.18); color: var(--secondary); }
-    .tag-board { background: rgba(0, 201, 167, 0.18); color: var(--accent); }
-    .tag-materi { background: rgba(255, 165, 2, 0.18); color: var(--warning); }
-
-    .announce-list { display: flex; flex-direction: column; gap: 12px; }
-    .announce-item {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-left: 4px solid var(--primary);
-      border-radius: 14px;
-      padding: 18px 22px;
-      transition: all 0.3s ease;
-    }
-    .announce-item:hover { background: rgba(108, 99, 255, 0.05); transform: translateX(4px); }
-    .announce-item .ann-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
-    .announce-item .ann-title { font-weight: 700; font-size: 15px; color: var(--light); }
-    .announce-item .ann-date {
-      font-size: 11px;
-      color: var(--gray);
-      background: rgba(255, 255, 255, 0.05);
-      padding: 3px 10px;
-      border-radius: 50px;
-      white-space: nowrap;
-    }
-    .announce-item .ann-content { font-size: 13px; color: var(--gray); line-height: 1.6; }
-
-    .materi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .materi-card {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      padding: 24px;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-    .materi-card:hover { transform: translateY(-4px); border-color: rgba(255, 165, 2, 0.3); box-shadow: 0 16px 40px rgba(255, 165, 2, 0.15); }
-    .materi-card .mat-cat {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--warning);
-      background: rgba(255, 165, 2, 0.15);
-      padding: 4px 10px;
-      border-radius: 50px;
-      margin-bottom: 12px;
-      align-self: flex-start;
-    }
-    .materi-card h4 { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-    .materi-card p { font-size: 13px; color: var(--gray); line-height: 1.6; flex: 1; }
-    .materi-card .mat-link { margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--primary-light); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-    .materi-card .mat-link:hover { color: var(--secondary); }
-
-    .quiz-container { max-width: 850px; margin: 0 auto; padding: 30px 20px 60px; position: relative; z-index: 1; }
-    .quiz-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
-    .quiz-topbar h2 { font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 800; }
-    .quiz-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .chip {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .user-badge, .admin-btn-top {
       padding: 8px 14px;
-      border-radius: 50px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      color: var(--gray);
-    }
-    .chip.timer-safe { background: rgba(0, 201, 167, 0.15); border-color: rgba(0, 201, 167, 0.3); color: var(--accent); }
-    .chip.timer-warning { background: rgba(255, 165, 2, 0.15); border-color: rgba(255, 165, 2, 0.3); color: var(--warning); }
-    .chip.timer-danger { background: rgba(255, 71, 87, 0.15); border-color: rgba(255, 71, 87, 0.3); color: var(--danger); animation: pulse 1s infinite; }
-
-    .progress-bar { width: 100%; height: 10px; background: rgba(255, 255, 255, 0.06); border-radius: 50px; margin-bottom: 26px; overflow: hidden; }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      border-radius: 50px;
-      transition: width 0.5s ease;
-      width: 0%;
-      box-shadow: 0 0 12px rgba(108, 99, 255, 0.6);
-    }
-
-    .question-card {
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid var(--border);
       background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 22px;
-      padding: 35px 30px;
-      margin-bottom: 22px;
-      animation: fadeInUp 0.5s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .question-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-    }
-    .question-number { font-size: 12px; font-weight: 700; color: var(--primary-light); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; }
-    .question-text { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 600; line-height: 1.5; margin-bottom: 28px; color: var(--light); }
-    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 650px) { .options-grid { grid-template-columns: 1fr; } }
-
-    .option-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 2px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 18px 20px;
       color: var(--light);
-      font-size: 15px;
-      font-family: 'Inter', sans-serif;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex;
-      align-items: center;
+    }
+    .user-badge:hover { border-color: var(--primary); background: var(--card-hover); }
+    .admin-btn-top {
+      background: rgba(108, 99, 255, 0.16);
+      border-color: rgba(108, 99, 255, 0.45);
+      color: #CFCBFF;
+    }
+    .admin-btn-top:hover { background: var(--primary); color: #fff; }
+
+    /* LAYOUT */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+      flex: 1;
+    }
+
+    /* HERO */
+    .hero-card {
+      background: linear-gradient(135deg, rgba(108, 99, 255, 0.22), rgba(255, 101, 132, 0.12)), var(--card);
+      border: 1px solid rgba(108, 99, 255, 0.3);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(108, 99, 255, 0.25);
+      color: #D8D5FF;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero-card h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(24px, 4vw, 34px);
+      margin-bottom: 10px;
+    }
+    .hero-card h2 span { color: var(--primary-light); }
+    .hero-card p { color: var(--gray); max-width: 720px; font-size: 15px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 14px;
-      line-height: 1.4;
+      margin-top: 24px;
     }
-    .option-btn:hover:not(.disabled) { background: rgba(108, 99, 255, 0.08); border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(108, 99, 255, 0.2); }
-    .option-btn .letter {
-      width: 36px; height: 36px;
-      border-radius: 10px;
-      background: rgba(108, 99, 255, 0.18);
+    .hero-stat {
+      background: rgba(15, 15, 26, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .hero-stat .val {
+      font-family: 'Poppins', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .hero-stat .lbl { font-size: 12px; color: var(--gray); }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      margin: 28px 0 16px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: var(--primary-light);
-      flex-shrink: 0;
-      transition: all 0.25s ease;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .option-btn.correct { background: rgba(0, 201, 167, 0.12); border-color: var(--accent); animation: pulse 0.5s ease; }
-    .option-btn.correct .letter { background: var(--accent); color: #fff; }
-    .option-btn.wrong { background: rgba(255, 71, 87, 0.12); border-color: var(--danger); animation: shake 0.4s ease; }
-    .option-btn.wrong .letter { background: var(--danger); color: #fff; }
-    .option-btn.disabled { cursor: not-allowed; opacity: 0.65; }
 
-    .quiz-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-
-    .btn {
-      padding: 14px 26px;
-      border-radius: 14px;
-      border: none;
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
+    /* MENU GRID */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 18px;
+    }
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
       cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      background: var(--card-hover);
+    }
+    .icon-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+    .icon-quiz { background: rgba(108, 99, 255, 0.2); }
+    .icon-game { background: rgba(255, 101, 132, 0.2); }
+    .icon-board { background: rgba(255, 215, 0, 0.18); }
+    .icon-materi { background: rgba(0, 201, 167, 0.2); }
+    .menu-card h3 { font-family: 'Poppins', sans-serif; font-size: 17px; }
+    .menu-card p { font-size: 13.5px; color: var(--gray); flex: 1; }
+    .tag {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.07);
+      color: #D8D8EC;
+    }
+
+    /* ANNOUNCEMENTS */
+    .announce-list { display: grid; gap: 12px; }
+    .announce-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+    .announce-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .announce-head h4 { font-size: 15px; }
+    .announce-date { font-size: 12px; color: var(--primary-light); font-weight: 600; }
+    .announce-item p { font-size: 13.5px; color: var(--gray); }
+
+    /* BUTTONS */
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      white-space: nowrap;
-    }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 6px 20px rgba(108, 99, 255, 0.35); }
-    .btn-primary:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(108, 99, 255, 0.5); }
-    .btn-secondary { background: rgba(255, 255, 255, 0.07); color: var(--light); border: 1px solid rgba(255, 255, 255, 0.1); }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
-    .btn-accent { background: linear-gradient(135deg, var(--accent), #00A88F); color: #fff; box-shadow: 0 6px 20px rgba(0, 201, 167, 0.35); }
-    .btn-accent:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 201, 167, 0.5); }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
-
-    .result-card {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 24px;
-      padding: 55px 40px;
-      text-align: center;
-      animation: fadeInUp 0.6s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .result-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top center, rgba(108, 99, 255, 0.12), transparent 60%);
-      pointer-events: none;
-    }
-    .result-emoji { font-size: 70px; margin-bottom: 10px; animation: bounce 2s infinite; display: block; }
-    .score-circle {
-      width: 180px; height: 180px;
-      border-radius: 50%;
-      margin: 0 auto 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: conic-gradient(var(--primary) 0deg, var(--secondary) var(--deg, 0deg), rgba(255,255,255,0.06) var(--deg, 0deg));
-      position: relative;
-      animation: glow 2s infinite;
-    }
-    .score-circle::before { content: ''; position: absolute; inset: 12px; border-radius: 50%; background: var(--card); }
-    .score-value {
-      position: relative;
-      font-size: 52px;
-      font-weight: 900;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, var(--primary-light), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1;
-    }
-    .score-label { position: relative; font-size: 13px; color: var(--gray); font-weight: 600; margin-top: 4px; }
-    .result-card h2 { font-family: 'Poppins', sans-serif; font-size: 30px; font-weight: 800; margin-bottom: 12px; position: relative; }
-    .result-card p { color: var(--gray); font-size: 15px; margin-bottom: 30px; position: relative; line-height: 1.6; }
-    .result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
-    .result-stats { display: flex; justify-content: center; gap: 25px; margin: 25px 0 30px; flex-wrap: wrap; position: relative; }
-    .result-stat {
-      text-align: center;
-      padding: 16px 22px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      min-width: 110px;
-    }
-    .result-stat .rs-val { font-size: 24px; font-weight: 800; font-family: 'Poppins', sans-serif; color: var(--primary-light); }
-    .result-stat .rs-lbl { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-top: 4px; }
-
-    .game-container { max-width: 780px; margin: 0 auto; padding: 30px 20px 60px; position: relative; z-index: 1; }
-    .game-topbar { text-align: center; margin-bottom: 20px; }
-    .game-topbar h2 { font-family: 'Poppins', sans-serif; font-size: 26px; font-weight: 800; margin-bottom: 6px; }
-    .game-topbar p { color: var(--gray); font-size: 14px; }
-    .game-ladder {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 22px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 16px;
-      padding: 14px;
-    }
-    .ladder-item {
-      display: flex;
-      align-items: center;
-      padding: 11px 16px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gray);
-      transition: all 0.3s ease;
-    }
-    .ladder-item.active {
-      background: linear-gradient(90deg, rgba(108, 99, 255, 0.25), rgba(108, 99, 255, 0.08));
-      border-color: var(--primary);
-      color: var(--light);
-      transform: scale(1.02);
-      box-shadow: 0 0 25px rgba(108, 99, 255, 0.3);
-    }
-    .ladder-item.completed { background: rgba(0, 201, 167, 0.08); border-color: rgba(0, 201, 167, 0.25); color: var(--accent); }
-    .ladder-item .num {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: rgba(108, 99, 255, 0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 12px;
-      color: var(--primary-light);
-      margin-right: 12px;
-      flex-shrink: 0;
-      transition: all 0.3s ease;
-    }
-    .ladder-item.completed .num { background: var(--accent); color: #fff; }
-    .ladder-item.active .num { background: var(--primary); color: #fff; animation: pulse 1.5s infinite; }
-    .ladder-item .reward { margin-left: auto; font-size: 11px; color: var(--gray); font-weight: 700; }
-
-    .game-question-box {
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 22px;
-      padding: 32px 28px;
-      margin-bottom: 20px;
-      position: relative;
-      overflow: hidden;
-      animation: fadeInUp 0.5s ease;
-    }
-    .game-question-box::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--secondary), var(--warning), var(--accent));
-    }
-    .game-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-    @media (max-width: 500px) { .game-options { grid-template-columns: 1fr; } }
-
-    .leaderboard-list { display: flex; flex-direction: column; gap: 10px; }
-    .lb-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 18px 22px;
-      border-radius: 14px;
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: all 0.3s ease;
-      animation: slideInLeft 0.5s ease;
-    }
-    .lb-item:hover { transform: translateX(6px); }
-    .lb-item.rank-1 { background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.03)); border-color: rgba(255, 215, 0, 0.4); box-shadow: 0 8px 30px rgba(255, 215, 0, 0.15); }
-    .lb-item.rank-2 { background: linear-gradient(90deg, rgba(192, 192, 192, 0.12), rgba(192, 192, 192, 0.02)); border-color: rgba(192, 192, 192, 0.35); }
-    .lb-item.rank-3 { background: linear-gradient(90deg, rgba(205, 127, 50, 0.12), rgba(205, 127, 50, 0.02)); border-color: rgba(205, 127, 50, 0.35); }
-    .lb-rank { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 900; min-width: 42px; text-align: center; }
-    .lb-item.rank-1 .lb-rank { color: var(--gold); }
-    .lb-item.rank-2 .lb-rank { color: var(--silver); }
-    .lb-item.rank-3 .lb-rank { color: var(--bronze); }
-    .lb-name { flex: 1; }
-    .lb-name .n { font-weight: 700; font-size: 15px; }
-    .lb-name .k { font-size: 12px; color: var(--gray); margin-top: 2px; }
-    .lb-score { text-align: right; }
-    .lb-score .s { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 20px; color: var(--primary-light); }
-    .lb-score .sl { font-size: 10px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
-
-    .loading { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; gap: 16px; color: var(--gray); }
-    .spinner {
-      width: 42px; height: 42px;
-      border: 3px solid rgba(108, 99, 255, 0.2);
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.9s linear infinite;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 30px;
-      right: 30px;
-      background: var(--dark);
-      border: 1px solid rgba(108, 99, 255, 0.3);
-      border-radius: 14px;
-      padding: 16px 22px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
       font-size: 14px;
       font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      animation: slideInRight 0.4s ease;
-      z-index: 9999;
-      max-width: 340px;
-      line-height: 1.4;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #fff;
     }
-    .toast.success { border-color: rgba(0, 201, 167, 0.5); color: var(--accent); }
-    .toast.error { border-color: rgba(255, 71, 87, 0.5); color: var(--danger); }
-    .toast.info { border-color: rgba(108, 99, 255, 0.5); color: var(--primary-light); }
-    .toast.warning { border-color: rgba(255, 165, 2, 0.5); color: var(--warning); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #092621; }
+    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-danger { background: var(--danger); }
+    .btn-danger:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-warning { background: var(--warning); color: #1A1200; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--light);
+    }
+    .btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 9px; }
 
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(8px);
+    /* QUIZ & GAME */
+    .panel-box { max-width: 820px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .chip-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .chip.timer-danger { color: #FF6B81; border-color: rgba(255, 71, 87, 0.5); }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s;
+    }
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+    .question-number {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .question-text {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .options-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid var(--border);
+      color: var(--light);
+      font-family: inherit;
+      font-size: 14.5px;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      padding: 20px;
-      animation: fadeIn 0.3s ease;
+      gap: 12px;
+      transition: 0.2s;
     }
-    .modal {
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(108, 99, 255, 0.12);
+    }
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .opt-btn.correct {
+      background: rgba(0, 201, 167, 0.18);
+      border-color: var(--accent);
+      color: #BFFCF0;
+    }
+    .opt-btn.wrong {
+      background: rgba(255, 71, 87, 0.18);
+      border-color: var(--danger);
+      color: #FFD0D5;
+    }
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* RESULT */
+    .result-card {
       background: var(--card);
-      border: 1px solid rgba(108, 99, 255, 0.3);
-      border-radius: 22px;
-      padding: 36px 30px;
-      max-width: 420px;
-      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 24px;
       text-align: center;
-      animation: fadeInUp 0.4s ease;
-      box-shadow: var(--shadow-lg);
     }
-    .modal .m-icon { font-size: 50px; margin-bottom: 14px; display: block; }
-    .modal h3 { font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 8px; }
-    .modal p { color: var(--gray); font-size: 14px; margin-bottom: 22px; line-height: 1.6; }
-    .modal input {
-      width: 100%;
-      padding: 14px 18px;
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 14px auto 20px;
+      background: linear-gradient(135deg, rgba(108, 99, 255, 0.25), rgba(0, 201, 167, 0.2));
+      border: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-value { font-family: 'Poppins', sans-serif; font-size: 38px; font-weight: 800; line-height: 1; }
+    .score-label { font-size: 12px; color: var(--gray); margin-top: 4px; }
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--light);
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      margin-bottom: 16px;
-      transition: all 0.2s ease;
-      outline: none;
+      padding: 12px;
     }
-    .modal input:focus { border-color: var(--primary); background: rgba(108, 99, 255, 0.08); box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.15); }
-    .modal .btn { width: 100%; }
+    .stat-pill strong { display: block; font-size: 20px; }
+    .stat-pill span { font-size: 12px; color: var(--gray); }
+
+    /* GAME LADDER */
+    .game-ladder {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .ladder-step {
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--gray);
+    }
+    .ladder-step.active { background: var(--primary); color: #fff; border-color: var(--primary-light); }
+    .ladder-step.done { background: rgba(0, 201, 167, 0.2); color: var(--accent); border-color: var(--accent); }
+
+    /* LEADERBOARD */
+    .leaderboard-list { display: grid; gap: 10px; }
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    .lb-left { display: flex; align-items: center; gap: 14px; }
+    .lb-rank {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: rgba(255,255,255,0.07);
+    }
+    .lb-rank.r1 { background: rgba(255, 215, 0, 0.2); color: var(--gold); }
+    .lb-rank.r2 { background: rgba(192, 192, 192, 0.2); color: var(--silver); }
+    .lb-rank.r3 { background: rgba(205, 127, 50, 0.2); color: var(--bronze); }
+    .lb-score { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 800; color: var(--accent); }
+
+    /* MATERIALS */
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .materi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .materi-cat {
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 201, 167, 0.16);
+      color: var(--accent);
+    }
+    .materi-card p { font-size: 13.5px; color: var(--gray); flex: 1; }
+
+    /* ADMIN PANEL */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--gray);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .admin-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .admin-list { display: grid; gap: 10px; margin-top: 14px; }
+    .admin-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .admin-item-body { flex: 1; min-width: 220px; }
+    .admin-item-body small { color: var(--gray); display: block; margin-top: 4px; font-size: 12.5px; }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* FORMS & MODAL */
+    .form-grid { display: grid; gap: 12px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label.field-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--gray); margin-bottom: 5px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0F0F1C;
+      color: var(--light);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .modal-box h3 { font-family: 'Poppins', sans-serif; margin-bottom: 14px; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #1F1F3A;
+      border: 1px solid var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      z-index: 200;
+      max-width: 340px;
+    }
 
     footer {
       text-align: center;
-      padding: 40px 20px;
-      color: var(--gray-dark);
-      font-size: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
-      margin-top: 40px;
-      position: relative;
-      z-index: 1;
-      line-height: 1.8;
+      padding: 20px;
+      font-size: 12.5px;
+      color: var(--gray);
+      border-top: 1px solid var(--border);
     }
-    footer strong { color: var(--primary-light); }
 
-    .confetti { position: fixed; width: 10px; height: 10px; top: -20px; z-index: 10000; animation: confettiFall linear forwards; pointer-events: none; }
-
-    /* LOADING OVERLAY */
-    .loading-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 15, 26, 0.85);
-      backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 9998;
-      gap: 20px;
-    }
-    .loading-overlay .spinner { width: 60px; height: 60px; border-width: 4px; }
-    .loading-overlay p { color: var(--gray); font-size: 15px; font-weight: 600; }
-
-    @media (max-width: 768px) {
-      header { padding: 12px 16px; }
-      .logo-icon { width: 44px; height: 44px; font-size: 20px; }
-      .logo-text h1 { font-size: 16px; }
-      .logo-text span { font-size: 10px; }
-      .user-badge { padding: 6px 12px; font-size: 11px; }
-      .hero-card { padding: 30px 24px; }
-      .hero-card h2 { font-size: 24px; }
-      .hero-card p { font-size: 14px; }
-      .question-card { padding: 24px 20px; }
-      .question-text { font-size: 17px; }
-      .result-card { padding: 40px 24px; }
-      .result-card h2 { font-size: 24px; }
-      .score-circle { width: 150px; height: 150px; }
-      .score-value { font-size: 42px; }
-      .menu-grid { grid-template-columns: 1fr; }
-      .hero-stats { gap: 20px; }
-      .hero-stat .val { font-size: 22px; }
-      .toast { right: 16px; left: 16px; bottom: 16px; max-width: none; }
-      .quiz-topbar h2 { font-size: 18px; }
+    @media (max-width: 640px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+      .game-ladder { grid-template-columns: repeat(5, 1fr); }
+      .hero-card { padding: 22px; }
     }
   </style>
 </head>
 <body>
 
+  <div id="statusBar" class="status-bar">⏳ Menghubungkan ke Firebase...</div>
+
   <!-- HEADER -->
   <header>
-    <div class="logo">
+    <div class="logo" onclick="backToDashboard()">
       <div class="logo-icon">L</div>
       <div class="logo-text">
         <h1>LMS PPLG</h1>
@@ -708,781 +637,1135 @@
       </div>
     </div>
     <div class="header-right">
-      <div class="user-badge" id="userBadge">👤 Siswa</div>
+      <button class="user-badge" id="userBadge" onclick="openProfileModal()">👤 Siswa</button>
+      <button class="admin-btn-top" id="adminTopBtn" onclick="openAdminAuth()">⚙️ Admin</button>
     </div>
   </header>
 
-  <!-- DASHBOARD -->
-  <div class="dashboard" id="dashboard">
-    <div class="hero-card">
-      <div class="hero-content">
+  <main class="container">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+      <div class="hero-card">
         <span class="hero-badge">🚀 Platform Belajar Interaktif</span>
         <h2>Selamat Datang di <span>LMS PPLG</span>!</h2>
         <p>Platform pembelajaran digital untuk siswa Kelas 10 Pengembangan Perangkat Lunak dan Gim di SMKS Kristen 2 Tomohon. Belajar, kerjakan kuis, main game, dan raih peringkat tertinggi!</p>
         <div class="hero-stats">
-          <div class="hero-stat">
-            <div class="val" id="statQuestions">...</div>
-            <div class="lbl">Soal Kuis</div>
-          </div>
-          <div class="hero-stat">
-            <div class="val">10</div>
-            <div class="lbl">Level Game</div>
-          </div>
-          <div class="hero-stat">
-            <div class="val">6</div>
-            <div class="lbl">Materi Belajar</div>
-          </div>
-          <div class="hero-stat">
-            <div class="val">∞</div>
-            <div class="lbl">Semangat Belajar</div>
-          </div>
+          <div class="hero-stat"><div class="val" id="statQuestions">0</div><div class="lbl">Soal Kuis</div></div>
+          <div class="hero-stat"><div class="val">10</div><div class="lbl">Level Game</div></div>
+          <div class="hero-stat"><div class="val" id="statMaterials">0</div><div class="lbl">Materi Belajar</div></div>
+          <div class="hero-stat"><div class="val" id="statPlayers">0</div><div class="lbl">Skor Tercatat</div></div>
         </div>
       </div>
-    </div>
 
-    <div class="section-title">Menu Utama</div>
-    <div class="menu-grid">
-      <div class="menu-card" onclick="startQuiz()">
-        <div class="icon-wrap icon-quiz">📝</div>
-        <h3>Kuis Interaktif</h3>
-        <p>Kerjakan 20 soal pilihan ganda dengan timer, skor real-time, dan feedback langsung. Uji pemahamanmu tentang PPLG!</p>
-        <span class="tag tag-quiz">20 Soal · 20 Detik</span>
+      <div class="section-title">Menu Utama</div>
+      <div class="menu-grid">
+        <div class="menu-card" onclick="startQuiz()">
+          <div class="icon-wrap icon-quiz">📝</div>
+          <h3>Kuis Interaktif</h3>
+          <p>Kerjakan soal pilihan ganda dengan timer 20 detik per soal, skor real-time, dan koreksi otomatis.</p>
+          <span class="tag" id="tagQuizCount">20 Soal · 20 Detik</span>
+        </div>
+        <div class="menu-card" onclick="startGame()">
+          <div class="icon-wrap icon-game">🎮</div>
+          <h3>Game ABCD</h3>
+          <p>Jawab pertanyaan dengan benar untuk naik level. Salah = Game Over. Taklukkan 10 level!</p>
+          <span class="tag">10 Level · Seru</span>
+        </div>
+        <div class="menu-card" onclick="showLeaderboard()">
+          <div class="icon-wrap icon-board">🏆</div>
+          <h3>Leaderboard</h3>
+          <p>Lihat peringkat teman-temanmu berdasarkan skor kuis dan game terbaik di kelas!</p>
+          <span class="tag">Top 20 Siswa</span>
+        </div>
+        <div class="menu-card" onclick="showMaterials()">
+          <div class="icon-wrap icon-materi">📚</div>
+          <h3>Materi Belajar</h3>
+          <p>Referensi belajar PPLG: HTML, CSS, JavaScript, Database, Algoritma, dan Git.</p>
+          <span class="tag" id="tagMateriCount">6 Materi PPLG</span>
+        </div>
       </div>
-      <div class="menu-card" onclick="startGame()">
-        <div class="icon-wrap icon-game">🎮</div>
-        <h3>Game ABCD</h3>
-        <p>Jawab pertanyaan dengan benar untuk naik ke level berikutnya. Jika salah, permainan berakhir. Taklukkan 10 level!</p>
-        <span class="tag tag-game">10 Level · Seru</span>
-      </div>
-      <div class="menu-card" onclick="showLeaderboard()">
-        <div class="icon-wrap icon-board">🏆</div>
-        <h3>Leaderboard</h3>
-        <p>Lihat peringkat teman-temanmu berdasarkan total skor kuis dan game. Jadilah yang terbaik di kelas!</p>
-        <span class="tag tag-board">Top 20 Siswa</span>
-      </div>
-      <div class="menu-card" onclick="showMaterials()">
-        <div class="icon-wrap icon-materi">📚</div>
-        <h3>Materi Belajar</h3>
-        <p>Kumpulan materi dan referensi belajar PPLG: HTML, CSS, JavaScript, Database, Algoritma, dan Git.</p>
-        <span class="tag tag-materi">6 Materi</span>
-      </div>
-    </div>
 
-    <div class="section-title">📢 Pengumuman Terbaru</div>
-    <div class="announce-list" id="announceList">
-      <div class="loading"><div class="spinner"></div><span>Memuat pengumuman...</span></div>
+      <div class="section-title">📢 Pengumuman Terbaru</div>
+      <div class="announce-list" id="announceList"></div>
+    </section>
+
+    <!-- KUIS -->
+    <section id="quizSection" class="panel-box hidden">
+      <div class="topbar">
+        <h2>📝 Kuis PPLG</h2>
+        <div class="chip-row">
+          <div class="chip" id="quizCounter">Soal 1 / 20</div>
+          <div class="chip" id="quizTimer">⏱ 20s</div>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="quizProgress"></div></div>
+      <div class="question-card">
+        <div class="question-number" id="qNumber">Soal 1</div>
+        <div class="question-text" id="qText"></div>
+        <div class="options-grid" id="qOptions"></div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn btn-secondary" onclick="confirmBack()">← Kembali</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Selanjutnya →</button>
+      </div>
+    </section>
+
+    <!-- HASIL KUIS / GAME -->
+    <section id="resultSection" class="panel-box hidden">
+      <div class="result-card">
+        <div style="font-size:48px" id="resultEmoji">🎉</div>
+        <div class="score-circle">
+          <span class="score-value" id="finalScore">0</span>
+          <span class="score-label" id="finalScoreLabel">Poin</span>
+        </div>
+        <h2 id="resultTitle">Kerja Bagus!</h2>
+        <p id="resultDesc" style="color:var(--gray);margin-top:6px"></p>
+        <div class="result-stats" id="resultStats"></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="startQuiz()">🔄 Ulangi Kuis</button>
+          <button class="btn btn-accent" onclick="startGame()">🎮 Main Game</button>
+          <button class="btn btn-secondary" onclick="showLeaderboard()">🏆 Leaderboard</button>
+          <button class="btn btn-secondary" onclick="backToDashboard()">🏠 Dashboard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME ABCD -->
+    <section id="gameSection" class="panel-box hidden">
+      <div class="topbar">
+        <h2>🎮 Game ABCD</h2>
+        <button class="btn btn-secondary btn-sm" onclick="confirmBack()">← Keluar</button>
+      </div>
+      <div class="game-ladder" id="gameLadder"></div>
+      <div class="question-card">
+        <div class="question-number" id="gLevel">Level 1 · 10 Poin</div>
+        <div class="question-text" id="gQuestion"></div>
+        <div class="options-grid" id="gOptions"></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="leaderboardSection" class="panel-box hidden">
+      <div class="topbar">
+        <h2>🏆 Leaderboard</h2>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-primary btn-sm" onclick="refreshAllData(true)">🔄 Refresh</button>
+          <button class="btn btn-secondary btn-sm" onclick="backToDashboard()">← Kembali</button>
+        </div>
+      </div>
+      <div class="leaderboard-list" id="leaderboardList"></div>
+    </section>
+
+    <!-- MATERI -->
+    <section id="materialsSection" class="hidden">
+      <div class="topbar">
+        <h2>📚 Materi Belajar PPLG</h2>
+        <button class="btn btn-secondary btn-sm" onclick="backToDashboard()">← Kembali</button>
+      </div>
+      <div class="materi-grid" id="materialsList"></div>
+    </section>
+
+    <!-- PANEL ADMIN -->
+    <section id="adminSection" class="hidden">
+      <div class="topbar">
+        <div>
+          <h2>⚙️ Panel Admin LMS PPLG</h2>
+          <p style="font-size:13px;color:var(--gray)">Tambah, edit, atau hapus Soal, Pengumuman, Materi, dan Leaderboard dengan mudah.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-secondary btn-sm" onclick="backToDashboard()">🏠 Lihat Web</button>
+          <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">🔒 Logout Admin</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" id="tabBtn-questions" onclick="switchAdminTab('questions')">📝 Soal (<span id="cntQ">0</span>)</button>
+        <button class="tab-btn" id="tabBtn-announcements" onclick="switchAdminTab('announcements')">📢 Pengumuman (<span id="cntA">0</span>)</button>
+        <button class="tab-btn" id="tabBtn-materials" onclick="switchAdminTab('materials')">📚 Materi (<span id="cntM">0</span>)</button>
+        <button class="tab-btn" id="tabBtn-leaderboard" onclick="switchAdminTab('leaderboard')">🏆 Leaderboard (<span id="cntL">0</span>)</button>
+        <button class="tab-btn" id="tabBtn-sync" onclick="switchAdminTab('sync')">☁️ Sinkron Firebase</button>
+      </div>
+
+      <!-- TAB SOAL -->
+      <div id="adminTab-questions">
+        <div class="admin-card">
+          <h3 id="qFormTitle">➕ Tambah Soal Baru</h3>
+          <form class="form-grid" style="margin-top:12px" onsubmit="saveQuestion(event)">
+            <input type="hidden" id="editQId">
+            <div>
+              <label class="field-label">Pertanyaan</label>
+              <textarea id="inQText" rows="2" required placeholder="Tulis pertanyaan kuis..."></textarea>
+            </div>
+            <div class="form-row-2">
+              <div><label class="field-label">Pilihan A</label><input id="inQA" required></div>
+              <div><label class="field-label">Pilihan B</label><input id="inQB" required></div>
+              <div><label class="field-label">Pilihan C</label><input id="inQC" required></div>
+              <div><label class="field-label">Pilihan D</label><input id="inQD" required></div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="field-label">Jawaban Benar</label>
+                <select id="inQCorrect">
+                  <option value="A">A</option><option value="B">B</option>
+                  <option value="C">C</option><option value="D">D</option>
+                </select>
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:8px">
+                <button type="submit" class="btn btn-primary" style="flex:1">💾 Simpan Soal</button>
+                <button type="button" class="btn btn-secondary" onclick="resetQuestionForm()">Batal</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <h3>Daftar Soal Aktif</h3>
+            <button class="btn btn-danger btn-sm" onclick="deleteAllQuestions()">🗑️ Hapus Semua Soal</button>
+          </div>
+          <div class="admin-list" id="adminQuestionsList"></div>
+        </div>
+      </div>
+
+      <!-- TAB PENGUMUMAN -->
+      <div id="adminTab-announcements" class="hidden">
+        <div class="admin-card">
+          <h3 id="aFormTitle">➕ Tambah Pengumuman</h3>
+          <form class="form-grid" style="margin-top:12px" onsubmit="saveAnnouncement(event)">
+            <input type="hidden" id="editAId">
+            <div class="form-row-2">
+              <div><label class="field-label">Judul Pengumuman</label><input id="inATitle" required placeholder="Contoh: Jadwal Praktikum Web"></div>
+              <div><label class="field-label">Tanggal</label><input id="inADate" required placeholder="Contoh: 3 Desember 2026"></div>
+            </div>
+            <div>
+              <label class="field-label">Isi Pengumuman</label>
+              <textarea id="inAContent" rows="2" required placeholder="Tulis detail pengumuman..."></textarea>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button type="submit" class="btn btn-primary">💾 Simpan Pengumuman</button>
+              <button type="button" class="btn btn-secondary" onclick="resetAnnouncementForm()">Batal</button>
+            </div>
+          </form>
+        </div>
+        <div class="admin-card">
+          <h3>Daftar Pengumuman</h3>
+          <div class="admin-list" id="adminAnnounceList"></div>
+        </div>
+      </div>
+
+      <!-- TAB MATERI -->
+      <div id="adminTab-materials" class="hidden">
+        <div class="admin-card">
+          <h3 id="mFormTitle">➕ Tambah Materi Belajar</h3>
+          <form class="form-grid" style="margin-top:12px" onsubmit="saveMaterial(event)">
+            <input type="hidden" id="editMId">
+            <div class="form-row-2">
+              <div><label class="field-label">Kategori</label><input id="inMCat" required placeholder="HTML / CSS / JavaScript / Git"></div>
+              <div><label class="field-label">Judul Materi</label><input id="inMTitle" required placeholder="Pengenalan HTML5"></div>
+            </div>
+            <div><label class="field-label">Deskripsi Singkat</label><textarea id="inMDesc" rows="2" required></textarea></div>
+            <div><label class="field-label">Link Materi (wajib diawali https://)</label><input id="inMLink" type="url" required placeholder="https://..."></div>
+            <div style="display:flex;gap:8px">
+              <button type="submit" class="btn btn-primary">💾 Simpan Materi</button>
+              <button type="button" class="btn btn-secondary" onclick="resetMaterialForm()">Batal</button>
+            </div>
+          </form>
+        </div>
+        <div class="admin-card">
+          <h3>Daftar Materi Belajar</h3>
+          <div class="admin-list" id="adminMaterialsList"></div>
+        </div>
+      </div>
+
+      <!-- TAB LEADERBOARD -->
+      <div id="adminTab-leaderboard" class="hidden">
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <h3>Kelola Skor Leaderboard</h3>
+            <button class="btn btn-danger btn-sm" onclick="resetLeaderboard()">🗑️ Reset Semua Skor</button>
+          </div>
+          <div class="admin-list" id="adminLeaderboardList"></div>
+        </div>
+      </div>
+
+      <!-- TAB SINKRONISASI FIREBASE -->
+      <div id="adminTab-sync" class="hidden">
+        <div class="admin-card">
+          <h3>☁️ Sinkronisasi Otomatis ke Firebase Firestore</h3>
+          <p style="color:var(--gray);font-size:14px;margin:10px 0 18px">
+            Klik tombol di bawah ini <strong>1 kali saja</strong> setelah Firestore Rules di Firebase Console dipublikasikan. Seluruh 20 soal, 3 pengumuman, dan 6 materi bawaan akan otomatis ter-upload ke database online project <strong>lms-pplg</strong> tanpa perlu mengetik manual!
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-accent" onclick="seedToFirebase()">⚡ Upload Semua Data Bawaan ke Firebase</button>
+            <button class="btn btn-warning" onclick="restoreDefaultData()">🔄 Kembalikan Data Bawaan (20 Soal)</button>
+          </div>
+          <p id="syncInfo" style="margin-top:14px;font-size:13px;color:var(--gray)"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PROFIL SISWA -->
+  <div id="profileModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>👤 Profil Siswa</h3>
+      <form class="form-grid" onsubmit="saveProfile(event)">
+        <div>
+          <label class="field-label">Nama Lengkap</label>
+          <input id="inUserName" required placeholder="Contoh: Andi Pratama">
+        </div>
+        <div>
+          <label class="field-label">Kelas</label>
+          <input id="inUserClass" required placeholder="Contoh: X PPLG 1">
+        </div>
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <button type="submit" class="btn btn-primary" style="flex:1">Simpan</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('profileModal')">Tutup</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- KUIS -->
-  <div class="quiz-container hidden" id="quizSection">
-    <div class="quiz-topbar">
-      <h2>📝 Kuis PPLG</h2>
-      <div class="quiz-info">
-        <div class="chip" id="quizCounter">Soal 1 / 20</div>
-        <div class="chip timer-safe" id="quizTimer">⏱ 20s</div>
-      </div>
-    </div>
-    <div class="progress-bar"><div class="progress-fill" id="quizProgress"></div></div>
-    <div class="question-card" id="quizCard">
-      <div class="question-number" id="qNumber">Soal 1 dari 20</div>
-      <div class="question-text" id="qText">Memuat soal...</div>
-      <div class="options-grid" id="qOptions"></div>
-    </div>
-    <div class="quiz-nav">
-      <button class="btn btn-secondary" onclick="confirmBack()">← Kembali</button>
-      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Selanjutnya →</button>
+  <!-- MODAL LOGIN ADMIN -->
+  <div id="adminLoginModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>🔐 Login Admin LMS PPLG</h3>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:14px">Masukkan password admin untuk mengelola soal, materi, pengumuman, dan leaderboard. (Default: <code>admin123</code>)</p>
+      <form class="form-grid" onsubmit="submitAdminLogin(event)">
+        <div>
+          <label class="field-label">Password Admin</label>
+          <input id="inAdminPass" type="password" required placeholder="Masukkan password...">
+        </div>
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <button type="submit" class="btn btn-primary" style="flex:1">Masuk</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('adminLoginModal')">Batal</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- HASIL KUIS -->
-  <div class="quiz-container hidden" id="resultSection">
-    <div class="result-card">
-      <span class="result-emoji" id="resultEmoji">🎉</span>
-      <div class="score-circle" id="scoreCircle">
-        <span class="score-value" id="finalScore">0</span>
-        <span class="score-label">dari 20</span>
-      </div>
-      <h2 id="resultTitle">Kerja Bagus!</h2>
-      <p id="resultDesc">Kamu telah menyelesaikan kuis.</p>
-      <div class="result-stats" id="resultStats"></div>
-      <div class="result-actions">
-        <button class="btn btn-primary" onclick="startQuiz()">🔄 Ulangi Kuis</button>
-        <button class="btn btn-accent" onclick="startGame()">🎮 Main Game</button>
-        <button class="btn btn-secondary" onclick="backToDashboard()">🏠 Dashboard</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- GAME -->
-  <div class="game-container hidden" id="gameSection">
-    <div class="game-topbar">
-      <h2>🎮 Game ABCD</h2>
-      <p>Jawab dengan benar untuk naik level. Salah = Game Over!</p>
-    </div>
-    <div class="game-ladder" id="gameLadder"></div>
-    <div class="game-question-box">
-      <div class="question-number" id="gLevel">Level 1</div>
-      <div class="question-text" id="gQuestion">Memuat...</div>
-      <div class="game-options" id="gOptions"></div>
-    </div>
-    <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap">
-      <button class="btn btn-secondary" onclick="confirmBack()">← Kembali</button>
-    </div>
-  </div>
-
-  <!-- LEADERBOARD -->
-  <div class="quiz-container hidden" id="leaderboardSection">
-    <div class="quiz-topbar">
-      <h2>🏆 Leaderboard</h2>
-      <button class="btn btn-secondary" onclick="backToDashboard()">← Kembali</button>
-    </div>
-    <div class="leaderboard-list" id="leaderboardList">
-      <div class="loading"><div class="spinner"></div><span>Memuat leaderboard...</span></div>
-    </div>
-  </div>
-
-  <!-- MATERI -->
-  <div class="quiz-container hidden" id="materialsSection">
-    <div class="quiz-topbar">
-      <h2>📚 Materi Belajar</h2>
-      <button class="btn btn-secondary" onclick="backToDashboard()">← Kembali</button>
-    </div>
-    <div class="materi-grid" id="materialsList">
-      <div class="loading"><div class="spinner"></div><span>Memuat materi...</span></div>
-    </div>
-  </div>
+  <div id="toast" class="toast hidden"></div>
 
   <footer>
-    <div>© 2025 <strong>LMS PPLG</strong> · SMKS Kristen 2 Tomohon</div>
-    <div>Dibuat dengan ❤️ untuk Kelas 10 Pengembangan Perangkat Lunak dan Gim</div>
+    <div>© 2026 <strong>LMS PPLG</strong> · SMKS Kristen 2 Tomohon</div>
+    <div>Kelas 10 Pengembangan Perangkat Lunak dan Gim</div>
   </footer>
 
-  <script>
-    // ============================================================
-    // STATE GLOBAL
-    // ============================================================
-    let allQuestions = [];
-    let quizQuestions = [];
-    let currentQ = 0;
-    let quizScore = 0;
-    let quizTimerInterval = null;
-    let quizTimeLeft = 20;
-    let quizAnswered = false;
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    let gameQuestions = [];
-    let currentG = 0;
-    let gameScore = 0;
-    let gameActive = false;
+    // ================= PENGATURAN UTAMA =================
+    // Ubah password admin di baris ini jika ingin menggantinya:
+    const ADMIN_PASSWORD = "admin123";
 
-    let currentUser = { nama: '', kelas: 'X PPLG' };
-    let isLoadingQuestions = false;
-    let retryCount = 0;
-    const MAX_RETRY = 5;
-
-    // ============================================================
-    // INISIALISASI
-    // ============================================================
-    window.onload = function() {
-      console.log('🚀 LMS PPLG dimulai...');
-      loadQuestions();
-      loadAnnouncements();
-      loadUsernameFromStorage();
+    const firebaseConfig = {
+      apiKey: "AIzaSyB8nQZNnx0PF-CiIwpaB4jUFHpcNiSwOUo",
+      authDomain: "lms-pplg.firebaseapp.com",
+      projectId: "lms-pplg",
+      storageBucket: "lms-pplg.firebasestorage.app",
+      messagingSenderId: "996391830623",
+      appId: "1:996391830623:web:74a7cc674d93fd141207ea",
+      measurementId: "G-EVKSWT2HGN"
     };
 
-    function loadUsernameFromStorage() {
-      try {
-        const saved = localStorage.getItem('lms_pplg_user');
-        if (saved) {
-          currentUser = JSON.parse(saved);
-          document.getElementById('userBadge').textContent = '👤 ' + currentUser.nama;
-        }
-      } catch(e) { console.warn('Gagal load user:', e); }
+    // ================= DATA BAWAAN SIAP PAKAI =================
+    const DEFAULT_QUESTIONS = [
+      { id: "dq1", question: "Kepanjangan dari HTML adalah...", optionA: "HyperText Markup Language", optionB: "HighText Machine Language", optionC: "HyperTool Multi Language", optionD: "Home Text Markup Language", correct: "A" },
+      { id: "dq2", question: "Tag HTML yang digunakan untuk membuat paragraf adalah...", optionA: "<div>", optionB: "<p>", optionC: "<h1>", optionD: "<span>", correct: "B" },
+      { id: "dq3", question: "Tag HTML untuk membuat tautan (hyperlink) adalah...", optionA: "<link>", optionB: "<href>", optionC: "<a>", optionD: "<url>", correct: "C" },
+      { id: "dq4", question: "Atribut HTML yang wajib digunakan pada tag <img> untuk menentukan alamat gambar adalah...", optionA: "href", optionB: "src", optionC: "link", optionD: "path", correct: "B" },
+      { id: "dq5", question: "Kepanjangan dari CSS adalah...", optionA: "Creative Style System", optionB: "Computer Style Sheets", optionC: "Cascading Style Sheets", optionD: "Colorful Style Syntax", correct: "C" },
+      { id: "dq6", question: "Properti CSS yang digunakan untuk mengubah warna teks adalah...", optionA: "font-color", optionB: "text-color", optionC: "color", optionD: "foreground", correct: "C" },
+      { id: "dq7", question: "Selector CSS untuk memilih elemen berdasarkan id='header' adalah...", optionA: ".header", optionB: "#header", optionC: "*header", optionD: "@header", correct: "B" },
+      { id: "dq8", question: "Properti CSS yang digunakan untuk membuat tata letak fleksibel satu dimensi adalah...", optionA: "display: flex", optionB: "position: flex", optionC: "float: flex", optionD: "align: flex", correct: "A" },
+      { id: "dq9", question: "Kata kunci JavaScript modern untuk mendeklarasikan variabel yang nilainya tetap (konstan) adalah...", optionA: "var", optionB: "let", optionC: "const", optionD: "static", correct: "C" },
+      { id: "dq10", question: "Perintah JavaScript untuk menampilkan pesan di konsol browser adalah...", optionA: "print()", optionB: "console.log()", optionC: "echo()", optionD: "document.print()", correct: "B" },
+      { id: "dq11", question: "Operator perbandingan di JavaScript yang memeriksa nilai sekaligus tipe data adalah...", optionA: "==", optionB: "=", optionC: "===", optionD: "!=", correct: "C" },
+      { id: "dq12", question: "Tipe data yang hanya memiliki nilai true atau false disebut...", optionA: "String", optionB: "Integer", optionC: "Boolean", optionD: "Float", correct: "C" },
+      { id: "dq13", question: "Urutan langkah-langkah logis dan sistematis untuk menyelesaikan suatu masalah disebut...", optionA: "Algoritma", optionB: "Compiler", optionC: "Browser", optionD: "Hardware", correct: "A" },
+      { id: "dq14", question: "Simbol belah ketupat (diamond) pada flowchart digunakan untuk...", optionA: "Proses perhitungan", optionB: "Input dan Output", optionC: "Keputusan / Percabangan (If-Else)", optionD: "Mulai dan Selesai", correct: "C" },
+      { id: "dq15", question: "Struktur perulangan yang terus berjalan selama kondisi bernilai benar adalah...", optionA: "switch", optionB: "while", optionC: "break", optionD: "return", correct: "B" },
+      { id: "dq16", question: "Kepanjangan dari SQL dalam manajemen basis data adalah...", optionA: "Structured Query Language", optionB: "Simple Question Language", optionC: "System Queue Logic", optionD: "Standard Quick Language", correct: "A" },
+      { id: "dq17", question: "Perintah SQL untuk mengambil data dari sebuah tabel adalah...", optionA: "GET", optionB: "FETCH", optionC: "SELECT", optionD: "OPEN", correct: "C" },
+      { id: "dq18", question: "Kolom yang nilainya unik untuk mengidentifikasi setiap baris dalam tabel database disebut...", optionA: "Foreign Key", optionB: "Primary Key", optionC: "Secondary Key", optionD: "Blank Key", correct: "B" },
+      { id: "dq19", question: "Perintah Git untuk mengunggah perubahan lokal ke repositori GitHub adalah...", optionA: "git pull", optionB: "git push", optionC: "git clone", optionD: "git init", correct: "B" },
+      { id: "dq20", question: "Kepanjangan dari jurusan PPLG di SMK adalah...", optionA: "Pemrograman Perangkat Listrik dan Grafis", optionB: "Pengembangan Perangkat Lunak dan Gim", optionC: "Pengelolaan Pusat Layanan Global", optionD: "Perancangan Program Logika dan Grafika", correct: "B" }
+    ];
+
+    const DEFAULT_ANNOUNCEMENTS = [
+      { id: "da1", title: "Selamat Datang di LMS PPLG SMKS Kristen 2 Tomohon!", date: "3 Desember 2026", content: "Gunakan platform ini untuk latihan kuis, bermain Game ABCD, dan mengakses materi pemrograman setiap hari. Pastikan nama dan kelas sudah diisi di pojok kanan atas." },
+      { id: "da2", title: "Tantangan Kuis Mingguan HTML, CSS & JS", date: "5 Desember 2026", content: "Siswa dengan 3 skor tertinggi di Leaderboard minggu ini akan mendapatkan nilai tambah praktikum Pemrograman Dasar." },
+      { id: "da3", title: "Persiapan Praktikum Git & GitHub Pages", date: "8 Desember 2026", content: "Siapkan akun GitHub masing-masing sebelum masuk laboratorium komputer untuk latihan publikasi proyek web statis." }
+    ];
+
+    const DEFAULT_MATERIALS = [
+      { id: "dm1", category: "HTML", title: "Dasar-Dasar HTML5 untuk Pemula", description: "Mempelajari struktur dokumen HTML, heading, paragraf, tabel, form, dan elemen semantik.", link: "https://www.w3schools.com/html/" },
+      { id: "dm2", category: "CSS", title: "Styling Web & Flexbox CSS", description: "Mengatur warna, tipografi, margin, padding, Flexbox, dan desain responsif agar rapi di HP.", link: "https://www.w3schools.com/css/" },
+      { id: "dm3", category: "JavaScript", title: "Logika Pemrograman JavaScript", description: "Variabel, tipe data, percabangan if-else, perulangan, fungsi, dan manipulasi DOM.", link: "https://developer.mozilla.org/id/docs/Web/JavaScript" },
+      { id: "dm4", category: "Algoritma", title: "Algoritma & Flowchart Dasar", description: "Cara menyusun alur logika pemecahan masalah dengan pseudocode dan diagram alir.", link: "https://www.petanikode.com/algoritma-pemrograman/" },
+      { id: "dm5", category: "Database", title: "Pengenalan Database & SQL", description: "Konsep tabel, Primary Key, relasi antar tabel, serta perintah dasar SELECT, INSERT, UPDATE, DELETE.", link: "https://www.w3schools.com/sql/" },
+      { id: "dm6", category: "Git", title: "Belajar Git & Hosting GitHub Pages", description: "Version control untuk menyimpan riwayat kode dan meng-online-kan website gratis lewat GitHub.", link: "https://www.petanikode.com/git-untuk-pemula/" }
+    ];
+
+    // ================= INISIALISASI FIREBASE =================
+    let db = null;
+    let isFirebaseOnline = false;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    } catch (e) {
+      console.warn("Firebase init error:", e);
     }
 
-    function saveUsername(name) {
-      currentUser.nama = name;
-      try { localStorage.setItem('lms_pplg_user', JSON.stringify(currentUser)); } catch(e) {}
-      document.getElementById('userBadge').textContent = '👤 ' + name;
+    // ================= STATE APLIKASI =================
+    let state = {
+      questions: [],
+      announcements: [],
+      materials: [],
+      leaderboard: [],
+      user: JSON.parse(localStorage.getItem("lms_pplg_user") || "null") || { name: "Siswa PPLG", kelas: "X PPLG" },
+      isAdmin: sessionStorage.getItem("lms_pplg_admin") === "1"
+    };
+
+    let quizState = { list: [], idx: 0, score: 0, correct: 0, wrong: 0, answered: false, timer: null, timeLeft: 20 };
+    let gameState = { list: [], level: 0, score: 0, locked: false };
+
+    // ================= HELPER =================
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
     }
 
-    // ============================================================
-    // LOAD QUESTIONS - DENGAN DEBUG & AUTO RETRY
-    // ============================================================
-    function loadQuestions(callback) {
-      if (isLoadingQuestions) {
-        console.log('⏳ Sedang memuat soal, tunggu...');
-        return;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function saveLocalCache() {
+      localStorage.setItem("lms_pplg_questions", JSON.stringify(state.questions));
+      localStorage.setItem("lms_pplg_announcements", JSON.stringify(state.announcements));
+      localStorage.setItem("lms_pplg_materials", JSON.stringify(state.materials));
+      localStorage.setItem("lms_pplg_leaderboard", JSON.stringify(state.leaderboard));
+    }
+
+    function loadLocalCache() {
+      const lq = localStorage.getItem("lms_pplg_questions");
+      const la = localStorage.getItem("lms_pplg_announcements");
+      const lm = localStorage.getItem("lms_pplg_materials");
+      const ll = localStorage.getItem("lms_pplg_leaderboard");
+      state.questions = lq ? JSON.parse(lq) : structuredClone(DEFAULT_QUESTIONS);
+      state.announcements = la ? JSON.parse(la) : structuredClone(DEFAULT_ANNOUNCEMENTS);
+      state.materials = lm ? JSON.parse(lm) : structuredClone(DEFAULT_MATERIALS);
+      state.leaderboard = ll ? JSON.parse(ll) : [];
+      saveLocalCache();
+    }
+
+    function updateStatusBar() {
+      const bar = document.getElementById("statusBar");
+      if (isFirebaseOnline) {
+        bar.className = "status-bar online";
+        bar.textContent = "🟢 Terhubung ke Database Online Firebase (lms-pplg)";
+      } else {
+        bar.className = "status-bar";
+        bar.textContent = "⚡ Mode Siap Pakai (Penyimpanan Lokal) · Semua soal & Panel Admin langsung aktif. Publikasikan Firestore Rules untuk sinkronisasi online antar-HP.";
       }
-      isLoadingQuestions = true;
-      retryCount++;
-      console.log(`🔄 Memuat soal... (percobaan ke-${retryCount})`);
+      const syncInfo = document.getElementById("syncInfo");
+      if (syncInfo) {
+        syncInfo.textContent = isFirebaseOnline
+          ? "Status saat ini: Terhubung ke Firestore online. Perubahan di Admin langsung tersimpan ke Firebase."
+          : "Status saat ini: Menggunakan penyimpanan lokal browser (Firestore Rules belum dibuka / sedang offline).";
+      }
+    }
 
-      // Timeout 10 detik
-      let timeoutId = setTimeout(() => {
-        console.warn('⏰ Timeout 10 detik - server tidak merespons');
-        isLoadingQuestions = false;
-        if (retryCount < MAX_RETRY) {
-          console.log('🔁 Mencoba ulang...');
-          loadQuestions(callback);
+    function updateUserBadge() {
+      document.getElementById("userBadge").textContent = `👤 ${state.user.name} (${state.user.kelas})`;
+      document.getElementById("adminTopBtn").textContent = state.isAdmin ? "⚙️ Panel Admin (Aktif)" : "⚙️ Admin";
+    }
+
+    // ================= LOAD DATA (FIREBASE + FALLBACK) =================
+    async function refreshAllData(notify = false) {
+      loadLocalCache();
+      if (db) {
+        try {
+          const [qSnap, aSnap, mSnap, lSnap] = await Promise.all([
+            getDocs(collection(db, "questions")),
+            getDocs(collection(db, "announcements")),
+            getDocs(collection(db, "materials")),
+            getDocs(collection(db, "leaderboard"))
+          ]);
+          isFirebaseOnline = true;
+
+          const fbQ = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          const fbA = aSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          const fbM = mSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          const fbL = lSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+          // Jika database Firebase masih kosong sama sekali, tampilkan data bawaan agar web langsung siap pakai
+          if (fbQ.length > 0) state.questions = fbQ;
+          if (fbA.length > 0) state.announcements = fbA;
+          if (fbM.length > 0) state.materials = fbM;
+          state.leaderboard = fbL;
+          saveLocalCache();
+        } catch (err) {
+          console.warn("Firestore read fallback ke lokal:", err.message);
+          isFirebaseOnline = false;
         }
-      }, 10000);
-
-      google.script.run
-        .withSuccessHandler(function(res) {
-          clearTimeout(timeoutId);
-          isLoadingQuestions = false;
-          console.log('📦 Response dari server:', res);
-
-          if (res && res.success && res.data && res.data.length > 0) {
-            allQuestions = res.data;
-            console.log(`✅ BERHASIL! ${allQuestions.length} soal dimuat.`);
-            console.log('📝 Contoh soal pertama:', allQuestions[0]);
-            document.getElementById('statQuestions').textContent = allQuestions.length;
-            retryCount = 0;
-            if (callback) callback(true);
-          } else {
-            const errMsg = res && res.error ? res.error : 'Data kosong / tidak ada soal';
-            console.error('❌ GAGAL memuat soal:', errMsg);
-            
-            if (retryCount < MAX_RETRY) {
-              console.log(`🔁 Retry dalam 2 detik... (${retryCount}/${MAX_RETRY})`);
-              setTimeout(() => loadQuestions(callback), 2000);
-            } else {
-              showToast('Gagal memuat soal: ' + errMsg, 'error');
-              if (callback) callback(false);
-            }
-          }
-        })
-        .withFailureHandler(function(err) {
-          clearTimeout(timeoutId);
-          isLoadingQuestions = false;
-          console.error('💥 ERROR FATAL:', err);
-          
-          if (retryCount < MAX_RETRY) {
-            console.log(`🔁 Retry dalam 2 detik... (${retryCount}/${MAX_RETRY})`);
-            setTimeout(() => loadQuestions(callback), 2000);
-          } else {
-            showToast('Error: ' + err.message, 'error');
-            if (callback) callback(false);
-          }
-        })
-        .getQuestions();
+      }
+      updateStatusBar();
+      renderDashboard();
+      renderLeaderboard();
+      renderMaterials();
+      if (state.isAdmin) renderAdminAll();
+      if (notify) showToast("Data berhasil diperbarui!");
     }
 
-    // ============================================================
-    // LOAD ANNOUNCEMENTS
-    // ============================================================
-    function loadAnnouncements() {
-      google.script.run
-        .withSuccessHandler(function(res) {
-          const container = document.getElementById('announceList');
-          if (!res.success || res.data.length === 0) {
-            container.innerHTML = '<div class="announce-item"><div class="ann-content">Belum ada pengumuman.</div></div>';
-            return;
-          }
-          container.innerHTML = res.data.map(a => `
-            <div class="announce-item">
-              <div class="ann-head">
-                <div class="ann-title">${escapeHtml(a.title)}</div>
-                ${a.date ? `<div class="ann-date">📅 ${escapeHtml(a.date)}</div>` : ''}
-              </div>
-              <div class="ann-content">${escapeHtml(a.content)}</div>
-            </div>
-          `).join('');
-        })
-        .withFailureHandler(function() {
-          document.getElementById('announceList').innerHTML = '<div class="announce-item"><div class="ann-content">Gagal memuat pengumuman.</div></div>';
-        })
-        .getAnnouncements();
-    }
-
-    // ============================================================
-    // MATERI
-    // ============================================================
-    function showMaterials() {
-      showSection('materialsSection');
-      const container = document.getElementById('materialsList');
-      container.innerHTML = '<div class="loading"><div class="spinner"></div><span>Memuat materi...</span></div>';
-      
-      google.script.run
-        .withSuccessHandler(function(res) {
-          if (!res.success || res.data.length === 0) {
-            container.innerHTML = '<p style="color:var(--gray);grid-column:1/-1;text-align:center;padding:40px">Belum ada materi tersedia.</p>';
-            return;
-          }
-          container.innerHTML = res.data.map(m => `
-            <div class="materi-card" onclick="window.open('${escapeHtml(m.link)}', '_blank')">
-              <span class="mat-cat">${escapeHtml(m.category)}</span>
-              <h4>${escapeHtml(m.title)}</h4>
-              <p>${escapeHtml(m.description)}</p>
-              <span class="mat-link">Pelajari Sekarang →</span>
-            </div>
-          `).join('');
-        })
-        .withFailureHandler(function() {
-          container.innerHTML = '<p style="color:var(--danger);grid-column:1/-1;text-align:center;padding:40px">Gagal memuat materi.</p>';
-        })
-        .getMaterials();
-    }
-
-    // ============================================================
-    // NAVIGASI
-    // ============================================================
-    function showSection(id) {
-      ['dashboard','quizSection','resultSection','gameSection','leaderboardSection','materialsSection'].forEach(s => {
-        document.getElementById(s).classList.add('hidden');
-      });
-      document.getElementById(id).classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    // ================= NAVIGASI =================
+    function showOnly(sectionId) {
+      ["dashboard", "quizSection", "resultSection", "gameSection", "leaderboardSection", "materialsSection", "adminSection"]
+        .forEach(id => document.getElementById(id).classList.toggle("hidden", id !== sectionId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function backToDashboard() {
-      clearInterval(quizTimerInterval);
-      gameActive = false;
-      showSection('dashboard');
+      clearInterval(quizState.timer);
+      showOnly("dashboard");
+      renderDashboard();
     }
 
     function confirmBack() {
-      if (confirm('Yakin ingin keluar? Progress kamu akan hilang.')) {
-        backToDashboard();
-      }
+      if (confirm("Yakin ingin keluar dan kembali ke Dashboard?")) backToDashboard();
     }
 
-    // ============================================================
-    // KUIS - DENGAN AUTO LOAD JIKA BELUM SIAP
-    // ============================================================
+    // ================= DASHBOARD =================
+    function renderDashboard() {
+      document.getElementById("statQuestions").textContent = state.questions.length;
+      document.getElementById("statMaterials").textContent = state.materials.length;
+      document.getElementById("statPlayers").textContent = state.leaderboard.length;
+      document.getElementById("tagQuizCount").textContent = `${Math.min(20, state.questions.length)} Soal · 20 Detik`;
+      document.getElementById("tagMateriCount").textContent = `${state.materials.length} Materi PPLG`;
+
+      const list = document.getElementById("announceList");
+      if (!state.announcements.length) {
+        list.innerHTML = `<div class="announce-item"><p>Belum ada pengumuman.</p></div>`;
+        return;
+      }
+      list.innerHTML = state.announcements.map(a => `
+        <div class="announce-item">
+          <div class="announce-head">
+            <h4>${escapeHtml(a.title)}</h4>
+            <span class="announce-date">${escapeHtml(a.date || "")}</span>
+          </div>
+          <p>${escapeHtml(a.content)}</p>
+        </div>
+      `).join("");
+    }
+
+    // ================= PROFIL SISWA =================
+    function openProfileModal() {
+      document.getElementById("inUserName").value = state.user.name;
+      document.getElementById("inUserClass").value = state.user.kelas;
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+    function saveProfile(e) {
+      e.preventDefault();
+      state.user = {
+        name: document.getElementById("inUserName").value.trim() || "Siswa PPLG",
+        kelas: document.getElementById("inUserClass").value.trim() || "X PPLG"
+      };
+      localStorage.setItem("lms_pplg_user", JSON.stringify(state.user));
+      updateUserBadge();
+      closeModal("profileModal");
+      showToast("Profil berhasil disimpan!");
+    }
+
+    // ================= KUIS INTERAKTIF =================
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
     function startQuiz() {
-      // Jika soal belum siap, coba load ulang otomatis
-      if (allQuestions.length === 0) {
-        console.warn('⚠️ Soal belum siap, mencoba load ulang...');
-        showToast('⏳ Memuat soal, mohon tunggu...', 'info');
-        
-        // Tampilkan loading overlay
-        showLoadingOverlay('Memuat soal dari server...');
-        
-        loadQuestions(function(success) {
-          hideLoadingOverlay();
-          if (success) {
-            showToast(`✅ ${allQuestions.length} soal siap!`, 'success');
-            startQuiz(); // Coba lagi
-          } else {
-            showToast('❌ Gagal memuat soal. Cek Console (F12) untuk detail.', 'error');
-          }
-        });
-        return;
-      }
-
-      // Soal siap, mulai kuis
-      console.log(`🎯 Memulai kuis dengan ${allQuestions.length} soal tersedia`);
-      quizQuestions = shuffleArray([...allQuestions]).slice(0, Math.min(20, allQuestions.length));
-      currentQ = 0;
-      quizScore = 0;
-      quizAnswered = false;
-      showSection('quizSection');
-      renderQuestion();
+      if (!state.questions.length) return showToast("Belum ada soal! Tambahkan lewat Panel Admin.");
+      quizState = {
+        list: shuffle(state.questions).slice(0, 20),
+        idx: 0, score: 0, correct: 0, wrong: 0, answered: false, timer: null, timeLeft: 20
+      };
+      showOnly("quizSection");
+      renderQuizQuestion();
     }
 
-    function renderQuestion() {
-      if (currentQ >= quizQuestions.length) {
-        finishQuiz();
-        return;
-      }
-      const q = quizQuestions[currentQ];
-      document.getElementById('qNumber').textContent = `Soal ${currentQ + 1} dari ${quizQuestions.length}`;
-      document.getElementById('quizCounter').textContent = `Soal ${currentQ + 1} / ${quizQuestions.length}`;
-      document.getElementById('qText').textContent = q.question;
+    function renderQuizQuestion() {
+      clearInterval(quizState.timer);
+      const q = quizState.list[quizState.idx];
+      const total = quizState.list.length;
+      quizState.answered = false;
+      quizState.timeLeft = 20;
 
-      const letters = ['A', 'B', 'C', 'D'];
-      const opts = [q.optionA, q.optionB, q.optionC, q.optionD];
-      const container = document.getElementById('qOptions');
-      container.innerHTML = '';
+      document.getElementById("quizCounter").textContent = `Soal ${quizState.idx + 1} / ${total}`;
+      document.getElementById("qNumber").textContent = `Soal ${quizState.idx + 1} dari ${total}`;
+      document.getElementById("quizProgress").style.width = `${((quizState.idx) / total) * 100}%`;
+      document.getElementById("qText").textContent = q.question;
+      document.getElementById("nextBtn").disabled = true;
+      document.getElementById("nextBtn").textContent = quizState.idx + 1 === total ? "Lihat Hasil →" : "Selanjutnya →";
 
-      opts.forEach((opt, i) => {
-        if (!opt) return;
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.innerHTML = `<span class="letter">${letters[i]}</span><span>${escapeHtml(opt)}</span>`;
-        btn.onclick = () => selectAnswer(letters[i], btn);
-        container.appendChild(btn);
-      });
+      const opts = ["A", "B", "C", "D"];
+      document.getElementById("qOptions").innerHTML = opts.map(letter => `
+        <button class="opt-btn" id="qOpt-${letter}" onclick="selectQuizOption('${letter}')">
+          <span class="opt-letter">${letter}</span>
+          <span>${escapeHtml(q["option" + letter])}</span>
+        </button>
+      `).join("");
 
-      document.getElementById('quizProgress').style.width = `${((currentQ) / quizQuestions.length) * 100}%`;
-
-      quizTimeLeft = 20;
-      quizAnswered = false;
-      document.getElementById('nextBtn').disabled = true;
-      updateQuizTimer();
-      clearInterval(quizTimerInterval);
-      quizTimerInterval = setInterval(() => {
-        quizTimeLeft--;
-        updateQuizTimer();
-        if (quizTimeLeft <= 0) {
-          clearInterval(quizTimerInterval);
-          if (!quizAnswered) revealAnswer();
+      updateTimerUI();
+      quizState.timer = setInterval(() => {
+        quizState.timeLeft--;
+        updateTimerUI();
+        if (quizState.timeLeft <= 0) {
+          clearInterval(quizState.timer);
+          if (!quizState.answered) selectQuizOption(null);
         }
       }, 1000);
     }
 
-    function updateQuizTimer() {
-      const el = document.getElementById('quizTimer');
-      el.textContent = `⏱ ${quizTimeLeft}s`;
-      el.className = 'chip';
-      if (quizTimeLeft <= 5) el.classList.add('timer-danger');
-      else if (quizTimeLeft <= 10) el.classList.add('timer-warning');
-      else el.classList.add('timer-safe');
+    function updateTimerUI() {
+      const el = document.getElementById("quizTimer");
+      el.textContent = `⏱ ${quizState.timeLeft}s`;
+      el.classList.toggle("timer-danger", quizState.timeLeft <= 5);
     }
 
-    function selectAnswer(letter, btn) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-      clearInterval(quizTimerInterval);
+    function selectQuizOption(choice) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      clearInterval(quizState.timer);
 
-      const q = quizQuestions[currentQ];
-      const isCorrect = letter === q.correct;
-      if (isCorrect) {
-        quizScore++;
-        btn.classList.add('correct');
-      } else {
-        btn.classList.add('wrong');
-      }
-      revealCorrectAnswer();
-      document.getElementById('nextBtn').disabled = false;
-    }
-
-    function revealAnswer() {
-      quizAnswered = true;
-      clearInterval(quizTimerInterval);
-      revealCorrectAnswer();
-      document.getElementById('nextBtn').disabled = false;
-    }
-
-    function revealCorrectAnswer() {
-      const q = quizQuestions[currentQ];
-      document.querySelectorAll('#qOptions .option-btn').forEach(b => {
-        b.classList.add('disabled');
-        const l = b.querySelector('.letter').textContent;
-        if (l === q.correct) b.classList.add('correct');
+      const q = quizState.list[quizState.idx];
+      const correct = (q.correct || "A").toUpperCase();
+      ["A", "B", "C", "D"].forEach(l => {
+        const btn = document.getElementById(`qOpt-${l}`);
+        btn.disabled = true;
+        if (l === correct) btn.classList.add("correct");
+        else if (l === choice) btn.classList.add("wrong");
       });
+
+      if (choice === correct) {
+        quizState.correct++;
+        quizState.score += 10 + Math.floor(quizState.timeLeft / 4);
+      } else {
+        quizState.wrong++;
+      }
+      document.getElementById("nextBtn").disabled = false;
     }
 
-    function nextQuestion() {
-      currentQ++;
-      if (currentQ >= quizQuestions.length) finishQuiz();
-      else renderQuestion();
+    async function nextQuestion() {
+      quizState.idx++;
+      if (quizState.idx < quizState.list.length) {
+        renderQuizQuestion();
+      } else {
+        document.getElementById("quizProgress").style.width = "100%";
+        await saveScore("Kuis", quizState.score);
+        showResult({
+          emoji: quizState.correct >= quizState.list.length * 0.7 ? "🏆" : "👏",
+          score: quizState.score,
+          label: "Total Poin",
+          title: quizState.correct >= quizState.list.length * 0.7 ? "Luar Biasa!" : "Tetap Semangat!",
+          desc: `${state.user.name} (${state.user.kelas}) telah menyelesaikan kuis.`,
+          stats: [
+            { val: quizState.correct, lbl: "Benar" },
+            { val: quizState.wrong, lbl: "Salah" },
+            { val: `${Math.round((quizState.correct / quizState.list.length) * 100)}%`, lbl: "Akurasi" }
+          ]
+        });
+      }
     }
 
-    function finishQuiz() {
-      clearInterval(quizTimerInterval);
-      showSection('resultSection');
-      const total = quizQuestions.length;
-      const pct = Math.round((quizScore / total) * 100);
-      
-      document.getElementById('finalScore').textContent = quizScore;
-      document.getElementById('scoreCircle').style.setProperty('--deg', `${(pct / 100) * 360}deg`);
-      document.getElementById('scoreCircle').querySelector('.score-label').textContent = `dari ${total}`;
-
-      let emoji, title, desc;
-      if (pct >= 90) { emoji = '🏆'; title = 'Luar Biasa!'; desc = 'Kamu menguasai materi PPLG dengan sempurna!'; }
-      else if (pct >= 80) { emoji = '🌟'; title = 'Hebat!'; desc = 'Pemahamanmu sangat baik. Terus pertahankan!'; }
-      else if (pct >= 60) { emoji = '👍'; title = 'Bagus!'; desc = 'Pemahamanmu cukup baik, tingkatkan lagi ya!'; }
-      else if (pct >= 40) { emoji = '💪'; title = 'Semangat!'; desc = 'Pelajari lagi materinya, kamu pasti bisa!'; }
-      else { emoji = '📚'; title = 'Ayo Belajar Lagi!'; desc = 'Jangan menyerah! Baca materi lalu coba lagi.'; }
-
-      document.getElementById('resultEmoji').textContent = emoji;
-      document.getElementById('resultTitle').textContent = title;
-      document.getElementById('resultDesc').textContent = desc;
-      document.getElementById('resultStats').innerHTML = `
-        <div class="result-stat"><div class="rs-val">${quizScore}</div><div class="rs-lbl">Benar</div></div>
-        <div class="result-stat"><div class="rs-val">${total - quizScore}</div><div class="rs-lbl">Salah</div></div>
-        <div class="result-stat"><div class="rs-val">${pct}%</div><div class="rs-lbl">Akurasi</div></div>
-      `;
-
-      if (pct >= 80) fireConfetti();
-      askAndSaveScore(quizScore, 0);
-    }
-
-    // ============================================================
-    // GAME - DENGAN AUTO LOAD JIKA BELUM SIAP
-    // ============================================================
+    // ================= GAME ABCD =================
     function startGame() {
-      if (allQuestions.length === 0) {
-        console.warn('⚠️ Soal belum siap untuk game, mencoba load ulang...');
-        showToast('⏳ Memuat soal, mohon tunggu...', 'info');
-        showLoadingOverlay('Memuat soal dari server...');
-        
-        loadQuestions(function(success) {
-          hideLoadingOverlay();
-          if (success) {
-            showToast(`✅ ${allQuestions.length} soal siap!`, 'success');
-            startGame();
-          } else {
-            showToast('❌ Gagal memuat soal. Cek Console (F12).', 'error');
-          }
-        });
-        return;
-      }
-
-      console.log(`🎮 Memulai game dengan ${allQuestions.length} soal tersedia`);
-      gameQuestions = shuffleArray([...allQuestions]).slice(0, Math.min(10, allQuestions.length));
-      currentG = 0;
-      gameScore = 0;
-      gameActive = true;
-      showSection('gameSection');
-      renderGameLadder();
-      renderGameQuestion();
+      if (!state.questions.length) return showToast("Belum ada soal! Tambahkan lewat Panel Admin.");
+      gameState = { list: shuffle(state.questions).slice(0, 10), level: 0, score: 0, locked: false };
+      showOnly("gameSection");
+      renderGameLevel();
     }
 
-    function renderGameLadder() {
-      const container = document.getElementById('gameLadder');
-      container.innerHTML = '';
-      const total = gameQuestions.length;
-      for (let i = total - 1; i >= 0; i--) {
-        const div = document.createElement('div');
-        div.className = 'ladder-item';
-        if (i < currentG) div.classList.add('completed');
-        if (i === currentG && gameActive) div.classList.add('active');
-        const reward = i >= total - 3 ? '🌟 Bonus' : '';
-        div.innerHTML = `<span class="num">${i + 1}</span> Level ${i + 1} ${reward ? `<span class="reward">${reward}</span>` : ''}`;
-        container.appendChild(div);
-      }
+    function renderGameLevel() {
+      const total = gameState.list.length;
+      document.getElementById("gameLadder").innerHTML = Array.from({ length: total }, (_, i) => `
+        <div class="ladder-step ${i < gameState.level ? "done" : i === gameState.level ? "active" : ""}">Lv ${i + 1}</div>
+      `).join("");
+
+      const q = gameState.list[gameState.level];
+      gameState.locked = false;
+      document.getElementById("gLevel").textContent = `Level ${gameState.level + 1} dari ${total} · Skor: ${gameState.score}`;
+      document.getElementById("gQuestion").textContent = q.question;
+      document.getElementById("gOptions").innerHTML = ["A", "B", "C", "D"].map(letter => `
+        <button class="opt-btn" id="gOpt-${letter}" onclick="selectGameOption('${letter}')">
+          <span class="opt-letter">${letter}</span>
+          <span>${escapeHtml(q["option" + letter])}</span>
+        </button>
+      `).join("");
     }
 
-    function renderGameQuestion() {
-      if (currentG >= gameQuestions.length) {
-        gameActive = false;
-        showToast(`🎉 Kamu menyelesaikan semua level! Skor: ${gameScore}/${gameQuestions.length}`, 'success');
-        fireConfetti();
-        setTimeout(() => askAndSaveScore(0, gameScore), 500);
-        return;
-      }
-      const q = gameQuestions[currentG];
-      document.getElementById('gLevel').textContent = `Level ${currentG + 1} dari ${gameQuestions.length}`;
-      document.getElementById('gQuestion').textContent = q.question;
+    async function selectGameOption(choice) {
+      if (gameState.locked) return;
+      gameState.locked = true;
+      const q = gameState.list[gameState.level];
+      const correct = (q.correct || "A").toUpperCase();
 
-      const letters = ['A', 'B', 'C', 'D'];
-      const opts = [q.optionA, q.optionB, q.optionC, q.optionD];
-      const container = document.getElementById('gOptions');
-      container.innerHTML = '';
-
-      opts.forEach((opt, i) => {
-        if (!opt) return;
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.innerHTML = `<span class="letter">${letters[i]}</span><span>${escapeHtml(opt)}</span>`;
-        btn.onclick = () => selectGameAnswer(letters[i], btn);
-        container.appendChild(btn);
+      ["A", "B", "C", "D"].forEach(l => {
+        const btn = document.getElementById(`gOpt-${l}`);
+        btn.disabled = true;
+        if (l === correct) btn.classList.add("correct");
+        else if (l === choice) btn.classList.add("wrong");
       });
 
-      renderGameLadder();
-    }
-
-    function selectGameAnswer(letter, btn) {
-      if (!gameActive) return;
-      const q = gameQuestions[currentG];
-      const isCorrect = letter === q.correct;
-
-      document.querySelectorAll('#gOptions .option-btn').forEach(b => b.classList.add('disabled'));
-
-      if (isCorrect) {
-        btn.classList.add('correct');
-        gameScore++;
-        showToast(`✅ Benar! Level ${currentG + 2} menanti...`, 'success');
-        setTimeout(() => {
-          currentG++;
-          renderGameQuestion();
-        }, 900);
-      } else {
-        btn.classList.add('wrong');
-        document.querySelectorAll('#gOptions .option-btn').forEach(b => {
-          const l = b.querySelector('.letter').textContent;
-          if (l === q.correct) b.classList.add('correct');
-        });
-        gameActive = false;
-        showToast(`❌ Salah! Jawaban benar: ${q.correct}. Game Over.`, 'error');
-        setTimeout(() => {
-          alert(`Game Over! 🎮\n\nSkor Akhir: ${gameScore} dari ${gameQuestions.length}\nKamu mencapai Level ${currentG + 1}.`);
-          askAndSaveScore(0, gameScore);
-        }, 1200);
-      }
-    }
-
-    // ============================================================
-    // LEADERBOARD
-    // ============================================================
-    function showLeaderboard() {
-      showSection('leaderboardSection');
-      const container = document.getElementById('leaderboardList');
-      container.innerHTML = '<div class="loading"><div class="spinner"></div><span>Memuat leaderboard...</span></div>';
-
-      google.script.run
-        .withSuccessHandler(function(res) {
-          if (!res.success || res.data.length === 0) {
-            container.innerHTML = '<p style="color:var(--gray);text-align:center;padding:40px">Belum ada data. Jadilah yang pertama!</p>';
-            return;
+      setTimeout(async () => {
+        if (choice === correct) {
+          gameState.score += (gameState.level + 1) * 15;
+          gameState.level++;
+          if (gameState.level < gameState.list.length) {
+            renderGameLevel();
+          } else {
+            await saveScore("Game ABCD", gameState.score);
+            showResult({
+              emoji: "👑",
+              score: gameState.score,
+              label: "Juara Game!",
+              title: "Semua Level Ditaklukkan!",
+              desc: `Hebat! ${state.user.name} berhasil menamatkan Game ABCD!`,
+              stats: [
+                { val: gameState.level, lbl: "Level Selesai" },
+                { val: gameState.score, lbl: "Total Skor" },
+                { val: "100%", lbl: "Status" }
+              ]
+            });
           }
-          container.innerHTML = res.data.map((item, i) => `
-            <div class="lb-item rank-${i + 1}">
-              <div class="lb-rank">#${i + 1}</div>
-              <div class="lb-name">
-                <div class="n">${escapeHtml(item.nama)}</div>
-                <div class="k">${escapeHtml(item.kelas)} · Kuis: ${item.quizScore} · Game: ${item.gameScore}</div>
-              </div>
-              <div class="lb-score">
-                <div class="s">${item.total}</div>
-                <div class="sl">Total Skor</div>
-              </div>
-            </div>
-          `).join('');
-        })
-        .withFailureHandler(function() {
-          container.innerHTML = '<p style="color:var(--danger);text-align:center;padding:40px">Gagal memuat leaderboard.</p>';
-        })
-        .getLeaderboard();
-    }
-
-    // ============================================================
-    // SIMPAN SKOR
-    // ============================================================
-    function askAndSaveScore(quizScore, gameScore) {
-      if (!currentUser.nama) {
-        showNameModal(function(name) {
-          saveUsername(name);
-          doSaveScore(name, quizScore, gameScore);
-        });
-      } else {
-        doSaveScore(currentUser.nama, quizScore, gameScore);
-      }
-    }
-
-    function doSaveScore(nama, quizScore, gameScore) {
-      google.script.run
-        .withSuccessHandler(function(res) {
-          if (res.success) showToast('💾 Skor berhasil disimpan ke leaderboard!', 'success');
-          else showToast('Gagal simpan: ' + res.error, 'error');
-        })
-        .withFailureHandler(function(err) {
-          showToast('Error: ' + err.message, 'error');
-        })
-        .saveScore(nama, currentUser.kelas, quizScore, gameScore);
-    }
-
-    function showNameModal(callback) {
-      const overlay = document.createElement('div');
-      overlay.className = 'modal-overlay';
-      overlay.innerHTML = `
-        <div class="modal">
-          <span class="m-icon">👋</span>
-          <h3>Sebelum Lanjut</h3>
-          <p>Masukkan namamu agar skor tersimpan di leaderboard kelas.</p>
-          <input type="text" id="nameInput" placeholder="Contoh: Budi Santoso" maxlength="50" autocomplete="off">
-          <button class="btn btn-primary" id="nameSubmit">Simpan & Lanjutkan</button>
-        </div>
-      `;
-      document.body.appendChild(overlay);
-      const input = document.getElementById('nameInput');
-      setTimeout(() => input.focus(), 100);
-
-      const submit = () => {
-        const val = input.value.trim();
-        if (val.length < 2) {
-          input.style.borderColor = 'var(--danger)';
-          input.placeholder = 'Nama minimal 2 karakter!';
-          return;
+        } else {
+          if (gameState.score > 0) await saveScore("Game ABCD", gameState.score);
+          showResult({
+            emoji: "💥",
+            score: gameState.score,
+            label: "Skor Akhir",
+            title: "Game Over!",
+            desc: `Terhenti di Level ${gameState.level + 1}. Coba lagi untuk memecahkan rekor!`,
+            stats: [
+              { val: gameState.level, lbl: "Level Lolos" },
+              { val: gameState.score, lbl: "Skor" },
+              { val: correct, lbl: "Jawaban Benar" }
+            ]
+          });
         }
-        overlay.remove();
-        callback(val);
+      }, 900);
+    }
+
+    function showResult({ emoji, score, label, title, desc, stats }) {
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("finalScoreLabel").textContent = label;
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("resultDesc").textContent = desc;
+      document.getElementById("resultStats").innerHTML = stats.map(s => `
+        <div class="stat-pill"><strong>${escapeHtml(s.val)}</strong><span>${escapeHtml(s.lbl)}</span></div>
+      `).join("");
+      showOnly("resultSection");
+    }
+
+    // ================= LEADERBOARD & MATERI =================
+    async function saveScore(mode, score) {
+      const entry = {
+        name: state.user.name,
+        kelas: state.user.kelas,
+        mode,
+        score: Number(score),
+        date: new Date().toLocaleDateString("id-ID")
       };
-
-      document.getElementById('nameSubmit').onclick = submit;
-      input.addEventListener('keypress', e => { if (e.key === 'Enter') submit(); });
-    }
-
-    // ============================================================
-    // LOADING OVERLAY
-    // ============================================================
-    function showLoadingOverlay(text) {
-      const existing = document.getElementById('loadingOverlay');
-      if (existing) existing.remove();
-      
-      const overlay = document.createElement('div');
-      overlay.id = 'loadingOverlay';
-      overlay.className = 'loading-overlay';
-      overlay.innerHTML = `
-        <div class="spinner"></div>
-        <p>${text || 'Memuat...'}</p>
-      `;
-      document.body.appendChild(overlay);
-    }
-
-    function hideLoadingOverlay() {
-      const overlay = document.getElementById('loadingOverlay');
-      if (overlay) overlay.remove();
-    }
-
-    // ============================================================
-    // UTILITAS
-    // ============================================================
-    function shuffleArray(arr) {
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
+      if (isFirebaseOnline && db) {
+        try {
+          const ref = await addDoc(collection(db, "leaderboard"), { ...entry, createdAt: serverTimestamp() });
+          state.leaderboard.push({ id: ref.id, ...entry });
+        } catch {
+          state.leaderboard.push({ id: "lb_" + Date.now(), ...entry });
+        }
+      } else {
+        state.leaderboard.push({ id: "lb_" + Date.now(), ...entry });
       }
-      return arr;
+      saveLocalCache();
+      renderDashboard();
     }
 
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    function showLeaderboard() { showOnly("leaderboardSection"); renderLeaderboard(); }
+    function renderLeaderboard() {
+      const sorted = [...state.leaderboard].sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 20);
+      const box = document.getElementById("leaderboardList");
+      if (!sorted.length) {
+        box.innerHTML = `<div class="admin-card" style="text-align:center;color:var(--gray)">Belum ada skor. Jadilah yang pertama menyelesaikan Kuis atau Game ABCD!</div>`;
+        return;
+      }
+      box.innerHTML = sorted.map((item, i) => `
+        <div class="lb-row">
+          <div class="lb-left">
+            <div class="lb-rank ${i === 0 ? "r1" : i === 1 ? "r2" : i === 2 ? "r3" : ""}">${i + 1}</div>
+            <div>
+              <strong>${escapeHtml(item.name || "Siswa")}</strong>
+              <div style="font-size:12px;color:var(--gray)">${escapeHtml(item.kelas || "X PPLG")} · ${escapeHtml(item.mode || "Kuis")} · ${escapeHtml(item.date || "")}</div>
+            </div>
+          </div>
+          <div class="lb-score">${item.score || 0} pts</div>
+        </div>
+      `).join("");
     }
 
-    function showToast(msg, type) {
-      const existing = document.querySelector('.toast');
-      if (existing) existing.remove();
-      const toast = document.createElement('div');
-      toast.className = 'toast ' + (type || 'info');
-      toast.textContent = msg;
-      document.body.appendChild(toast);
-      setTimeout(() => {
-        toast.style.animation = 'slideInRight 0.3s ease reverse';
-        setTimeout(() => toast.remove(), 300);
-      }, 3500);
+    function showMaterials() { showOnly("materialsSection"); renderMaterials(); }
+    function renderMaterials() {
+      const box = document.getElementById("materialsList");
+      if (!state.materials.length) {
+        box.innerHTML = `<div class="admin-card" style="color:var(--gray)">Belum ada materi belajar.</div>`;
+        return;
+      }
+      box.innerHTML = state.materials.map(m => `
+        <div class="materi-card">
+          <span class="materi-cat">${escapeHtml(m.category || "PPLG")}</span>
+          <h3>${escapeHtml(m.title)}</h3>
+          <p>${escapeHtml(m.description)}</p>
+          <a href="${escapeHtml(m.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="text-decoration:none;align-self:flex-start">Buka Materi ↗</a>
+        </div>
+      `).join("");
     }
 
-    function fireConfetti() {
-      const colors = ['#6C63FF', '#FF6584', '#00C9A7', '#FFD700', '#FFA502'];
-      for (let i = 0; i < 60; i++) {
-        const c = document.createElement('div');
-        c.className = 'confetti';
-        c.style.left = Math.random() * 100 + 'vw';
-        c.style.background = colors[Math.floor(Math.random() * colors.length)];
-        c.style.animationDuration = (2 + Math.random() * 2) + 's';
-        c.style.animationDelay = Math.random() * 0.5 + 's';
-        c.style.width = (6 + Math.random() * 8) + 'px';
-        c.style.height = c.style.width;
-        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-        document.body.appendChild(c);
-        setTimeout(() => c.remove(), 4500);
+    // ================= PANEL ADMIN =================
+    function openAdminAuth() {
+      if (state.isAdmin) {
+        showOnly("adminSection");
+        renderAdminAll();
+      } else {
+        document.getElementById("inAdminPass").value = "";
+        document.getElementById("adminLoginModal").classList.remove("hidden");
       }
     }
 
-    // ============================================================
-    // GLOBAL DEBUG HELPER
-    // ============================================================
-    window.debugLMS = function() {
-      console.log('=== DEBUG LMS PPLG ===');
-      console.log('Jumlah soal tersedia:', allQuestions.length);
-      console.log('Contoh soal:', allQuestions[0]);
-      console.log('User:', currentUser);
-      console.log('Retry count:', retryCount);
-      console.log('Is loading:', isLoadingQuestions);
-    };
-    console.log('💡 Tips: Ketik "debugLMS()" di Console untuk cek status.');
+    function submitAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById("inAdminPass").value;
+      if (pass === ADMIN_PASSWORD) {
+        state.isAdmin = true;
+        sessionStorage.setItem("lms_pplg_admin", "1");
+        closeModal("adminLoginModal");
+        updateUserBadge();
+        showOnly("adminSection");
+        renderAdminAll();
+        showToast("Berhasil masuk ke Panel Admin!");
+      } else {
+        showToast("Password salah! Default: admin123");
+      }
+    }
+
+    function logoutAdmin() {
+      state.isAdmin = false;
+      sessionStorage.removeItem("lms_pplg_admin");
+      updateUserBadge();
+      backToDashboard();
+      showToast("Logout dari Panel Admin.");
+    }
+
+    function switchAdminTab(tab) {
+      ["questions", "announcements", "materials", "leaderboard", "sync"].forEach(t => {
+        document.getElementById(`adminTab-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tabBtn-${t}`).classList.toggle("active", t === tab);
+      });
+    }
+
+    function renderAdminAll() {
+      document.getElementById("cntQ").textContent = state.questions.length;
+      document.getElementById("cntA").textContent = state.announcements.length;
+      document.getElementById("cntM").textContent = state.materials.length;
+      document.getElementById("cntL").textContent = state.leaderboard.length;
+
+      // Soal
+      document.getElementById("adminQuestionsList").innerHTML = state.questions.length
+        ? state.questions.map((q, idx) => `
+          <div class="admin-item">
+            <div class="admin-item-body">
+              <strong>${idx + 1}. ${escapeHtml(q.question)}</strong>
+              <small>A: ${escapeHtml(q.optionA)} | B: ${escapeHtml(q.optionB)} | C: ${escapeHtml(q.optionC)} | D: ${escapeHtml(q.optionD)}</small>
+              <small style="color:var(--accent)">Jawaban Benar: <strong>${escapeHtml(q.correct)}</strong></small>
+            </div>
+            <div class="admin-actions">
+              <button class="btn btn-secondary btn-sm" onclick="editQuestion('${q.id}')">✏️ Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteQuestion('${q.id}')">🗑️ Hapus</button>
+            </div>
+          </div>`).join("")
+        : `<p style="color:var(--gray)">Belum ada soal.</p>`;
+
+      // Pengumuman
+      document.getElementById("adminAnnounceList").innerHTML = state.announcements.length
+        ? state.announcements.map(a => `
+          <div class="admin-item">
+            <div class="admin-item-body">
+              <strong>${escapeHtml(a.title)}</strong>
+              <small>${escapeHtml(a.date)} — ${escapeHtml(a.content)}</small>
+            </div>
+            <div class="admin-actions">
+              <button class="btn btn-secondary btn-sm" onclick="editAnnouncement('${a.id}')">✏️ Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${a.id}')">🗑️ Hapus</button>
+            </div>
+          </div>`).join("")
+        : `<p style="color:var(--gray)">Belum ada pengumuman.</p>`;
+
+      // Materi
+      document.getElementById("adminMaterialsList").innerHTML = state.materials.length
+        ? state.materials.map(m => `
+          <div class="admin-item">
+            <div class="admin-item-body">
+              <strong>[${escapeHtml(m.category)}] ${escapeHtml(m.title)}</strong>
+              <small>${escapeHtml(m.description)} · ${escapeHtml(m.link)}</small>
+            </div>
+            <div class="admin-actions">
+              <button class="btn btn-secondary btn-sm" onclick="editMaterial('${m.id}')">✏️ Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteMaterial('${m.id}')">🗑️ Hapus</button>
+            </div>
+          </div>`).join("")
+        : `<p style="color:var(--gray)">Belum ada materi.</p>`;
+
+      // Leaderboard
+      const sortedLb = [...state.leaderboard].sort((a, b) => (b.score || 0) - (a.score || 0));
+      document.getElementById("adminLeaderboardList").innerHTML = sortedLb.length
+        ? sortedLb.map(l => `
+          <div class="admin-item">
+            <div class="admin-item-body">
+              <strong>${escapeHtml(l.name)} (${escapeHtml(l.kelas || "-")}) — ${l.score} pts</strong>
+              <small>Mode: ${escapeHtml(l.mode || "Kuis")} · ${escapeHtml(l.date || "")}</small>
+            </div>
+            <div class="admin-actions">
+              <button class="btn btn-danger btn-sm" onclick="deleteLeaderboardItem('${l.id}')">🗑️ Hapus</button>
+            </div>
+          </div>`).join("")
+        : `<p style="color:var(--gray)">Leaderboard kosong.</p>`;
+    }
+
+    // ---- CRUD HELPER (HYBRID FIREBASE + LOKAL) ----
+    async function saveRecord(colName, arrKey, editId, payload) {
+      if (editId) {
+        if (isFirebaseOnline && db && !editId.startsWith("d") && !editId.startsWith("loc_")) {
+          try { await updateDoc(doc(db, colName, editId), payload); } catch (e) { console.warn(e); }
+        }
+        const i = state[arrKey].findIndex(x => x.id === editId);
+        if (i >= 0) state[arrKey][i] = { id: editId, ...payload };
+      } else {
+        let newId = "loc_" + Date.now() + "_" + Math.floor(Math.random() * 999);
+        if (isFirebaseOnline && db) {
+          try {
+            const ref = await addDoc(collection(db, colName), payload);
+            newId = ref.id;
+          } catch (e) { console.warn(e); }
+        }
+        state[arrKey].unshift({ id: newId, ...payload });
+      }
+      saveLocalCache();
+      renderDashboard();
+      renderMaterials();
+      renderLeaderboard();
+      renderAdminAll();
+    }
+
+    async function deleteRecord(colName, arrKey, id) {
+      if (isFirebaseOnline && db && !id.startsWith("d") && !id.startsWith("loc_") && !id.startsWith("lb_")) {
+        try { await deleteDoc(doc(db, colName, id)); } catch (e) { console.warn(e); }
+      }
+      state[arrKey] = state[arrKey].filter(x => x.id !== id);
+      saveLocalCache();
+      renderDashboard();
+      renderMaterials();
+      renderLeaderboard();
+      renderAdminAll();
+    }
+
+    // ---- CRUD SOAL ----
+    async function saveQuestion(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editQId").value;
+      await saveRecord("questions", "questions", editId, {
+        question: document.getElementById("inQText").value.trim(),
+        optionA: document.getElementById("inQA").value.trim(),
+        optionB: document.getElementById("inQB").value.trim(),
+        optionC: document.getElementById("inQC").value.trim(),
+        optionD: document.getElementById("inQD").value.trim(),
+        correct: document.getElementById("inQCorrect").value
+      });
+      resetQuestionForm();
+      showToast(editId ? "Soal berhasil diperbarui!" : "Soal baru ditambahkan!");
+    }
+    function editQuestion(id) {
+      const q = state.questions.find(x => x.id === id);
+      if (!q) return;
+      document.getElementById("editQId").value = q.id;
+      document.getElementById("inQText").value = q.question;
+      document.getElementById("inQA").value = q.optionA;
+      document.getElementById("inQB").value = q.optionB;
+      document.getElementById("inQC").value = q.optionC;
+      document.getElementById("inQD").value = q.optionD;
+      document.getElementById("inQCorrect").value = q.correct || "A";
+      document.getElementById("qFormTitle").textContent = "✏️ Edit Soal";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function resetQuestionForm() {
+      document.getElementById("editQId").value = "";
+      ["inQText", "inQA", "inQB", "inQC", "inQD"].forEach(i => document.getElementById(i).value = "");
+      document.getElementById("inQCorrect").value = "A";
+      document.getElementById("qFormTitle").textContent = "➕ Tambah Soal Baru";
+    }
+    async function deleteQuestion(id) {
+      if (!confirm("Hapus soal ini?")) return;
+      await deleteRecord("questions", "questions", id);
+      showToast("Soal dihapus!");
+    }
+    async function deleteAllQuestions() {
+      if (!confirm("Yakin hapus SEMUA soal?")) return;
+      for (const q of [...state.questions]) await deleteRecord("questions", "questions", q.id);
+      showToast("Semua soal berhasil dihapus!");
+    }
+
+    // ---- CRUD PENGUMUMAN ----
+    async function saveAnnouncement(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editAId").value;
+      await saveRecord("announcements", "announcements", editId, {
+        title: document.getElementById("inATitle").value.trim(),
+        date: document.getElementById("inADate").value.trim(),
+        content: document.getElementById("inAContent").value.trim()
+      });
+      resetAnnouncementForm();
+      showToast("Pengumuman disimpan!");
+    }
+    function editAnnouncement(id) {
+      const a = state.announcements.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById("editAId").value = a.id;
+      document.getElementById("inATitle").value = a.title;
+      document.getElementById("inADate").value = a.date;
+      document.getElementById("inAContent").value = a.content;
+      document.getElementById("aFormTitle").textContent = "✏️ Edit Pengumuman";
+    }
+    function resetAnnouncementForm() {
+      document.getElementById("editAId").value = "";
+      ["inATitle", "inADate", "inAContent"].forEach(i => document.getElementById(i).value = "");
+      document.getElementById("aFormTitle").textContent = "➕ Tambah Pengumuman";
+    }
+    async function deleteAnnouncement(id) {
+      if (!confirm("Hapus pengumuman ini?")) return;
+      await deleteRecord("announcements", "announcements", id);
+      showToast("Pengumuman dihapus!");
+    }
+
+    // ---- CRUD MATERI ----
+    async function saveMaterial(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editMId").value;
+      await saveRecord("materials", "materials", editId, {
+        category: document.getElementById("inMCat").value.trim(),
+        title: document.getElementById("inMTitle").value.trim(),
+        description: document.getElementById("inMDesc").value.trim(),
+        link: document.getElementById("inMLink").value.trim()
+      });
+      resetMaterialForm();
+      showToast("Materi disimpan!");
+    }
+    function editMaterial(id) {
+      const m = state.materials.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById("editMId").value = m.id;
+      document.getElementById("inMCat").value = m.category;
+      document.getElementById("inMTitle").value = m.title;
+      document.getElementById("inMDesc").value = m.description;
+      document.getElementById("inMLink").value = m.link;
+      document.getElementById("mFormTitle").textContent = "✏️ Edit Materi Belajar";
+    }
+    function resetMaterialForm() {
+      document.getElementById("editMId").value = "";
+      ["inMCat", "inMTitle", "inMDesc", "inMLink"].forEach(i => document.getElementById(i).value = "");
+      document.getElementById("mFormTitle").textContent = "➕ Tambah Materi Belajar";
+    }
+    async function deleteMaterial(id) {
+      if (!confirm("Hapus materi ini?")) return;
+      await deleteRecord("materials", "materials", id);
+      showToast("Materi dihapus!");
+    }
+
+    // ---- CRUD LEADERBOARD ----
+    async function deleteLeaderboardItem(id) {
+      if (!confirm("Hapus skor siswa ini?")) return;
+      await deleteRecord("leaderboard", "leaderboard", id);
+      showToast("Skor dihapus!");
+    }
+    async function resetLeaderboard() {
+      if (!confirm("Reset SEMUA skor Leaderboard?")) return;
+      for (const l of [...state.leaderboard]) await deleteRecord("leaderboard", "leaderboard", l.id);
+      showToast("Leaderboard berhasil di-reset!");
+    }
+
+    // ---- UPLOAD OTOMATIS 1-KLIK KE FIREBASE ----
+    async function seedToFirebase() {
+      if (!db) return showToast("Firebase belum aktif.");
+      if (!confirm("Upload semua Soal, Pengumuman, dan Materi yang ada saat ini ke Firebase Firestore?")) return;
+      showToast("⏳ Mengunggah data ke Firebase...");
+      try {
+        for (const q of state.questions) {
+          const { id, ...data } = q;
+          await addDoc(collection(db, "questions"), data);
+        }
+        for (const a of state.announcements) {
+          const { id, ...data } = a;
+          await addDoc(collection(db, "announcements"), data);
+        }
+        for (const m of state.materials) {
+          const { id, ...data } = m;
+          await addDoc(collection(db, "materials"), data);
+        }
+        isFirebaseOnline = true;
+        await refreshAllData();
+        showToast("✅ Semua data berhasil masuk ke Firebase!");
+      } catch (err) {
+        alert("Gagal upload ke Firebase: " + err.message + "\n\nPastikan Firestore Rules sudah diubah dan klik Publish.");
+      }
+    }
+
+    function restoreDefaultData() {
+      if (!confirm("Kembalikan 20 Soal, 3 Pengumuman, dan 6 Materi bawaan ke tampilan lokal?")) return;
+      state.questions = structuredClone(DEFAULT_QUESTIONS);
+      state.announcements = structuredClone(DEFAULT_ANNOUNCEMENTS);
+      state.materials = structuredClone(DEFAULT_MATERIALS);
+      saveLocalCache();
+      renderDashboard();
+      renderMaterials();
+      renderAdminAll();
+      showToast("Data bawaan berhasil dikembalikan!");
+    }
+
+    // Expose ke window untuk onclick HTML
+    Object.assign(window, {
+      backToDashboard, confirmBack, openProfileModal, closeModal, saveProfile,
+      startQuiz, selectQuizOption, nextQuestion,
+      startGame, selectGameOption,
+      showLeaderboard, showMaterials, refreshAllData,
+      openAdminAuth, submitAdminLogin, logoutAdmin, switchAdminTab,
+      saveQuestion, editQuestion, resetQuestionForm, deleteQuestion, deleteAllQuestions,
+      saveAnnouncement, editAnnouncement, resetAnnouncementForm, deleteAnnouncement,
+      saveMaterial, editMaterial, resetMaterialForm, deleteMaterial,
+      deleteLeaderboardItem, resetLeaderboard, seedToFirebase, restoreDefaultData
+    });
+
+    // STARTUP
+    updateUserBadge();
+    refreshAllData();
   </script>
 </body>
 </html>
