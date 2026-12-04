@@ -1,1771 +1,3392 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LMS PPLG - SMKS Kristen 2 Tomohon</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TerasFood — Rumah Kopi Teras Tondano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     :root {
-      --primary: #6C63FF;
-      --primary-dark: #5A52D5;
-      --primary-light: #8B84FF;
-      --secondary: #FF6584;
-      --accent: #00C9A7;
-      --warning: #FFA502;
-      --danger: #FF4757;
-      --gold: #FFD700;
-      --silver: #C0C0C0;
-      --bronze: #CD7F32;
-      --dark: #1A1A2E;
-      --darker: #0F0F1A;
-      --card: #16162A;
-      --card-hover: #1E1E38;
-      --border: rgba(255, 255, 255, 0.08);
-      --light: #F8F9FD;
-      --gray: #A0A0B8;
-      --radius: 18px;
-      --radius-sm: 12px;
-      --shadow: 0 10px 40px rgba(108, 99, 255, 0.18);
+      --coffee-950: #1E110A;
+      --coffee-900: #2C1A10;
+      --coffee-800: #4A2C1A;
+      --coffee-700: #6B3F24;
+      --coffee-600: #8B5430;
+      --coffee-500: #A96B3D;
+      --coffee-100: #F4E9DE;
+      --coffee-50: #FBF7F2;
+      --amber-500: #D9822B;
+      --amber-600: #B96818;
+      --amber-100: #FEF3E2;
+      --green-600: #1E7E4A;
+      --green-100: #E5F6EC;
+      --red-600: #C93535;
+      --red-100: #FDECEC;
+      --blue-600: #2563EB;
+      --blue-100: #EBF3FF;
+      --gray-900: #1F1B18;
+      --gray-700: #4A413B;
+      --gray-600: #6E6259;
+      --gray-400: #A3988F;
+      --gray-200: #E8DFD6;
+      --gray-100: #F4EFEA;
+      --white: #FFFFFF;
+      --shadow-sm: 0 2px 8px rgba(44, 26, 16, 0.06);
+      --shadow-md: 0 10px 28px rgba(44, 26, 16, 0.10);
+      --shadow-lg: 0 24px 60px rgba(44, 26, 16, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
     }
 
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at top right, #1D1B3A 0%, var(--darker) 55%);
-      color: var(--light);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(145deg, #F3EAE0 0%, #FBF7F2 55%, #EDE0D2 100%);
+      color: var(--gray-900);
       min-height: 100vh;
-      line-height: 1.6;
       display: flex;
       flex-direction: column;
     }
 
-    .hidden { display: none !important; }
-
-    /* STATUS BANNER */
-    .status-bar {
-      font-size: 13px;
+    /* ===== LOGIN GATEWAY SCREEN ===== */
+    .login-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+    .login-brand {
       text-align: center;
-      padding: 8px 16px;
-      background: rgba(255, 165, 2, 0.14);
-      border-bottom: 1px solid rgba(255, 165, 2, 0.3);
-      color: #FFD166;
+      margin-bottom: 22px;
     }
-    .status-bar.online {
-      background: rgba(0, 201, 167, 0.12);
-      border-bottom-color: rgba(0, 201, 167, 0.25);
-      color: #6FFFE9;
-    }
-
-    /* HEADER */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 24px;
-      background: rgba(15, 15, 26, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-    .logo-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    .logo-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, var(--coffee-700), var(--coffee-900));
       display: grid;
       place-items: center;
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: 20px;
       color: #fff;
-      box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+      font-size: 32px;
+      box-shadow: 0 10px 24px rgba(74, 44, 26, 0.25);
     }
-    .logo-text h1 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 18px;
-      line-height: 1.1;
+    .login-brand h1 {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--coffee-900);
+      letter-spacing: -0.4px;
     }
-    .logo-text span {
-      font-size: 12px;
-      color: var(--gray);
+    .login-brand p {
+      font-size: 13px;
+      color: var(--gray-600);
+      margin-top: 3px;
     }
-    .header-right {
+    .login-status-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--coffee-50);
+      color: var(--coffee-800);
+      border: 1px solid var(--gray-200);
+    }
+    .role-selector-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gray-600);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--gray-100);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .role-tab {
+      border: none;
+      background: transparent;
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-600);
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
     }
-    .user-badge, .admin-btn-top {
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
+    .role-tab.active {
+      background: var(--white);
+      color: var(--coffee-900);
+      box-shadow: 0 3px 10px rgba(44, 26, 16, 0.10);
+    }
+    .quick-fill-chip {
+      width: 100%;
+      border: 1px dashed var(--coffee-500);
+      background: var(--coffee-50);
+      color: var(--coffee-800);
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--light);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      transition: background 0.15s;
     }
-    .user-badge:hover { border-color: var(--primary); background: var(--card-hover); }
-    .admin-btn-top {
-      background: rgba(108, 99, 255, 0.16);
-      border-color: rgba(108, 99, 255, 0.45);
-      color: #CFCBFF;
+    .quick-fill-chip:hover { background: var(--coffee-100); }
+    .pw-wrap { position: relative; }
+    .pw-toggle {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 15px;
+      color: var(--gray-600);
+      padding: 4px;
     }
-    .admin-btn-top:hover { background: var(--primary); color: #fff; }
+    .login-footer {
+      text-align: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--gray-100);
+      font-size: 11.5px;
+      color: var(--gray-400);
+    }
 
-    /* LAYOUT */
-    .container {
+    /* ===== MAIN APPLICATION SHELL ===== */
+    .app-shell {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 20px 60px;
-      flex: 1;
-    }
-
-    /* HERO */
-    .hero-card {
-      background: linear-gradient(135deg, rgba(108, 99, 255, 0.22), rgba(255, 101, 132, 0.12)), var(--card);
-      border: 1px solid rgba(108, 99, 255, 0.3);
-      border-radius: 24px;
-      padding: 32px;
-      margin-bottom: 32px;
-      box-shadow: var(--shadow);
-    }
-    .hero-badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(108, 99, 255, 0.25);
-      color: #D8D5FF;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-    .hero-card h2 {
-      font-family: 'Poppins', sans-serif;
-      font-size: clamp(24px, 4vw, 34px);
-      margin-bottom: 10px;
-    }
-    .hero-card h2 span { color: var(--primary-light); }
-    .hero-card p { color: var(--gray); max-width: 720px; font-size: 15px; }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 14px;
-      margin-top: 24px;
-    }
-    .hero-stat {
-      background: rgba(15, 15, 26, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-    .hero-stat .val {
-      font-family: 'Poppins', sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .hero-stat .lbl { font-size: 12px; color: var(--gray); }
-
-    .section-title {
-      font-family: 'Poppins', sans-serif;
-      font-size: 18px;
-      margin: 28px 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    /* MENU GRID */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 18px;
-    }
-    .menu-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      min-height: 100vh;
+      background: var(--coffee-50);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      box-shadow: var(--shadow-md);
     }
-    .menu-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary);
-      background: var(--card-hover);
-    }
-    .icon-wrap {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-    }
-    .icon-quiz { background: rgba(108, 99, 255, 0.2); }
-    .icon-game { background: rgba(255, 101, 132, 0.2); }
-    .icon-board { background: rgba(255, 215, 0, 0.18); }
-    .icon-materi { background: rgba(0, 201, 167, 0.2); }
-    .menu-card h3 { font-family: 'Poppins', sans-serif; font-size: 17px; }
-    .menu-card p { font-size: 13.5px; color: var(--gray); flex: 1; }
-    .tag {
-      align-self: flex-start;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: rgba(255,255,255,0.07);
-      color: #D8D8EC;
+    .app-shell.customer-shell {
+      max-width: 960px;
     }
 
-    /* ANNOUNCEMENTS */
-    .announce-list { display: grid; gap: 12px; }
-    .announce-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: var(--radius-sm);
-      padding: 16px 18px;
-    }
-    .announce-head {
+    /* Top App Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--coffee-900), var(--coffee-800));
+      color: #fff;
+      padding: 13px 18px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.15);
+    }
+    .app-header-left {
+      display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
+      min-width: 0;
     }
-    .announce-head h4 { font-size: 15px; }
-    .announce-date { font-size: 12px; color: var(--primary-light); font-weight: 600; }
-    .announce-item p { font-size: 13.5px; color: var(--gray); }
+    .app-header h2 {
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-sub {
+      font-size: 11px;
+      color: #DFCBB9;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .back-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 17px;
+      transition: background 0.15s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.24); }
+    .header-btn {
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .header-btn:hover { background: rgba(255,255,255,0.22); }
+    .header-btn.logout-btn {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #FECACA;
+    }
+    .header-btn.logout-btn:hover { background: rgba(239, 68, 68, 0.35); }
+    .badge-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--amber-500);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+      border: 2px solid var(--coffee-800);
+    }
 
-    /* BUTTONS */
+    .app-body {
+      flex: 1;
+      padding: 18px 16px 88px;
+    }
+    @media (min-width: 768px) {
+      .app-body { padding: 24px 28px 92px; }
+    }
+
+    /* Sticky Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1120px;
+      background: var(--white);
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px 10px;
+      z-index: 85;
+      box-shadow: 0 -4px 16px rgba(44, 26, 16, 0.06);
+    }
+    .customer-shell .bottom-nav { max-width: 960px; }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--gray-400);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      position: relative;
+      transition: color 0.15s;
+    }
+    .nav-item.active { color: var(--coffee-800); }
+    .nav-item.active .nav-icon {
+      background: var(--coffee-100);
+      color: var(--coffee-800);
+    }
+    .nav-icon {
+      width: 36px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .nav-badge {
+      position: absolute;
+      top: 0;
+      right: 6px;
+      background: var(--red-600);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    /* ===== REUSABLE UI COMPONENTS ===== */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+    }
     .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: none;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--coffee-700), var(--coffee-800));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(74, 44, 26, 0.24);
+    }
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber-500), var(--amber-600));
       color: #fff;
     }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
-    .btn-accent { background: var(--accent); color: #092621; }
-    .btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
-    .btn-danger { background: var(--danger); }
-    .btn-danger:hover:not(:disabled) { filter: brightness(1.08); }
-    .btn-warning { background: var(--warning); color: #1A1200; }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      color: var(--light);
+    .btn-success {
+      background: var(--green-600);
+      color: #fff;
     }
-    .btn-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
-    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 9px; }
-
-    /* QUIZ & GAME */
-    .panel-box { max-width: 820px; margin: 0 auto; }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+    .btn-outline {
+      background: var(--white);
+      color: var(--coffee-800);
+      border: 1.5px solid var(--gray-200);
     }
-    .chip-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--card);
-      border: 1px solid var(--border);
+    .btn-outline:hover { background: var(--coffee-50); }
+    .btn-danger {
+      background: var(--red-100);
+      color: var(--red-600);
     }
-    .chip.timer-danger { color: #FF6B81; border-color: rgba(255, 71, 87, 0.5); }
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: rgba(255,255,255,0.08);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transition: width 0.3s;
-    }
-    .question-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      margin-bottom: 20px;
-    }
-    .question-number {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary-light);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-    .question-text {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 22px;
-    }
-    .options-grid {
-      display: grid;
-      gap: 12px;
-    }
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid var(--border);
-      color: var(--light);
-      font-family: inherit;
-      font-size: 14.5px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: 0.2s;
-    }
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: rgba(108, 99, 255, 0.12);
-    }
-    .opt-letter {
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-      border-radius: 8px;
-      background: rgba(255,255,255,0.08);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .opt-btn.correct {
-      background: rgba(0, 201, 167, 0.18);
-      border-color: var(--accent);
-      color: #BFFCF0;
-    }
-    .opt-btn.wrong {
-      background: rgba(255, 71, 87, 0.18);
-      border-color: var(--danger);
-      color: #FFD0D5;
-    }
-    .quiz-nav {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
+    .btn-sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 9px;
     }
 
-    /* RESULT */
-    .result-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 24px;
-      text-align: center;
-    }
-    .score-circle {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      margin: 14px auto 20px;
-      background: linear-gradient(135deg, rgba(108, 99, 255, 0.25), rgba(0, 201, 167, 0.2));
-      border: 4px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .score-value { font-family: 'Poppins', sans-serif; font-size: 38px; font-weight: 800; line-height: 1; }
-    .score-label { font-size: 12px; color: var(--gray); margin-top: 4px; }
-    .result-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 22px 0;
-    }
-    .stat-pill {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .stat-pill strong { display: block; font-size: 20px; }
-    .stat-pill span { font-size: 12px; color: var(--gray); }
-
-    /* GAME LADDER */
-    .game-ladder {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-    .ladder-step {
-      text-align: center;
-      padding: 8px 4px;
-      border-radius: 10px;
+    .form-group { margin-bottom: 13px; }
+    .form-label {
+      display: block;
       font-size: 12px;
       font-weight: 700;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--gray);
+      color: var(--coffee-900);
+      margin-bottom: 5px;
     }
-    .ladder-step.active { background: var(--primary); color: #fff; border-color: var(--primary-light); }
-    .ladder-step.done { background: rgba(0, 201, 167, 0.2); color: var(--accent); border-color: var(--accent); }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: var(--white);
+      color: var(--gray-900);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--coffee-600);
+      box-shadow: 0 0 0 3px rgba(139, 84, 48, 0.12);
+    }
+    .form-textarea { resize: vertical; min-height: 76px; }
 
-    /* LEADERBOARD */
-    .leaderboard-list { display: grid; gap: 10px; }
-    .lb-row {
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-waiting { background: var(--blue-100); color: var(--blue-600); }
+    .badge-process { background: var(--amber-100); color: #B45D09; }
+    .badge-done { background: var(--green-100); color: var(--green-600); }
+    .badge-cancel { background: var(--red-100); color: var(--red-600); }
+    .badge-neutral { background: var(--gray-100); color: var(--gray-600); }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-pill {
+      border: 1px solid var(--gray-200);
+      background: var(--white);
+      color: var(--gray-600);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .tab-pill.active {
+      background: var(--coffee-800);
+      border-color: var(--coffee-800);
+      color: #fff;
+    }
+
+    /* ===== HERO & HOME ===== */
+    .hero-card {
+      background: linear-gradient(135deg, var(--coffee-800) 0%, var(--coffee-600) 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: '☕';
+      position: absolute;
+      right: 8px;
+      bottom: -16px;
+      font-size: 92px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .hero-greeting { font-size: 12.5px; color: #EAD8C8; margin-bottom: 2px; }
+    .hero-name { font-size: 21px; font-weight: 800; margin-bottom: 10px; }
+    .store-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.16);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+    .dot-open { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; display: inline-block; }
+    .dot-closed { width: 8px; height: 8px; border-radius: 50%; background: #F87171; display: inline-block; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 10px;
+    }
+    .section-head h3 { font-size: 15.5px; font-weight: 800; color: var(--coffee-900); }
+    .section-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--coffee-700);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Menu Cards Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .menu-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    }
+    .menu-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .menu-thumb {
+      height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      position: relative;
+    }
+    .menu-cat-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255,255,255,0.92);
+      color: var(--coffee-800);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .menu-info {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .menu-title { font-size: 13.5px; font-weight: 700; color: var(--gray-900); line-height: 1.3; }
+    .menu-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .menu-price { font-size: 13.5px; font-weight: 800; color: var(--coffee-700); }
+    .add-circle {
+      width: 31px;
+      height: 31px;
+      border-radius: 9px;
+      border: none;
+      background: var(--coffee-800);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .add-circle:hover { background: var(--amber-500); }
+
+    /* Menu Row (List View) */
+    .menu-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .menu-list { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+    .menu-row {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: box-shadow 0.15s;
+    }
+    .menu-row:hover { box-shadow: var(--shadow-sm); }
+    .menu-row-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+    .menu-row-info { flex: 1; min-width: 0; }
+    .menu-row-desc {
+      font-size: 11.5px;
+      color: var(--gray-600);
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Search box */
+    .search-box { position: relative; margin-bottom: 12px; }
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: var(--white);
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--coffee-600); }
+    .search-box span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      color: var(--gray-400);
+    }
+
+    /* Quantity stepper */
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coffee-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: none;
+      background: var(--white);
+      color: var(--coffee-900);
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .qty-val { min-width: 22px; text-align: center; font-size: 13.5px; font-weight: 800; }
+
+    /* Option cards */
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .option-card {
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+    }
+    .option-card.selected {
+      border-color: var(--coffee-700);
+      background: var(--coffee-100);
+    }
+    .option-card .opt-icon { font-size: 20px; margin-bottom: 4px; display: block; }
+    .option-card .opt-title { font-size: 13px; font-weight: 700; color: var(--coffee-900); }
+    .option-card .opt-sub { font-size: 11px; color: var(--gray-600); }
+
+    /* Timeline Status */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 14px 0;
+      padding-left: 6px;
+    }
+    .tl-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      position: relative;
+    }
+    .tl-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 28px;
+      bottom: -16px;
+      width: 2px;
+      background: var(--gray-200);
+    }
+    .tl-step.done:not(:last-child)::before { background: var(--green-600); }
+    .tl-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gray-200);
+      color: var(--gray-600);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .tl-step.done .tl-dot { background: var(--green-600); color: #fff; }
+    .tl-step.active .tl-dot {
+      background: var(--amber-500);
+      color: #fff;
+      box-shadow: 0 0 0 4px var(--amber-100);
+    }
+    .tl-step.cancel .tl-dot { background: var(--red-600); color: #fff; }
+    .tl-title { font-size: 13.5px; font-weight: 700; color: var(--gray-900); }
+    .tl-sub { font-size: 11.5px; color: var(--gray-600); }
+
+    /* Admin Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 11.5px; font-weight: 600; color: var(--gray-600); margin-bottom: 5px; }
+    .stat-val { font-size: 21px; font-weight: 800; color: var(--coffee-900); }
+    .stat-sub { font-size: 11px; color: var(--green-600); font-weight: 600; margin-top: 3px; }
+
+    /* Bar Chart */
+    .chart-box {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 155px;
+      padding: 16px 8px 4px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .chart-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .chart-bar-wrap {
+      width: 100%;
+      max-width: 38px;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+    }
+    .chart-bar {
+      width: 100%;
+      border-radius: 7px 7px 3px 3px;
+      background: linear-gradient(180deg, var(--amber-500), var(--coffee-700));
+      transition: height 0.35s ease;
+      min-height: 6px;
+    }
+    .chart-lbl { font-size: 10.5px; font-weight: 600; color: var(--gray-600); }
+    .chart-val { font-size: 9.5px; font-weight: 700; color: var(--coffee-800); }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #D5CCC4;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .switch input:checked + .slider { background: var(--green-600); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* Setting Rows */
+    .setting-item {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .setting-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
-    }
-    .lb-left { display: flex; align-items: center; gap: 14px; }
-    .lb-rank {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      background: rgba(255,255,255,0.07);
-    }
-    .lb-rank.r1 { background: rgba(255, 215, 0, 0.2); color: var(--gold); }
-    .lb-rank.r2 { background: rgba(192, 192, 192, 0.2); color: var(--silver); }
-    .lb-rank.r3 { background: rgba(205, 127, 50, 0.2); color: var(--bronze); }
-    .lb-score { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 800; color: var(--accent); }
-
-    /* MATERIALS */
-    .materi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .materi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .materi-cat {
-      align-self: flex-start;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 201, 167, 0.16);
-      color: var(--accent);
-    }
-    .materi-card p { font-size: 13.5px; color: var(--gray); flex: 1; }
-
-    /* ADMIN PANEL */
-    .admin-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-    }
-    .tab-btn {
-      padding: 9px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--gray);
-      font-weight: 600;
-      font-size: 13.5px;
       cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .admin-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-    .admin-list { display: grid; gap: 10px; margin-top: 14px; }
-    .admin-item {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .admin-item-body { flex: 1; min-width: 220px; }
-    .admin-item-body small { color: var(--gray); display: block; margin-top: 4px; font-size: 12.5px; }
-    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    /* FORMS & MODAL */
-    .form-grid { display: grid; gap: 12px; }
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    label.field-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--gray); margin-bottom: 5px; }
-    input, textarea, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0F0F1C;
-      color: var(--light);
       font-family: inherit;
-      font-size: 14px;
+      text-align: left;
     }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); }
+    .setting-head-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13.5px; color: var(--gray-900); }
+    .setting-panel { padding: 12px 14px 14px; border-top: 1px solid var(--gray-100); }
+
+    /* Order Card */
+    .order-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .order-card:hover { border-color: var(--coffee-500); box-shadow: var(--shadow-sm); }
+
+    /* Toast Notification */
+    .toast-wrap {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      pointer-events: none;
+      width: max-content;
+      max-width: 92vw;
+    }
+    .toast {
+      background: var(--coffee-900);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Modal & Print Receipt */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      display: grid;
-      place-items: center;
+      background: rgba(25, 15, 10, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
       padding: 16px;
-      z-index: 100;
     }
+    .modal-backdrop.open { display: flex; }
     .modal-box {
+      background: var(--white);
+      border-radius: 18px;
       width: 100%;
-      max-width: 480px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    }
-    .modal-box h3 { font-family: 'Poppins', sans-serif; margin-bottom: 14px; }
-
-    /* TOAST */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #1F1F3A;
-      border: 1px solid var(--primary);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-      z-index: 200;
-      max-width: 340px;
-    }
-
-    footer {
-      text-align: center;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
       padding: 20px;
-      font-size: 12.5px;
-      color: var(--gray);
-      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
     }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { font-size: 16px; font-weight: 800; color: var(--coffee-900); }
+    .close-x {
+      border: none;
+      background: var(--gray-100);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .receipt {
+      font-family: 'Courier New', Courier, monospace;
+      background: #FFFDF9;
+      border: 1px dashed var(--gray-400);
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .receipt-center { text-align: center; }
+    .receipt-hr { border: none; border-top: 1px dashed var(--gray-400); margin: 8px 0; }
+    .receipt-row { display: flex; justify-content: space-between; gap: 8px; }
 
-    @media (max-width: 640px) {
-      .form-row-2 { grid-template-columns: 1fr; }
-      .game-ladder { grid-template-columns: repeat(5, 1fr); }
-      .hero-card { padding: 22px; }
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--gray-600);
+    }
+    .empty-state .empty-ic { font-size: 44px; margin-bottom: 8px; }
+
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .flex-gap { display: flex; align-items: center; gap: 8px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mb-12 { margin-bottom: 12px; }
+    .text-muted { color: var(--gray-600); font-size: 12.5px; }
+    .text-bold { font-weight: 700; }
+    .price-lg { font-size: 18px; font-weight: 800; color: var(--coffee-800); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #receiptModal, #receiptModal * { visibility: visible; }
+      #receiptModal { position: absolute; inset: 0; background: #fff; }
+      #receiptModal .modal-box { box-shadow: none; max-width: 100%; }
+      #receiptModal .no-print { display: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <div id="statusBar" class="status-bar">⏳ Menghubungkan ke Firebase...</div>
+  <!-- ===== DYNAMIC ROOT ===== -->
+  <div id="appRoot"></div>
 
-  <!-- HEADER -->
-  <header>
-    <div class="logo" onclick="backToDashboard()">
-      <div class="logo-icon">L</div>
-      <div class="logo-text">
-        <h1>LMS PPLG</h1>
-        <span>SMKS Kristen 2 Tomohon · Kelas 10</span>
-      </div>
-    </div>
-    <div class="header-right">
-      <button class="user-badge" id="userBadge" onclick="openProfileModal()">👤 Siswa</button>
-      <button class="admin-btn-top" id="adminTopBtn" onclick="openAdminAuth()">⚙️ Admin</button>
-    </div>
-  </header>
+  <!-- ===== TOAST ===== -->
+  <div class="toast-wrap">
+    <div id="toastEl" class="toast"></div>
+  </div>
 
-  <main class="container">
-
-    <!-- DASHBOARD -->
-    <section id="dashboard">
-      <div class="hero-card">
-        <span class="hero-badge">🚀 Platform Belajar Interaktif</span>
-        <h2>Selamat Datang di <span>LMS PPLG</span>!</h2>
-        <p>Platform pembelajaran digital untuk siswa Kelas 10 Pengembangan Perangkat Lunak dan Gim di SMKS Kristen 2 Tomohon. Belajar, kerjakan kuis, main game, dan raih peringkat tertinggi!</p>
-        <div class="hero-stats">
-          <div class="hero-stat"><div class="val" id="statQuestions">0</div><div class="lbl">Soal Kuis</div></div>
-          <div class="hero-stat"><div class="val">10</div><div class="lbl">Level Game</div></div>
-          <div class="hero-stat"><div class="val" id="statMaterials">0</div><div class="lbl">Materi Belajar</div></div>
-          <div class="hero-stat"><div class="val" id="statPlayers">0</div><div class="lbl">Skor Tercatat</div></div>
-        </div>
-      </div>
-
-      <div class="section-title">Menu Utama</div>
-      <div class="menu-grid">
-        <div class="menu-card" onclick="startQuiz()">
-          <div class="icon-wrap icon-quiz">📝</div>
-          <h3>Kuis Interaktif</h3>
-          <p>Kerjakan soal pilihan ganda dengan timer 20 detik per soal, skor real-time, dan koreksi otomatis.</p>
-          <span class="tag" id="tagQuizCount">20 Soal · 20 Detik</span>
-        </div>
-        <div class="menu-card" onclick="startGame()">
-          <div class="icon-wrap icon-game">🎮</div>
-          <h3>Game ABCD</h3>
-          <p>Jawab pertanyaan dengan benar untuk naik level. Salah = Game Over. Taklukkan 10 level!</p>
-          <span class="tag">10 Level · Seru</span>
-        </div>
-        <div class="menu-card" onclick="showLeaderboard()">
-          <div class="icon-wrap icon-board">🏆</div>
-          <h3>Leaderboard</h3>
-          <p>Lihat peringkat teman-temanmu berdasarkan skor kuis dan game terbaik di kelas!</p>
-          <span class="tag">Top 20 Siswa</span>
-        </div>
-        <div class="menu-card" onclick="showMaterials()">
-          <div class="icon-wrap icon-materi">📚</div>
-          <h3>Materi Belajar</h3>
-          <p>Referensi belajar PPLG: HTML, CSS, JavaScript, Database, Algoritma, dan Git.</p>
-          <span class="tag" id="tagMateriCount">6 Materi PPLG</span>
-        </div>
-      </div>
-
-      <div class="section-title">📢 Pengumuman Terbaru</div>
-      <div class="announce-list" id="announceList"></div>
-    </section>
-
-    <!-- KUIS -->
-    <section id="quizSection" class="panel-box hidden">
-      <div class="topbar">
-        <h2>📝 Kuis PPLG</h2>
-        <div class="chip-row">
-          <div class="chip" id="quizCounter">Soal 1 / 20</div>
-          <div class="chip" id="quizTimer">⏱ 20s</div>
-        </div>
-      </div>
-      <div class="progress-bar"><div class="progress-fill" id="quizProgress"></div></div>
-      <div class="question-card">
-        <div class="question-number" id="qNumber">Soal 1</div>
-        <div class="question-text" id="qText"></div>
-        <div class="options-grid" id="qOptions"></div>
-      </div>
-      <div class="quiz-nav">
-        <button class="btn btn-secondary" onclick="confirmBack()">← Kembali</button>
-        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Selanjutnya →</button>
-      </div>
-    </section>
-
-    <!-- HASIL KUIS / GAME -->
-    <section id="resultSection" class="panel-box hidden">
-      <div class="result-card">
-        <div style="font-size:48px" id="resultEmoji">🎉</div>
-        <div class="score-circle">
-          <span class="score-value" id="finalScore">0</span>
-          <span class="score-label" id="finalScoreLabel">Poin</span>
-        </div>
-        <h2 id="resultTitle">Kerja Bagus!</h2>
-        <p id="resultDesc" style="color:var(--gray);margin-top:6px"></p>
-        <div class="result-stats" id="resultStats"></div>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-          <button class="btn btn-primary" onclick="startQuiz()">🔄 Ulangi Kuis</button>
-          <button class="btn btn-accent" onclick="startGame()">🎮 Main Game</button>
-          <button class="btn btn-secondary" onclick="showLeaderboard()">🏆 Leaderboard</button>
-          <button class="btn btn-secondary" onclick="backToDashboard()">🏠 Dashboard</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- GAME ABCD -->
-    <section id="gameSection" class="panel-box hidden">
-      <div class="topbar">
-        <h2>🎮 Game ABCD</h2>
-        <button class="btn btn-secondary btn-sm" onclick="confirmBack()">← Keluar</button>
-      </div>
-      <div class="game-ladder" id="gameLadder"></div>
-      <div class="question-card">
-        <div class="question-number" id="gLevel">Level 1 · 10 Poin</div>
-        <div class="question-text" id="gQuestion"></div>
-        <div class="options-grid" id="gOptions"></div>
-      </div>
-    </section>
-
-    <!-- LEADERBOARD -->
-    <section id="leaderboardSection" class="panel-box hidden">
-      <div class="topbar">
-        <h2>🏆 Leaderboard</h2>
-        <div style="display:flex;gap:10px">
-          <button class="btn btn-primary btn-sm" onclick="refreshAllData(true)">🔄 Refresh</button>
-          <button class="btn btn-secondary btn-sm" onclick="backToDashboard()">← Kembali</button>
-        </div>
-      </div>
-      <div class="leaderboard-list" id="leaderboardList"></div>
-    </section>
-
-    <!-- MATERI -->
-    <section id="materialsSection" class="hidden">
-      <div class="topbar">
-        <h2>📚 Materi Belajar PPLG</h2>
-        <button class="btn btn-secondary btn-sm" onclick="backToDashboard()">← Kembali</button>
-      </div>
-      <div class="materi-grid" id="materialsList"></div>
-    </section>
-
-    <!-- PANEL ADMIN -->
-    <section id="adminSection" class="hidden">
-      <div class="topbar">
-        <div>
-          <h2>⚙️ Panel Admin LMS PPLG</h2>
-          <p style="font-size:13px;color:var(--gray)">Tambah, edit, atau hapus Soal, Pengumuman, Materi, dan Leaderboard dengan mudah.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-secondary btn-sm" onclick="backToDashboard()">🏠 Lihat Web</button>
-          <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">🔒 Logout Admin</button>
-        </div>
-      </div>
-
-      <div class="admin-tabs">
-        <button class="tab-btn active" id="tabBtn-questions" onclick="switchAdminTab('questions')">📝 Soal (<span id="cntQ">0</span>)</button>
-        <button class="tab-btn" id="tabBtn-announcements" onclick="switchAdminTab('announcements')">📢 Pengumuman (<span id="cntA">0</span>)</button>
-        <button class="tab-btn" id="tabBtn-materials" onclick="switchAdminTab('materials')">📚 Materi (<span id="cntM">0</span>)</button>
-        <button class="tab-btn" id="tabBtn-leaderboard" onclick="switchAdminTab('leaderboard')">🏆 Leaderboard (<span id="cntL">0</span>)</button>
-        <button class="tab-btn" id="tabBtn-sync" onclick="switchAdminTab('sync')">☁️ Sinkron Firebase</button>
-      </div>
-
-      <!-- TAB SOAL -->
-      <div id="adminTab-questions">
-        <div class="admin-card">
-          <h3 id="qFormTitle">➕ Tambah Soal Baru</h3>
-          <form class="form-grid" style="margin-top:12px" onsubmit="saveQuestion(event)">
-            <input type="hidden" id="editQId">
-            <div>
-              <label class="field-label">Pertanyaan</label>
-              <textarea id="inQText" rows="2" required placeholder="Tulis pertanyaan kuis..."></textarea>
-            </div>
-            <div class="form-row-2">
-              <div><label class="field-label">Pilihan A</label><input id="inQA" required></div>
-              <div><label class="field-label">Pilihan B</label><input id="inQB" required></div>
-              <div><label class="field-label">Pilihan C</label><input id="inQC" required></div>
-              <div><label class="field-label">Pilihan D</label><input id="inQD" required></div>
-            </div>
-            <div class="form-row-2">
-              <div>
-                <label class="field-label">Jawaban Benar</label>
-                <select id="inQCorrect">
-                  <option value="A">A</option><option value="B">B</option>
-                  <option value="C">C</option><option value="D">D</option>
-                </select>
-              </div>
-              <div style="display:flex;align-items:flex-end;gap:8px">
-                <button type="submit" class="btn btn-primary" style="flex:1">💾 Simpan Soal</button>
-                <button type="button" class="btn btn-secondary" onclick="resetQuestionForm()">Batal</button>
-              </div>
-            </div>
-          </form>
-        </div>
-
-        <div class="admin-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-            <h3>Daftar Soal Aktif</h3>
-            <button class="btn btn-danger btn-sm" onclick="deleteAllQuestions()">🗑️ Hapus Semua Soal</button>
-          </div>
-          <div class="admin-list" id="adminQuestionsList"></div>
-        </div>
-      </div>
-
-      <!-- TAB PENGUMUMAN -->
-      <div id="adminTab-announcements" class="hidden">
-        <div class="admin-card">
-          <h3 id="aFormTitle">➕ Tambah Pengumuman</h3>
-          <form class="form-grid" style="margin-top:12px" onsubmit="saveAnnouncement(event)">
-            <input type="hidden" id="editAId">
-            <div class="form-row-2">
-              <div><label class="field-label">Judul Pengumuman</label><input id="inATitle" required placeholder="Contoh: Jadwal Praktikum Web"></div>
-              <div><label class="field-label">Tanggal</label><input id="inADate" required placeholder="Contoh: 3 Desember 2026"></div>
-            </div>
-            <div>
-              <label class="field-label">Isi Pengumuman</label>
-              <textarea id="inAContent" rows="2" required placeholder="Tulis detail pengumuman..."></textarea>
-            </div>
-            <div style="display:flex;gap:8px">
-              <button type="submit" class="btn btn-primary">💾 Simpan Pengumuman</button>
-              <button type="button" class="btn btn-secondary" onclick="resetAnnouncementForm()">Batal</button>
-            </div>
-          </form>
-        </div>
-        <div class="admin-card">
-          <h3>Daftar Pengumuman</h3>
-          <div class="admin-list" id="adminAnnounceList"></div>
-        </div>
-      </div>
-
-      <!-- TAB MATERI -->
-      <div id="adminTab-materials" class="hidden">
-        <div class="admin-card">
-          <h3 id="mFormTitle">➕ Tambah Materi Belajar</h3>
-          <form class="form-grid" style="margin-top:12px" onsubmit="saveMaterial(event)">
-            <input type="hidden" id="editMId">
-            <div class="form-row-2">
-              <div><label class="field-label">Kategori</label><input id="inMCat" required placeholder="HTML / CSS / JavaScript / Git"></div>
-              <div><label class="field-label">Judul Materi</label><input id="inMTitle" required placeholder="Pengenalan HTML5"></div>
-            </div>
-            <div><label class="field-label">Deskripsi Singkat</label><textarea id="inMDesc" rows="2" required></textarea></div>
-            <div><label class="field-label">Link Materi (wajib diawali https://)</label><input id="inMLink" type="url" required placeholder="https://..."></div>
-            <div style="display:flex;gap:8px">
-              <button type="submit" class="btn btn-primary">💾 Simpan Materi</button>
-              <button type="button" class="btn btn-secondary" onclick="resetMaterialForm()">Batal</button>
-            </div>
-          </form>
-        </div>
-        <div class="admin-card">
-          <h3>Daftar Materi Belajar</h3>
-          <div class="admin-list" id="adminMaterialsList"></div>
-        </div>
-      </div>
-
-      <!-- TAB LEADERBOARD -->
-      <div id="adminTab-leaderboard" class="hidden">
-        <div class="admin-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-            <h3>Kelola Skor Leaderboard</h3>
-            <button class="btn btn-danger btn-sm" onclick="resetLeaderboard()">🗑️ Reset Semua Skor</button>
-          </div>
-          <div class="admin-list" id="adminLeaderboardList"></div>
-        </div>
-      </div>
-
-      <!-- TAB SINKRONISASI FIREBASE -->
-      <div id="adminTab-sync" class="hidden">
-        <div class="admin-card">
-          <h3>☁️ Sinkronisasi Otomatis ke Firebase Firestore</h3>
-          <p style="color:var(--gray);font-size:14px;margin:10px 0 18px">
-            Klik tombol di bawah ini <strong>1 kali saja</strong> setelah Firestore Rules di Firebase Console dipublikasikan. Seluruh 20 soal, 3 pengumuman, dan 6 materi bawaan akan otomatis ter-upload ke database online project <strong>lms-pplg</strong> tanpa perlu mengetik manual!
-          </p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap">
-            <button class="btn btn-accent" onclick="seedToFirebase()">⚡ Upload Semua Data Bawaan ke Firebase</button>
-            <button class="btn btn-warning" onclick="restoreDefaultData()">🔄 Kembalikan Data Bawaan (20 Soal)</button>
-          </div>
-          <p id="syncInfo" style="margin-top:14px;font-size:13px;color:var(--gray)"></p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MODAL PROFIL SISWA -->
-  <div id="profileModal" class="modal-backdrop hidden">
+  <!-- ===== RECEIPT MODAL ===== -->
+  <div class="modal-backdrop" id="receiptModal" onclick="if(event.target===this) closeModal('receiptModal')">
     <div class="modal-box">
-      <h3>👤 Profil Siswa</h3>
-      <form class="form-grid" onsubmit="saveProfile(event)">
-        <div>
-          <label class="field-label">Nama Lengkap</label>
-          <input id="inUserName" required placeholder="Contoh: Andi Pratama">
-        </div>
-        <div>
-          <label class="field-label">Kelas</label>
-          <input id="inUserClass" required placeholder="Contoh: X PPLG 1">
-        </div>
-        <div style="display:flex;gap:10px;margin-top:6px">
-          <button type="submit" class="btn btn-primary" style="flex:1">Simpan</button>
-          <button type="button" class="btn btn-secondary" onclick="closeModal('profileModal')">Tutup</button>
-        </div>
-      </form>
+      <div class="modal-head no-print">
+        <h3>Struk Pesanan Digital</h3>
+        <button class="close-x" onclick="closeModal('receiptModal')">×</button>
+      </div>
+      <div id="receiptContent"></div>
+      <div class="flex-gap mt-12 no-print">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        <button class="btn btn-outline" onclick="closeModal('receiptModal')">Tutup</button>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL LOGIN ADMIN -->
-  <div id="adminLoginModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <h3>🔐 Login Admin LMS PPLG</h3>
-      <p style="font-size:13px;color:var(--gray);margin-bottom:14px">Masukkan password admin untuk mengelola soal, materi, pengumuman, dan leaderboard. (Default: <code>admin123</code>)</p>
-      <form class="form-grid" onsubmit="submitAdminLogin(event)">
-        <div>
-          <label class="field-label">Password Admin</label>
-          <input id="inAdminPass" type="password" required placeholder="Masukkan password...">
-        </div>
-        <div style="display:flex;gap:10px;margin-top:6px">
-          <button type="submit" class="btn btn-primary" style="flex:1">Masuk</button>
-          <button type="button" class="btn btn-secondary" onclick="closeModal('adminLoginModal')">Batal</button>
-        </div>
-      </form>
-    </div>
-  </div>
+<script>
+/* =========================================================
+   TERASFOOD — RUMAH KOPI TERAS TONDANO (FINAL PRODUCTION)
+   - Mandatory Login Gateway ("Masuk Sebagai": Pelanggan / Admin)
+   - Customer Login: Nama Lengkap & Email -> Direct Order Flow
+   - Admin Login: Username & Password -> Full Store Management
+   - Real-Time Sync: Google Firebase Realtime Database + LocalStorage
+   ========================================================= */
 
-  <div id="toast" class="toast hidden"></div>
+const STORAGE_KEY      = 'terasfood_prod_state_v3';
+const SESSION_KEY      = 'terasfood_prod_session_v3';
+const LAST_CUST_KEY    = 'terasfood_prod_last_cust_v3';
+const FB_URL_KEY       = 'terasfood_prod_fb_url_v3';
+const DEFAULT_FB_URL   = 'https://rein-f2768-default-rtdb.asia-southeast1.firebasedatabase.app';
 
-  <footer>
-    <div>© 2026 <strong>LMS PPLG</strong> · SMKS Kristen 2 Tomohon</div>
-    <div>Kelas 10 Pengembangan Perangkat Lunak dan Gim</div>
-  </footer>
+function getInitialData() {
+  return {
+    store: {
+      name: 'Rumah Kopi Teras Tondano',
+      tagline: 'Kopi & Kuliner Khas Tondano',
+      address: 'Jl. Boulevard Danau Tondano, Minahasa, Sulawesi Utara',
+      hours: '08:00 – 22:00 WITA',
+      phone: '0812-3456-7890',
+      isOpen: true,
+      tables: [
+        { id: 'M01', name: 'Meja 01 (Teras Danau)', active: true },
+        { id: 'M02', name: 'Meja 02 (Teras Danau)', active: true },
+        { id: 'M03', name: 'Meja 03 (Indoor AC)', active: true },
+        { id: 'M04', name: 'Meja 04 (Indoor AC)', active: true },
+        { id: 'M05', name: 'Meja 05 (Gazebo)', active: true },
+        { id: 'M06', name: 'Meja 06 (Gazebo)', active: true }
+      ],
+      payments: [
+        { id: 'qris', name: 'QRIS Teras Tondano', enabled: true },
+        { id: 'cash', name: 'Tunai di Kasir', enabled: true },
+        { id: 'transfer', name: 'Transfer Bank (BRI / BCA)', enabled: true }
+      ]
+    },
+    adminAccount: {
+      name: 'Admin TerasFood',
+      username: 'admin',
+      password: 'admin123',
+      email: 'admin@terastondano.com',
+      role: 'Owner / Kasir Utama'
+    },
+    menus: [
+      {
+        id: 'mn1',
+        name: 'Nasi Goreng Spesial',
+        category: 'Makanan',
+        price: 25000,
+        desc: 'Nasi goreng dengan telur, ayam suwir, sayuran segar, dan bumbu rempah khas Teras Tondano.',
+        icon: '🍛',
+        bg: 'linear-gradient(135deg, #FDE8D0, #F8C99E)',
+        recommended: true,
+        active: true,
+        soldBase: 48
+      },
+      {
+        id: 'mn2',
+        name: 'Kopi Susu',
+        category: 'Minuman',
+        price: 18000,
+        desc: 'Espresso biji kopi pilihan dipadukan dengan susu creamy dan gula aren khas Minahasa.',
+        icon: '🧋',
+        bg: 'linear-gradient(135deg, #EBD9C8, #CFA987)',
+        recommended: true,
+        active: true,
+        soldBase: 62
+      },
+      {
+        id: 'mn3',
+        name: 'Mie Goreng',
+        category: 'Makanan',
+        price: 20000,
+        desc: 'Mie goreng gurih dengan topping ayam, sawi hijau, telur dadar iris, dan bawang goreng renyah.',
+        icon: '🍜',
+        bg: 'linear-gradient(135deg, #FDECC8, #F6CF88)',
+        recommended: true,
+        active: true,
+        soldBase: 35
+      },
+      {
+        id: 'mn4',
+        name: 'Pisang Goreng',
+        category: 'Cemilan',
+        price: 15000,
+        desc: 'Pisang goroho goreng renyah disajikan hangat lengkap dengan sambal roa khas Sulawesi Utara.',
+        icon: '🍌',
+        bg: 'linear-gradient(135deg, #FEF5C8, #F7DE7B)',
+        recommended: true,
+        active: true,
+        soldBase: 41
+      },
+      {
+        id: 'mn5',
+        name: 'Es Kopi Teras Tondano',
+        category: 'Minuman',
+        price: 22000,
+        desc: 'Signature coffee Rumah Kopi Teras Tondano dengan aroma karamel lembut dan foam dingin.',
+        icon: '☕',
+        bg: 'linear-gradient(135deg, #E2CEBC, #BE9875)',
+        recommended: false,
+        active: true,
+        soldBase: 29
+      },
+      {
+        id: 'mn6',
+        name: 'Ayam Rica Teras',
+        category: 'Makanan',
+        price: 28000,
+        desc: 'Nasi putih hangat dengan potongan ayam bumbu rica pedas harum daun kemangi.',
+        icon: '🍗',
+        bg: 'linear-gradient(135deg, #FADBD8, #F1A9A0)',
+        recommended: false,
+        active: true,
+        soldBase: 24
+      },
+      {
+        id: 'mn7',
+        name: 'Americano Iced',
+        category: 'Minuman',
+        price: 16000,
+        desc: 'Double shot espresso arabika dengan air dingin menyegarkan, cocok untuk suasana tepi danau.',
+        icon: '🥤',
+        bg: 'linear-gradient(135deg, #DDD5CE, #B4A396)',
+        recommended: false,
+        active: true,
+        soldBase: 19
+      },
+      {
+        id: 'mn8',
+        name: 'Kentang Goreng Crispy',
+        category: 'Cemilan',
+        price: 15000,
+        desc: 'Kentang goreng renyah berbumbu gurih disajikan dengan saus sambal dan mayones.',
+        icon: '🍟',
+        bg: 'linear-gradient(135deg, #FDEBD0, #F5CBA7)',
+        recommended: false,
+        active: true,
+        soldBase: 22
+      }
+    ],
+    orders: [
+      {
+        id: 'TRS001',
+        customerName: 'Imelia Supit',
+        customerEmail: 'imelia.supit@gmail.com',
+        phone: '0812-3456-7890',
+        method: 'Dine In',
+        table: 'Meja 01 (Teras Danau)',
+        payment: 'QRIS Teras Tondano',
+        status: 'Diproses',
+        dateLabel: '04 Des 2026, 20:15',
+        createdAt: Date.now() - 1000 * 60 * 15,
+        items: [
+          { menuId: 'mn1', name: 'Nasi Goreng Spesial', price: 25000, qty: 1, note: 'Pedas sedang' },
+          { menuId: 'mn2', name: 'Kopi Susu', price: 18000, qty: 1, note: 'Less sugar' }
+        ],
+        total: 43000
+      },
+      {
+        id: 'TRS002',
+        customerName: 'Budi Santoso',
+        customerEmail: 'budi.santoso@gmail.com',
+        phone: '0821-8899-1122',
+        method: 'Take Away',
+        table: '-',
+        payment: 'Tunai di Kasir',
+        status: 'Menunggu',
+        dateLabel: '04 Des 2026, 20:22',
+        createdAt: Date.now() - 1000 * 60 * 6,
+        items: [
+          { menuId: 'mn1', name: 'Nasi Goreng Spesial', price: 25000, qty: 1, note: '' }
+        ],
+        total: 25000
+      },
+      {
+        id: 'TRS003',
+        customerName: 'Imelia Supit',
+        customerEmail: 'imelia.supit@gmail.com',
+        phone: '0812-3456-7890',
+        method: 'Dine In',
+        table: 'Meja 03 (Indoor AC)',
+        payment: 'QRIS Teras Tondano',
+        status: 'Selesai',
+        dateLabel: '03 Des 2026, 16:40',
+        createdAt: Date.now() - 1000 * 60 * 60 * 24,
+        items: [
+          { menuId: 'mn1', name: 'Nasi Goreng Spesial', price: 25000, qty: 1, note: '' }
+        ],
+        total: 25000
+      }
+    ],
+    cart: [],
+    orderSeq: 4
+  };
+}
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+// ===== RUNTIME STATE =====
+let state = loadState();
+let session = loadSession(); // null (belum login) | { role: 'customer', name, email, phone } | { role: 'admin', name, username }
 
-    // ================= PENGATURAN UTAMA =================
-    // Ubah password admin di baris ini jika ingin menggantinya:
-    const ADMIN_PASSWORD = "admin123";
+let ui = {
+  loginTab: 'customer',     // 'customer' | 'admin'
+  showAdminPw: false,
+  custScreen: 'home',       // home | menu | detail | cart | checkout | status | history
+  adminScreen: 'dashboard', // dashboard | orders | orderDetail | menus | menuForm | reports | settings
+  selectedMenuId: 'mn1',
+  detailQty: 1,
+  detailNote: '',
+  menuSearch: '',
+  menuCategory: 'Semua',
+  historyTab: 'Semua',
+  showAllOrdersInCust: false,
+  activeOrderId: '',
+  checkoutMethod: 'Dine In',
+  checkoutTable: 'Meja 01 (Teras Danau)',
+  checkoutPayment: 'QRIS Teras Tondano',
+  adminOrderTab: 'Semua',
+  adminOrderSearch: '',
+  adminMenuSearch: '',
+  editingMenuId: null,
+  reportPeriod: 'hari',
+  openSetting: 'info',
+  soundEnabled: true
+};
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyB8nQZNnx0PF-CiIwpaB4jUFHpcNiSwOUo",
-      authDomain: "lms-pplg.firebaseapp.com",
-      projectId: "lms-pplg",
-      storageBucket: "lms-pplg.firebasestorage.app",
-      messagingSenderId: "996391830623",
-      appId: "1:996391830623:web:74a7cc674d93fd141207ea",
-      measurementId: "G-EVKSWT2HGN"
-    };
+let firebaseUrl = '';
+let firebaseConnected = false;
+let firebasePollTimer = null;
 
-    // ================= DATA BAWAAN SIAP PAKAI =================
-    const DEFAULT_QUESTIONS = [
-      { id: "dq1", question: "Kepanjangan dari HTML adalah...", optionA: "HyperText Markup Language", optionB: "HighText Machine Language", optionC: "HyperTool Multi Language", optionD: "Home Text Markup Language", correct: "A" },
-      { id: "dq2", question: "Tag HTML yang digunakan untuk membuat paragraf adalah...", optionA: "<div>", optionB: "<p>", optionC: "<h1>", optionD: "<span>", correct: "B" },
-      { id: "dq3", question: "Tag HTML untuk membuat tautan (hyperlink) adalah...", optionA: "<link>", optionB: "<href>", optionC: "<a>", optionD: "<url>", correct: "C" },
-      { id: "dq4", question: "Atribut HTML yang wajib digunakan pada tag <img> untuk menentukan alamat gambar adalah...", optionA: "href", optionB: "src", optionC: "link", optionD: "path", correct: "B" },
-      { id: "dq5", question: "Kepanjangan dari CSS adalah...", optionA: "Creative Style System", optionB: "Computer Style Sheets", optionC: "Cascading Style Sheets", optionD: "Colorful Style Syntax", correct: "C" },
-      { id: "dq6", question: "Properti CSS yang digunakan untuk mengubah warna teks adalah...", optionA: "font-color", optionB: "text-color", optionC: "color", optionD: "foreground", correct: "C" },
-      { id: "dq7", question: "Selector CSS untuk memilih elemen berdasarkan id='header' adalah...", optionA: ".header", optionB: "#header", optionC: "*header", optionD: "@header", correct: "B" },
-      { id: "dq8", question: "Properti CSS yang digunakan untuk membuat tata letak fleksibel satu dimensi adalah...", optionA: "display: flex", optionB: "position: flex", optionC: "float: flex", optionD: "align: flex", correct: "A" },
-      { id: "dq9", question: "Kata kunci JavaScript modern untuk mendeklarasikan variabel yang nilainya tetap (konstan) adalah...", optionA: "var", optionB: "let", optionC: "const", optionD: "static", correct: "C" },
-      { id: "dq10", question: "Perintah JavaScript untuk menampilkan pesan di konsol browser adalah...", optionA: "print()", optionB: "console.log()", optionC: "echo()", optionD: "document.print()", correct: "B" },
-      { id: "dq11", question: "Operator perbandingan di JavaScript yang memeriksa nilai sekaligus tipe data adalah...", optionA: "==", optionB: "=", optionC: "===", optionD: "!=", correct: "C" },
-      { id: "dq12", question: "Tipe data yang hanya memiliki nilai true atau false disebut...", optionA: "String", optionB: "Integer", optionC: "Boolean", optionD: "Float", correct: "C" },
-      { id: "dq13", question: "Urutan langkah-langkah logis dan sistematis untuk menyelesaikan suatu masalah disebut...", optionA: "Algoritma", optionB: "Compiler", optionC: "Browser", optionD: "Hardware", correct: "A" },
-      { id: "dq14", question: "Simbol belah ketupat (diamond) pada flowchart digunakan untuk...", optionA: "Proses perhitungan", optionB: "Input dan Output", optionC: "Keputusan / Percabangan (If-Else)", optionD: "Mulai dan Selesai", correct: "C" },
-      { id: "dq15", question: "Struktur perulangan yang terus berjalan selama kondisi bernilai benar adalah...", optionA: "switch", optionB: "while", optionC: "break", optionD: "return", correct: "B" },
-      { id: "dq16", question: "Kepanjangan dari SQL dalam manajemen basis data adalah...", optionA: "Structured Query Language", optionB: "Simple Question Language", optionC: "System Queue Logic", optionD: "Standard Quick Language", correct: "A" },
-      { id: "dq17", question: "Perintah SQL untuk mengambil data dari sebuah tabel adalah...", optionA: "GET", optionB: "FETCH", optionC: "SELECT", optionD: "OPEN", correct: "C" },
-      { id: "dq18", question: "Kolom yang nilainya unik untuk mengidentifikasi setiap baris dalam tabel database disebut...", optionA: "Foreign Key", optionB: "Primary Key", optionC: "Secondary Key", optionD: "Blank Key", correct: "B" },
-      { id: "dq19", question: "Perintah Git untuk mengunggah perubahan lokal ke repositori GitHub adalah...", optionA: "git pull", optionB: "git push", optionC: "git clone", optionD: "git init", correct: "B" },
-      { id: "dq20", question: "Kepanjangan dari jurusan PPLG di SMK adalah...", optionA: "Pemrograman Perangkat Listrik dan Grafis", optionB: "Pengembangan Perangkat Lunak dan Gim", optionC: "Pengelolaan Pusat Layanan Global", optionD: "Perancangan Program Logika dan Grafika", correct: "B" }
-    ];
+// ===== HELPERS =====
+function rp(num) {
+  return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+}
 
-    const DEFAULT_ANNOUNCEMENTS = [
-      { id: "da1", title: "Selamat Datang di LMS PPLG SMKS Kristen 2 Tomohon!", date: "3 Desember 2026", content: "Gunakan platform ini untuk latihan kuis, bermain Game ABCD, dan mengakses materi pemrograman setiap hari. Pastikan nama dan kelas sudah diisi di pojok kanan atas." },
-      { id: "da2", title: "Tantangan Kuis Mingguan HTML, CSS & JS", date: "5 Desember 2026", content: "Siswa dengan 3 skor tertinggi di Leaderboard minggu ini akan mendapatkan nilai tambah praktikum Pemrograman Dasar." },
-      { id: "da3", title: "Persiapan Praktikum Git & GitHub Pages", date: "8 Desember 2026", content: "Siapkan akun GitHub masing-masing sebelum masuk laboratorium komputer untuk latihan publikasi proyek web statis." }
-    ];
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
 
-    const DEFAULT_MATERIALS = [
-      { id: "dm1", category: "HTML", title: "Dasar-Dasar HTML5 untuk Pemula", description: "Mempelajari struktur dokumen HTML, heading, paragraf, tabel, form, dan elemen semantik.", link: "https://www.w3schools.com/html/" },
-      { id: "dm2", category: "CSS", title: "Styling Web & Flexbox CSS", description: "Mengatur warna, tipografi, margin, padding, Flexbox, dan desain responsif agar rapi di HP.", link: "https://www.w3schools.com/css/" },
-      { id: "dm3", category: "JavaScript", title: "Logika Pemrograman JavaScript", description: "Variabel, tipe data, percabangan if-else, perulangan, fungsi, dan manipulasi DOM.", link: "https://developer.mozilla.org/id/docs/Web/JavaScript" },
-      { id: "dm4", category: "Algoritma", title: "Algoritma & Flowchart Dasar", description: "Cara menyusun alur logika pemecahan masalah dengan pseudocode dan diagram alir.", link: "https://www.petanikode.com/algoritma-pemrograman/" },
-      { id: "dm5", category: "Database", title: "Pengenalan Database & SQL", description: "Konsep tabel, Primary Key, relasi antar tabel, serta perintah dasar SELECT, INSERT, UPDATE, DELETE.", link: "https://www.w3schools.com/sql/" },
-      { id: "dm6", category: "Git", title: "Belajar Git & Hosting GitHub Pages", description: "Version control untuk menyimpan riwayat kode dan meng-online-kan website gratis lewat GitHub.", link: "https://www.petanikode.com/git-untuk-pemula/" }
-    ];
+function showToast(msg) {
+  const el = document.getElementById('toastEl');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+}
 
-    // ================= INISIALISASI FIREBASE =================
-    let db = null;
-    let isFirebaseOnline = false;
+function playNotificationChime() {
+  if (!ui.soundEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    [587.33, 880].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+      gain.gain.setValueAtTime(0.14, now + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.14);
+      osc.stop(now + idx * 0.14 + 0.36);
+    });
+  } catch (e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.menus && parsed.orders && parsed.store) {
+        if (!parsed.adminAccount) parsed.adminAccount = getInitialData().adminAccount;
+        return parsed;
+      }
+    }
+  } catch (e) {}
+  return getInitialData();
+}
+
+function saveState(pushMeta = true) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  if (pushMeta && firebaseUrl) {
+    pushMetaToFirebase();
+  }
+}
+
+function loadSession() {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveSession(sess) {
+  session = sess;
+  try {
+    if (sess) sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+    else sessionStorage.removeItem(SESSION_KEY);
+  } catch (e) {}
+}
+
+function getLastCustomer() {
+  try {
+    const raw = localStorage.getItem(LAST_CUST_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveLastCustomer(cust) {
+  try {
+    localStorage.setItem(LAST_CUST_KEY, JSON.stringify(cust));
+  } catch (e) {}
+}
+
+// Listen cross-tab LocalStorage sync
+window.addEventListener('storage', (e) => {
+  if (e.key === STORAGE_KEY && e.newValue) {
     try {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-    } catch (e) {
-      console.warn("Firebase init error:", e);
-    }
+      const incoming = JSON.parse(e.newValue);
+      const localCart = state.cart;
+      state = incoming;
+      state.cart = localCart;
+      render();
+    } catch (err) {}
+  }
+});
 
-    // ================= STATE APLIKASI =================
-    let state = {
-      questions: [],
-      announcements: [],
-      materials: [],
-      leaderboard: [],
-      user: JSON.parse(localStorage.getItem("lms_pplg_user") || "null") || { name: "Siswa PPLG", kelas: "X PPLG" },
-      isAdmin: sessionStorage.getItem("lms_pplg_admin") === "1"
+// ===== FIREBASE REALTIME DATABASE SYNC (PRODUCTION MULTI-DEVICE) =====
+function initFirebase() {
+  const params = new URLSearchParams(window.location.search);
+  const fromQuery = params.get('fb');
+  const saved = localStorage.getItem(FB_URL_KEY);
+  const url = (fromQuery || saved || DEFAULT_FB_URL).trim().replace(/\/+$/, '');
+  if (url && url.startsWith('https://')) {
+    firebaseUrl = url;
+    localStorage.setItem(FB_URL_KEY, url);
+    startFirebaseSync();
+  }
+}
+
+async function pushMetaToFirebase() {
+  if (!firebaseUrl) return;
+  try {
+    const metaPayload = {
+      store: state.store,
+      menus: state.menus,
+      adminAccount: {
+        name: state.adminAccount.name,
+        username: state.adminAccount.username,
+        password: state.adminAccount.password,
+        email: state.adminAccount.email,
+        role: state.adminAccount.role
+      },
+      orderSeq: state.orderSeq,
+      updatedAt: Date.now()
     };
+    const res = await fetch(firebaseUrl + '/terasfood_prod/meta.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(metaPayload)
+    });
+    firebaseConnected = res.ok;
+  } catch (e) {
+    firebaseConnected = false;
+  }
+}
 
-    let quizState = { list: [], idx: 0, score: 0, correct: 0, wrong: 0, answered: false, timer: null, timeLeft: 20 };
-    let gameState = { list: [], level: 0, score: 0, locked: false };
+async function pushSingleOrderToFirebase(orderObj) {
+  if (!firebaseUrl) return;
+  try {
+    await fetch(`${firebaseUrl}/terasfood_prod/orders/${encodeURIComponent(orderObj.id)}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderObj)
+    });
+    await fetch(`${firebaseUrl}/terasfood_prod/meta/orderSeq.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(state.orderSeq)
+    });
+    firebaseConnected = true;
+  } catch (e) {
+    firebaseConnected = false;
+  }
+}
 
-    // ================= HELPER =================
-    function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+async function seedInitialDataToFirebase() {
+  if (!firebaseUrl) return;
+  try {
+    const ordersMap = {};
+    state.orders.forEach(o => { ordersMap[o.id] = o; });
+    const fullPayload = {
+      meta: {
+        store: state.store,
+        menus: state.menus,
+        adminAccount: state.adminAccount,
+        orderSeq: state.orderSeq,
+        updatedAt: Date.now()
+      },
+      orders: ordersMap
+    };
+    const res = await fetch(firebaseUrl + '/terasfood_prod.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(fullPayload)
+    });
+    firebaseConnected = res.ok;
+  } catch (e) {
+    firebaseConnected = false;
+  }
+}
+
+async function pullFromFirebase() {
+  if (!firebaseUrl) return;
+  try {
+    const res = await fetch(firebaseUrl + '/terasfood_prod.json');
+    if (!res.ok) {
+      firebaseConnected = false;
+      return;
+    }
+    firebaseConnected = true;
+    const data = await res.json();
+    if (!data || !data.meta) {
+      await seedInitialDataToFirebase();
+      return;
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window._toastT);
-      window._toastT = setTimeout(() => el.classList.add("hidden"), 3200);
-    }
+    const prevOrdersJson = JSON.stringify(state.orders);
+    const prevMenusJson  = JSON.stringify(state.menus);
+    const prevStoreJson  = JSON.stringify(state.store);
+    const prevOrderIds   = new Set(state.orders.map(o => o.id));
 
-    function saveLocalCache() {
-      localStorage.setItem("lms_pplg_questions", JSON.stringify(state.questions));
-      localStorage.setItem("lms_pplg_announcements", JSON.stringify(state.announcements));
-      localStorage.setItem("lms_pplg_materials", JSON.stringify(state.materials));
-      localStorage.setItem("lms_pplg_leaderboard", JSON.stringify(state.leaderboard));
-    }
+    if (data.meta.store) state.store = data.meta.store;
+    if (Array.isArray(data.meta.menus)) state.menus = data.meta.menus;
+    if (data.meta.adminAccount) state.adminAccount = { ...state.adminAccount, ...data.meta.adminAccount };
+    if (data.meta.orderSeq) state.orderSeq = Math.max(state.orderSeq || 1, data.meta.orderSeq);
 
-    function loadLocalCache() {
-      const lq = localStorage.getItem("lms_pplg_questions");
-      const la = localStorage.getItem("lms_pplg_announcements");
-      const lm = localStorage.getItem("lms_pplg_materials");
-      const ll = localStorage.getItem("lms_pplg_leaderboard");
-      state.questions = lq ? JSON.parse(lq) : structuredClone(DEFAULT_QUESTIONS);
-      state.announcements = la ? JSON.parse(la) : structuredClone(DEFAULT_ANNOUNCEMENTS);
-      state.materials = lm ? JSON.parse(lm) : structuredClone(DEFAULT_MATERIALS);
-      state.leaderboard = ll ? JSON.parse(ll) : [];
-      saveLocalCache();
-    }
+    if (data.orders && typeof data.orders === 'object') {
+      const incomingOrders = Object.values(data.orders)
+        .filter(Boolean)
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      state.orders = incomingOrders;
 
-    function updateStatusBar() {
-      const bar = document.getElementById("statusBar");
-      if (isFirebaseOnline) {
-        bar.className = "status-bar online";
-        bar.textContent = "🟢 Terhubung ke Database Online Firebase (lms-pplg)";
-      } else {
-        bar.className = "status-bar";
-        bar.textContent = "⚡ Mode Siap Pakai (Penyimpanan Lokal) · Semua soal & Panel Admin langsung aktif. Publikasikan Firestore Rules untuk sinkronisasi online antar-HP.";
-      }
-      const syncInfo = document.getElementById("syncInfo");
-      if (syncInfo) {
-        syncInfo.textContent = isFirebaseOnline
-          ? "Status saat ini: Terhubung ke Firestore online. Perubahan di Admin langsung tersimpan ke Firebase."
-          : "Status saat ini: Menggunakan penyimpanan lokal browser (Firestore Rules belum dibuka / sedang offline).";
-      }
-    }
-
-    function updateUserBadge() {
-      document.getElementById("userBadge").textContent = `👤 ${state.user.name} (${state.user.kelas})`;
-      document.getElementById("adminTopBtn").textContent = state.isAdmin ? "⚙️ Panel Admin (Aktif)" : "⚙️ Admin";
-    }
-
-    // ================= LOAD DATA (FIREBASE + FALLBACK) =================
-    async function refreshAllData(notify = false) {
-      loadLocalCache();
-      if (db) {
-        try {
-          const [qSnap, aSnap, mSnap, lSnap] = await Promise.all([
-            getDocs(collection(db, "questions")),
-            getDocs(collection(db, "announcements")),
-            getDocs(collection(db, "materials")),
-            getDocs(collection(db, "leaderboard"))
-          ]);
-          isFirebaseOnline = true;
-
-          const fbQ = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-          const fbA = aSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-          const fbM = mSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-          const fbL = lSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-
-          // Jika database Firebase masih kosong sama sekali, tampilkan data bawaan agar web langsung siap pakai
-          if (fbQ.length > 0) state.questions = fbQ;
-          if (fbA.length > 0) state.announcements = fbA;
-          if (fbM.length > 0) state.materials = fbM;
-          state.leaderboard = fbL;
-          saveLocalCache();
-        } catch (err) {
-          console.warn("Firestore read fallback ke lokal:", err.message);
-          isFirebaseOnline = false;
+      // Notify Admin if a brand-new order arrived from another device
+      if (session && session.role === 'admin') {
+        const brandNew = incomingOrders.find(o => !prevOrderIds.has(o.id) && o.status === 'Menunggu');
+        if (brandNew) {
+          playNotificationChime();
+          showToast(`🔔 Pesanan baru #${brandNew.id} dari ${brandNew.customerName}!`);
         }
       }
-      updateStatusBar();
-      renderDashboard();
-      renderLeaderboard();
-      renderMaterials();
-      if (state.isAdmin) renderAdminAll();
-      if (notify) showToast("Data berhasil diperbarui!");
     }
 
-    // ================= NAVIGASI =================
-    function showOnly(sectionId) {
-      ["dashboard", "quizSection", "resultSection", "gameSection", "leaderboardSection", "materialsSection", "adminSection"]
-        .forEach(id => document.getElementById(id).classList.toggle("hidden", id !== sectionId));
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    const changed =
+      prevOrdersJson !== JSON.stringify(state.orders) ||
+      prevMenusJson  !== JSON.stringify(state.menus) ||
+      prevStoreJson  !== JSON.stringify(state.store);
 
-    function backToDashboard() {
-      clearInterval(quizState.timer);
-      showOnly("dashboard");
-      renderDashboard();
-    }
-
-    function confirmBack() {
-      if (confirm("Yakin ingin keluar dan kembali ke Dashboard?")) backToDashboard();
-    }
-
-    // ================= DASHBOARD =================
-    function renderDashboard() {
-      document.getElementById("statQuestions").textContent = state.questions.length;
-      document.getElementById("statMaterials").textContent = state.materials.length;
-      document.getElementById("statPlayers").textContent = state.leaderboard.length;
-      document.getElementById("tagQuizCount").textContent = `${Math.min(20, state.questions.length)} Soal · 20 Detik`;
-      document.getElementById("tagMateriCount").textContent = `${state.materials.length} Materi PPLG`;
-
-      const list = document.getElementById("announceList");
-      if (!state.announcements.length) {
-        list.innerHTML = `<div class="announce-item"><p>Belum ada pengumuman.</p></div>`;
-        return;
+    if (changed) {
+      saveState(false);
+      const activeTag = document.activeElement?.tagName;
+      if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) {
+        render();
       }
-      list.innerHTML = state.announcements.map(a => `
-        <div class="announce-item">
-          <div class="announce-head">
-            <h4>${escapeHtml(a.title)}</h4>
-            <span class="announce-date">${escapeHtml(a.date || "")}</span>
+    }
+  } catch (e) {
+    firebaseConnected = false;
+  }
+}
+
+function startFirebaseSync() {
+  clearInterval(firebasePollTimer);
+  pullFromFirebase();
+  firebasePollTimer = setInterval(pullFromFirebase, 2500);
+}
+
+function updateFirebaseUrlFromSettings(e) {
+  e.preventDefault();
+  const raw = document.getElementById('setFbUrl').value.trim().replace(/\/+$/, '');
+  if (!raw.startsWith('https://')) {
+    return showToast('URL Firebase harus diawali https://');
+  }
+  firebaseUrl = raw;
+  localStorage.setItem(FB_URL_KEY, raw);
+  startFirebaseSync();
+  showToast('URL Firebase diperbarui & tersinkronisasi!');
+}
+
+function resetAllDataToDefault() {
+  if (!confirm('Reset seluruh data menu, pesanan, dan pengaturan ke kondisi awal?')) return;
+  const keepCart = [];
+  state = getInitialData();
+  state.cart = keepCart;
+  saveState(false);
+  seedInitialDataToFirebase();
+  render();
+  showToast('Data berhasil direset ke awal');
+}
+
+// ===== AUTHENTICATION ACTIONS (MASUK SEBAGAI) =====
+function handleCustomerLogin(e) {
+  e.preventDefault();
+  const name = document.getElementById('custLoginName').value.trim();
+  const email = document.getElementById('custLoginEmail').value.trim();
+  if (!name || !email) {
+    return showToast('Silakan isi Nama dan Email Anda terlebih dahulu');
+  }
+  const last = getLastCustomer();
+  const phone = (last && last.email === email && last.phone) ? last.phone : '';
+  const custData = { role: 'customer', name, email, phone };
+  saveSession(custData);
+  saveLastCustomer({ name, email, phone });
+  ui.custScreen = 'home';
+  render();
+  showToast(`Selamat datang, ${name}! Silakan pilih pesanan.`);
+}
+
+function fillPreviousCustomer() {
+  const last = getLastCustomer();
+  if (!last) return;
+  document.getElementById('custLoginName').value = last.name || '';
+  document.getElementById('custLoginEmail').value = last.email || '';
+}
+
+function handleAdminLogin(e) {
+  e.preventDefault();
+  const userInp = document.getElementById('adminLoginUser').value.trim();
+  const passInp = document.getElementById('adminLoginPass').value;
+
+  const validUser = (state.adminAccount.username || 'admin').toLowerCase();
+  const validEmail = (state.adminAccount.email || 'admin@terastondano.com').toLowerCase();
+  const validPass = state.adminAccount.password || 'admin123';
+
+  if ((userInp.toLowerCase() === validUser || userInp.toLowerCase() === validEmail) && passInp === validPass) {
+    saveSession({
+      role: 'admin',
+      name: state.adminAccount.name,
+      username: state.adminAccount.username
+    });
+    ui.adminScreen = 'dashboard';
+    render();
+    showToast(`Berhasil masuk sebagai ${state.adminAccount.name}`);
+  } else {
+    showToast('Username atau Password Admin salah!');
+  }
+}
+
+function fillDefaultAdmin() {
+  document.getElementById('adminLoginUser').value = state.adminAccount.username || 'admin';
+  document.getElementById('adminLoginPass').value = state.adminAccount.password || 'admin123';
+}
+
+function logoutAccount() {
+  const prevRole = session ? session.role : 'customer';
+  saveSession(null);
+  ui.loginTab = prevRole;
+  render();
+  showToast('Anda telah keluar. Silakan pilih opsi masuk kembali.');
+}
+
+// ===== NAVIGATION HELPERS =====
+function goCust(screen) {
+  ui.custScreen = screen;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+}
+
+function goAdmin(screen) {
+  ui.adminScreen = screen;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function statusBadge(status) {
+  const map = {
+    'Menunggu': 'badge-waiting',
+    'Diproses': 'badge-process',
+    'Selesai': 'badge-done',
+    'Dibatalkan': 'badge-cancel'
+  };
+  return `<span class="badge ${map[status] || 'badge-neutral'}">${escapeHtml(status)}</span>`;
+}
+
+function getCartCount() {
+  return state.cart.reduce((s, c) => s + c.qty, 0);
+}
+
+function getCartDetailed() {
+  return state.cart
+    .map(c => {
+      const m = state.menus.find(x => x.id === c.menuId);
+      if (!m) return null;
+      return { ...c, menu: m, subtotal: m.price * c.qty };
+    })
+    .filter(Boolean);
+}
+
+function getCartTotal() {
+  return getCartDetailed().reduce((s, x) => s + x.subtotal, 0);
+}
+
+function getCustomerOrders() {
+  if (!session || session.role !== 'customer') return [];
+  if (ui.showAllOrdersInCust) return state.orders;
+  const emailLow = (session.email || '').toLowerCase();
+  const nameLow  = (session.name || '').toLowerCase();
+  return state.orders.filter(o =>
+    (o.customerEmail && o.customerEmail.toLowerCase() === emailLow) ||
+    (o.customerName && o.customerName.toLowerCase() === nameLow)
+  );
+}
+
+// ===== CUSTOMER ACTIONS =====
+function openMenuDetail(menuId) {
+  ui.selectedMenuId = menuId;
+  ui.detailQty = 1;
+  ui.detailNote = '';
+  goCust('detail');
+}
+
+function quickAddToCart(menuId, event) {
+  if (event) event.stopPropagation();
+  if (!state.store.isOpen) {
+    return showToast('Maaf, toko sedang tutup sementara');
+  }
+  const existing = state.cart.find(c => c.menuId === menuId && !c.note);
+  if (existing) existing.qty += 1;
+  else state.cart.push({ menuId, qty: 1, note: '' });
+  saveState(false);
+  render();
+  const m = state.menus.find(x => x.id === menuId);
+  showToast(`+1 ${m ? m.name : 'Menu'} masuk keranjang`);
+}
+
+function addDetailToCart() {
+  if (!state.store.isOpen) {
+    return showToast('Maaf, toko sedang tutup sementara');
+  }
+  const noteEl = document.getElementById('detailNoteInput');
+  const note = noteEl ? noteEl.value.trim() : '';
+  const existing = state.cart.find(c => c.menuId === ui.selectedMenuId && (c.note || '') === note);
+  if (existing) existing.qty += ui.detailQty;
+  else state.cart.push({ menuId: ui.selectedMenuId, qty: ui.detailQty, note });
+  saveState(false);
+  showToast('Menu ditambahkan ke keranjang!');
+  goCust('cart');
+}
+
+function updateCartQty(idx, delta) {
+  const item = state.cart[idx];
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) state.cart.splice(idx, 1);
+  saveState(false);
+  render();
+}
+
+function placeOrder(e) {
+  e.preventDefault();
+  if (!state.store.isOpen) {
+    return showToast('Toko sedang tutup. Silakan coba lagi saat buka.');
+  }
+  const items = getCartDetailed();
+  if (!items.length) return showToast('Keranjang masih kosong');
+
+  const name = document.getElementById('coName').value.trim() || session.name;
+  const email = document.getElementById('coEmail').value.trim() || session.email;
+  const phone = document.getElementById('coPhone').value.trim() || '-';
+
+  // Update session & remembered customer info
+  session.name = name;
+  session.email = email;
+  session.phone = phone === '-' ? '' : phone;
+  saveSession(session);
+  saveLastCustomer({ name, email, phone: session.phone });
+
+  const num = String(state.orderSeq++).padStart(3, '0');
+  const orderId = 'TRS' + num;
+  const now = new Date();
+  const dateLabel = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) +
+                    ', ' + now.toTimeString().slice(0, 5);
+
+  const newOrder = {
+    id: orderId,
+    customerName: name,
+    customerEmail: email,
+    phone,
+    method: ui.checkoutMethod,
+    table: ui.checkoutMethod === 'Dine In' ? ui.checkoutTable : '-',
+    payment: ui.checkoutPayment,
+    status: 'Menunggu',
+    dateLabel,
+    createdAt: Date.now(),
+    items: items.map(x => ({
+      menuId: x.menu.id,
+      name: x.menu.name,
+      price: x.menu.price,
+      qty: x.qty,
+      note: x.note || ''
+    })),
+    total: getCartTotal()
+  };
+
+  state.orders.unshift(newOrder);
+  state.cart = [];
+  ui.activeOrderId = orderId;
+  saveState(false);
+  pushSingleOrderToFirebase(newOrder);
+  showToast(`Pesanan #${orderId} terkirim ke kasir!`);
+  goCust('status');
+}
+
+function openOrderStatus(orderId) {
+  ui.activeOrderId = orderId;
+  goCust('status');
+}
+
+// ===== ADMIN ACTIONS =====
+function openAdminOrder(orderId) {
+  ui.activeOrderId = orderId;
+  goAdmin('orderDetail');
+}
+
+function quickAdvanceOrder(orderId, nextStatus, event) {
+  if (event) event.stopPropagation();
+  const order = state.orders.find(o => o.id === orderId);
+  if (!order) return;
+  order.status = nextStatus;
+  saveState(false);
+  pushSingleOrderToFirebase(order);
+  render();
+  showToast(`Pesanan #${orderId} → ${nextStatus}`);
+}
+
+function updateOrderStatus(orderId) {
+  const selected = document.querySelector('input[name="adminStatusRadio"]:checked');
+  if (!selected) return;
+  const order = state.orders.find(o => o.id === orderId);
+  if (!order) return;
+  order.status = selected.value;
+  saveState(false);
+  pushSingleOrderToFirebase(order);
+  render();
+  showToast(`Status #${orderId} diperbarui menjadi "${order.status}"`);
+}
+
+function openAddMenuForm() {
+  ui.editingMenuId = null;
+  goAdmin('menuForm');
+}
+
+function openEditMenuForm(menuId) {
+  ui.editingMenuId = menuId;
+  goAdmin('menuForm');
+}
+
+function saveMenuForm(e) {
+  e.preventDefault();
+  const name = document.getElementById('mfName').value.trim();
+  const category = document.getElementById('mfCat').value;
+  const price = parseInt(document.getElementById('mfPrice').value, 10) || 0;
+  const desc = document.getElementById('mfDesc').value.trim();
+  const icon = document.getElementById('mfIcon').value || '🍽️';
+  const recommended = document.getElementById('mfRec').checked;
+  const active = document.getElementById('mfActive').checked;
+
+  if (!name || price <= 0) return showToast('Nama menu dan harga wajib diisi');
+
+  const bgMap = {
+    'Makanan': 'linear-gradient(135deg, #FDE8D0, #F6C698)',
+    'Minuman': 'linear-gradient(135deg, #E8D5C4, #C8A280)',
+    'Cemilan': 'linear-gradient(135deg, #FEF4C7, #F5DA7C)'
+  };
+
+  if (ui.editingMenuId) {
+    const m = state.menus.find(x => x.id === ui.editingMenuId);
+    if (m) {
+      Object.assign(m, { name, category, price, desc, icon, recommended, active, bg: bgMap[category] || m.bg });
+    }
+    showToast(`Menu "${name}" diperbarui`);
+  } else {
+    state.menus.unshift({
+      id: 'mn' + Date.now(),
+      name,
+      category,
+      price,
+      desc: desc || 'Hidangan spesial Rumah Kopi Teras Tondano.',
+      icon,
+      bg: bgMap[category] || bgMap['Makanan'],
+      recommended,
+      active,
+      soldBase: 0
+    });
+    showToast(`Menu baru "${name}" ditambahkan`);
+  }
+  ui.editingMenuId = null;
+  saveState(true);
+  goAdmin('menus');
+}
+
+function toggleMenuActive(menuId) {
+  const m = state.menus.find(x => x.id === menuId);
+  if (!m) return;
+  m.active = !m.active;
+  saveState(true);
+  render();
+  showToast(`${m.name}: ${m.active ? 'Tersedia' : 'Habis / Nonaktif'}`);
+}
+
+function deleteMenu(menuId) {
+  const m = state.menus.find(x => x.id === menuId);
+  if (!m) return;
+  if (!confirm(`Hapus menu "${m.name}" secara permanen?`)) return;
+  state.menus = state.menus.filter(x => x.id !== menuId);
+  saveState(true);
+  render();
+  showToast(`Menu "${m.name}" dihapus`);
+}
+
+function toggleStoreOpen() {
+  state.store.isOpen = !state.store.isOpen;
+  saveState(true);
+  render();
+  showToast(`Status Toko: ${state.store.isOpen ? 'BUKA' : 'TUTUP'}`);
+}
+
+function saveStoreInfo(e) {
+  e.preventDefault();
+  state.store.name = document.getElementById('setStoreName').value.trim() || state.store.name;
+  state.store.address = document.getElementById('setStoreAddr').value.trim();
+  state.store.hours = document.getElementById('setStoreHours').value.trim();
+  state.store.phone = document.getElementById('setStorePhone').value.trim();
+  saveState(true);
+  render();
+  showToast('Informasi toko berhasil disimpan');
+}
+
+function addTable() {
+  const inp = document.getElementById('newTableName');
+  const name = inp.value.trim();
+  if (!name) return showToast('Masukkan nama meja baru');
+  state.store.tables.push({ id: 'M' + Date.now(), name, active: true });
+  saveState(true);
+  render();
+  showToast(`${name} ditambahkan`);
+}
+
+function toggleTable(idx) {
+  state.store.tables[idx].active = !state.store.tables[idx].active;
+  saveState(true);
+  render();
+}
+
+function removeTable(idx) {
+  state.store.tables.splice(idx, 1);
+  saveState(true);
+  render();
+}
+
+function togglePayment(idx) {
+  state.store.payments[idx].enabled = !state.store.payments[idx].enabled;
+  if (!state.store.payments.some(p => p.enabled)) {
+    state.store.payments[idx].enabled = true;
+    return showToast('Minimal 1 metode pembayaran harus aktif');
+  }
+  saveState(true);
+  render();
+}
+
+function saveAdminAccount(e) {
+  e.preventDefault();
+  const newName = document.getElementById('setAdmName').value.trim();
+  const newUser = document.getElementById('setAdmUsername').value.trim();
+  const newPass = document.getElementById('setAdmPassword').value.trim();
+  if (!newUser || !newPass) return showToast('Username dan Password tidak boleh kosong');
+
+  state.adminAccount.name = newName || state.adminAccount.name;
+  state.adminAccount.username = newUser;
+  state.adminAccount.password = newPass;
+
+  if (session && session.role === 'admin') {
+    session.name = state.adminAccount.name;
+    session.username = state.adminAccount.username;
+    saveSession(session);
+  }
+  saveState(true);
+  render();
+  showToast('Kredensial & Profil Admin diperbarui');
+}
+
+function openReceipt(orderId) {
+  const o = state.orders.find(x => x.id === orderId);
+  if (!o) return;
+  const rows = o.items.map(it =>
+    `<div class="receipt-row"><span>${it.qty}x ${escapeHtml(it.name)}</span><span>${rp(it.price * it.qty)}</span></div>` +
+    (it.note ? `<div style="font-size:11px;color:#666;margin-bottom:2px;">   * ${escapeHtml(it.note)}</div>` : '')
+  ).join('');
+  document.getElementById('receiptContent').innerHTML = `
+    <div class="receipt">
+      <div class="receipt-center">
+        <strong>${escapeHtml(state.store.name.toUpperCase())}</strong><br/>
+        <span>${escapeHtml(state.store.address)}</span><br/>
+        <span>Telp: ${escapeHtml(state.store.phone)}</span>
+      </div>
+      <hr class="receipt-hr"/>
+      <div class="receipt-row"><span>No. Pesanan</span><strong>#${escapeHtml(o.id)}</strong></div>
+      <div class="receipt-row"><span>Tanggal</span><span>${escapeHtml(o.dateLabel)}</span></div>
+      <div class="receipt-row"><span>Pemesan</span><span>${escapeHtml(o.customerName)}</span></div>
+      ${o.customerEmail ? `<div class="receipt-row"><span>Email</span><span>${escapeHtml(o.customerEmail)}</span></div>` : ''}
+      <div class="receipt-row"><span>Metode</span><span>${escapeHtml(o.method)}${o.method==='Dine In'?' ('+escapeHtml(o.table)+')':''}</span></div>
+      <div class="receipt-row"><span>Bayar</span><span>${escapeHtml(o.payment)}</span></div>
+      <hr class="receipt-hr"/>
+      ${rows}
+      <hr class="receipt-hr"/>
+      <div class="receipt-row" style="font-size:14px;"><strong>TOTAL</strong><strong>${rp(o.total)}</strong></div>
+      <div class="receipt-row"><span>Status</span><span>${escapeHtml(o.status)}</span></div>
+      <hr class="receipt-hr"/>
+      <div class="receipt-center" style="font-size:11px;">
+        Terima kasih telah berkunjung!<br/>
+        TerasFood • Rumah Kopi Teras Tondano
+      </div>
+    </div>
+  `;
+  document.getElementById('receiptModal').classList.add('open');
+}
+
+function exportReportCSV() {
+  const headers = ['No Pesanan', 'Tanggal', 'Pelanggan', 'Email', 'Metode', 'Meja', 'Pembayaran', 'Status', 'Total (Rp)'];
+  const lines = [headers.join(',')];
+  state.orders.forEach(o => {
+    lines.push([
+      '#' + o.id,
+      `"${o.dateLabel}"`,
+      `"${o.customerName}"`,
+      `"${o.customerEmail || '-'}"`,
+      `"${o.method}"`,
+      `"${o.table}"`,
+      `"${o.payment}"`,
+      `"${o.status}"`,
+      o.total
+    ].join(','));
+  });
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Laporan-Penjualan-TerasFood-${ui.reportPeriod}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Laporan CSV berhasil diunduh!');
+}
+
+// ===== RENDERER 1: LOGIN GATEWAY ("MASUK SEBAGAI") =====
+function renderLoginGateway() {
+  const isCust = ui.loginTab === 'customer';
+  const lastCust = getLastCustomer();
+
+  return `
+    <div class="login-stage">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="logo-badge">☕</div>
+          <h1>TerasFood</h1>
+          <p>${escapeHtml(state.store.name)}</p>
+          <div class="login-status-row">
+            <span class="status-chip">
+              <span class="${state.store.isOpen ? 'dot-open' : 'dot-closed'}"></span>
+              ${state.store.isOpen ? 'Buka • ' + escapeHtml(state.store.hours) : 'Tutup Sementara'}
+            </span>
+            <span class="status-chip">
+              <span class="dot-open"></span>
+              Cloud Sync Aktif
+            </span>
           </div>
-          <p>${escapeHtml(a.content)}</p>
         </div>
-      `).join("");
-    }
 
-    // ================= PROFIL SISWA =================
-    function openProfileModal() {
-      document.getElementById("inUserName").value = state.user.name;
-      document.getElementById("inUserClass").value = state.user.kelas;
-      document.getElementById("profileModal").classList.remove("hidden");
-    }
-    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-    function saveProfile(e) {
-      e.preventDefault();
-      state.user = {
-        name: document.getElementById("inUserName").value.trim() || "Siswa PPLG",
-        kelas: document.getElementById("inUserClass").value.trim() || "X PPLG"
-      };
-      localStorage.setItem("lms_pplg_user", JSON.stringify(state.user));
-      updateUserBadge();
-      closeModal("profileModal");
-      showToast("Profil berhasil disimpan!");
-    }
+        <span class="role-selector-label">Masuk Sebagai</span>
+        <div class="role-tabs">
+          <button type="button" class="role-tab ${isCust ? 'active' : ''}" onclick="ui.loginTab='customer'; render();">
+            <span>👤</span> Pelanggan
+          </button>
+          <button type="button" class="role-tab ${!isCust ? 'active' : ''}" onclick="ui.loginTab='admin'; render();">
+            <span>🛡️</span> Admin / Kasir
+          </button>
+        </div>
 
-    // ================= KUIS INTERAKTIF =================
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
+        ${isCust ? `
+          <form onsubmit="handleCustomerLogin(event)">
+            <p class="text-muted mb-12" style="line-height:1.45;">
+              Silakan masukkan <strong>Nama</strong> dan <strong>Email</strong> Anda untuk mulai melihat menu dan memesan langsung dari meja.
+            </p>
 
-    function startQuiz() {
-      if (!state.questions.length) return showToast("Belum ada soal! Tambahkan lewat Panel Admin.");
-      quizState = {
-        list: shuffle(state.questions).slice(0, 20),
-        idx: 0, score: 0, correct: 0, wrong: 0, answered: false, timer: null, timeLeft: 20
-      };
-      showOnly("quizSection");
-      renderQuizQuestion();
-    }
+            ${lastCust && lastCust.name ? `
+              <button type="button" class="quick-fill-chip" onclick="fillPreviousCustomer()">
+                <span>⚡ Gunakan data terakhir: <strong>${escapeHtml(lastCust.name)}</strong></span>
+                <span>Isi →</span>
+              </button>
+            ` : ''}
 
-    function renderQuizQuestion() {
-      clearInterval(quizState.timer);
-      const q = quizState.list[quizState.idx];
-      const total = quizState.list.length;
-      quizState.answered = false;
-      quizState.timeLeft = 20;
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap</label>
+              <input id="custLoginName" type="text" class="form-input" placeholder="Contoh: Imelia Supit" required autocomplete="name" />
+            </div>
 
-      document.getElementById("quizCounter").textContent = `Soal ${quizState.idx + 1} / ${total}`;
-      document.getElementById("qNumber").textContent = `Soal ${quizState.idx + 1} dari ${total}`;
-      document.getElementById("quizProgress").style.width = `${((quizState.idx) / total) * 100}%`;
-      document.getElementById("qText").textContent = q.question;
-      document.getElementById("nextBtn").disabled = true;
-      document.getElementById("nextBtn").textContent = quizState.idx + 1 === total ? "Lihat Hasil →" : "Selanjutnya →";
+            <div class="form-group">
+              <label class="form-label">Alamat Email</label>
+              <input id="custLoginEmail" type="email" class="form-input" placeholder="nama@email.com" required autocomplete="email" />
+            </div>
 
-      const opts = ["A", "B", "C", "D"];
-      document.getElementById("qOptions").innerHTML = opts.map(letter => `
-        <button class="opt-btn" id="qOpt-${letter}" onclick="selectQuizOption('${letter}')">
-          <span class="opt-letter">${letter}</span>
-          <span>${escapeHtml(q["option" + letter])}</span>
-        </button>
-      `).join("");
+            <button type="submit" class="btn btn-primary mt-8">
+              Masuk untuk Pesan →
+            </button>
+          </form>
+        ` : `
+          <form onsubmit="handleAdminLogin(event)">
+            <p class="text-muted mb-12" style="line-height:1.45;">
+              Khusus pengelola & kasir <strong>${escapeHtml(state.store.name)}</strong> untuk menerima pesanan dan mengelola menu.
+            </p>
 
-      updateTimerUI();
-      quizState.timer = setInterval(() => {
-        quizState.timeLeft--;
-        updateTimerUI();
-        if (quizState.timeLeft <= 0) {
-          clearInterval(quizState.timer);
-          if (!quizState.answered) selectQuizOption(null);
-        }
-      }, 1000);
-    }
+            <div class="form-group">
+              <label class="form-label">Username Admin</label>
+              <input id="adminLoginUser" type="text" class="form-input" placeholder="Masukkan username" required autocomplete="username" />
+            </div>
 
-    function updateTimerUI() {
-      const el = document.getElementById("quizTimer");
-      el.textContent = `⏱ ${quizState.timeLeft}s`;
-      el.classList.toggle("timer-danger", quizState.timeLeft <= 5);
-    }
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <div class="pw-wrap">
+                <input id="adminLoginPass" type="${ui.showAdminPw ? 'text' : 'password'}" class="form-input" placeholder="Masukkan password" required autocomplete="current-password" style="padding-right:40px;" />
+                <button type="button" class="pw-toggle" onclick="ui.showAdminPw=!ui.showAdminPw; render();" title="Lihat/Sembunyikan Password">
+                  ${ui.showAdminPw ? '🙈' : '👁️'}
+                </button>
+              </div>
+            </div>
 
-    function selectQuizOption(choice) {
-      if (quizState.answered) return;
-      quizState.answered = true;
-      clearInterval(quizState.timer);
+            <div class="flex-between mb-12" style="background:var(--coffee-50);padding:8px 11px;border-radius:10px;border:1px solid var(--gray-200);font-size:11.5px;">
+              <span style="color:var(--gray-700);">Default: <strong>${escapeHtml(state.adminAccount.username)}</strong> / <strong>${escapeHtml(state.adminAccount.password)}</strong></span>
+              <button type="button" onclick="fillDefaultAdmin()" style="border:none;background:none;color:var(--coffee-700);font-weight:800;cursor:pointer;font-family:inherit;font-size:11.5px;">Isi Otomatis</button>
+            </div>
 
-      const q = quizState.list[quizState.idx];
-      const correct = (q.correct || "A").toUpperCase();
-      ["A", "B", "C", "D"].forEach(l => {
-        const btn = document.getElementById(`qOpt-${l}`);
-        btn.disabled = true;
-        if (l === correct) btn.classList.add("correct");
-        else if (l === choice) btn.classList.add("wrong");
-      });
+            <button type="submit" class="btn btn-primary mt-8">
+              Masuk ke Dashboard Admin →
+            </button>
+          </form>
+        `}
 
-      if (choice === correct) {
-        quizState.correct++;
-        quizState.score += 10 + Math.floor(quizState.timeLeft / 4);
-      } else {
-        quizState.wrong++;
-      }
-      document.getElementById("nextBtn").disabled = false;
-    }
+        <div class="login-footer">
+          ${escapeHtml(state.store.address)}<br/>
+          TerasFood Digital Ordering & POS System
+        </div>
+      </div>
+    </div>
+  `;
+}
 
-    async function nextQuestion() {
-      quizState.idx++;
-      if (quizState.idx < quizState.list.length) {
-        renderQuizQuestion();
-      } else {
-        document.getElementById("quizProgress").style.width = "100%";
-        await saveScore("Kuis", quizState.score);
-        showResult({
-          emoji: quizState.correct >= quizState.list.length * 0.7 ? "🏆" : "👏",
-          score: quizState.score,
-          label: "Total Poin",
-          title: quizState.correct >= quizState.list.length * 0.7 ? "Luar Biasa!" : "Tetap Semangat!",
-          desc: `${state.user.name} (${state.user.kelas}) telah menyelesaikan kuis.`,
-          stats: [
-            { val: quizState.correct, lbl: "Benar" },
-            { val: quizState.wrong, lbl: "Salah" },
-            { val: `${Math.round((quizState.correct / quizState.list.length) * 100)}%`, lbl: "Akurasi" }
-          ]
-        });
-      }
-    }
+// ===== RENDERER 2: CUSTOMER APPLICATION =====
+function renderCustomerBottomNav(active) {
+  const cartCount = getCartCount();
+  const myOrders = getCustomerOrders();
+  const activeOrders = myOrders.filter(o => o.status === 'Menunggu' || o.status === 'Diproses').length;
+  return `
+    <nav class="bottom-nav">
+      <button class="nav-item ${active==='home'?'active':''}" onclick="goCust('home')">
+        <span class="nav-icon">🏠</span><span>Beranda</span>
+      </button>
+      <button class="nav-item ${active==='menu'?'active':''}" onclick="goCust('menu')">
+        <span class="nav-icon">📋</span><span>Menu</span>
+      </button>
+      <button class="nav-item ${active==='cart'?'active':''}" onclick="goCust('cart')">
+        <span class="nav-icon">🛒</span><span>Keranjang</span>
+        ${cartCount > 0 ? `<span class="nav-badge">${cartCount}</span>` : ''}
+      </button>
+      <button class="nav-item ${active==='history'?'active':''}" onclick="goCust('history')">
+        <span class="nav-icon">🧾</span><span>Pesanan</span>
+        ${activeOrders > 0 ? `<span class="nav-badge" style="background:var(--amber-500);">${activeOrders}</span>` : ''}
+      </button>
+    </nav>
+  `;
+}
 
-    // ================= GAME ABCD =================
-    function startGame() {
-      if (!state.questions.length) return showToast("Belum ada soal! Tambahkan lewat Panel Admin.");
-      gameState = { list: shuffle(state.questions).slice(0, 10), level: 0, score: 0, locked: false };
-      showOnly("gameSection");
-      renderGameLevel();
-    }
+function renderCustomerApp() {
+  const s = ui.custScreen;
+  const firstName = (session.name || 'Pelanggan').split(' ')[0];
 
-    function renderGameLevel() {
-      const total = gameState.list.length;
-      document.getElementById("gameLadder").innerHTML = Array.from({ length: total }, (_, i) => `
-        <div class="ladder-step ${i < gameState.level ? "done" : i === gameState.level ? "active" : ""}">Lv ${i + 1}</div>
-      `).join("");
+  // 1. BERANDA
+  if (s === 'home') {
+    const activeMenus = state.menus.filter(m => m.active);
+    const recMenus = activeMenus.filter(m => m.recommended);
+    const myOrders = getCustomerOrders();
+    const latestActive = myOrders.find(o => o.status === 'Menunggu' || o.status === 'Diproses');
 
-      const q = gameState.list[gameState.level];
-      gameState.locked = false;
-      document.getElementById("gLevel").textContent = `Level ${gameState.level + 1} dari ${total} · Skor: ${gameState.score}`;
-      document.getElementById("gQuestion").textContent = q.question;
-      document.getElementById("gOptions").innerHTML = ["A", "B", "C", "D"].map(letter => `
-        <button class="opt-btn" id="gOpt-${letter}" onclick="selectGameOption('${letter}')">
-          <span class="opt-letter">${letter}</span>
-          <span>${escapeHtml(q["option" + letter])}</span>
-        </button>
-      `).join("");
-    }
+    return `
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <span style="font-size:22px;">☕</span>
+            <div style="min-width:0;">
+              <h2>TerasFood</h2>
+              <span class="header-sub">${escapeHtml(session.name)} • ${escapeHtml(session.email)}</span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn" onclick="goCust('cart')" title="Keranjang">
+              🛒
+              ${getCartCount() > 0 ? `<span class="badge-count">${getCartCount()}</span>` : ''}
+            </button>
+            <button class="header-btn logout-btn" onclick="logoutAccount()" title="Keluar Akun">
+              Keluar
+            </button>
+          </div>
+        </header>
 
-    async function selectGameOption(choice) {
-      if (gameState.locked) return;
-      gameState.locked = true;
-      const q = gameState.list[gameState.level];
-      const correct = (q.correct || "A").toUpperCase();
-
-      ["A", "B", "C", "D"].forEach(l => {
-        const btn = document.getElementById(`gOpt-${l}`);
-        btn.disabled = true;
-        if (l === correct) btn.classList.add("correct");
-        else if (l === choice) btn.classList.add("wrong");
-      });
-
-      setTimeout(async () => {
-        if (choice === correct) {
-          gameState.score += (gameState.level + 1) * 15;
-          gameState.level++;
-          if (gameState.level < gameState.list.length) {
-            renderGameLevel();
-          } else {
-            await saveScore("Game ABCD", gameState.score);
-            showResult({
-              emoji: "👑",
-              score: gameState.score,
-              label: "Juara Game!",
-              title: "Semua Level Ditaklukkan!",
-              desc: `Hebat! ${state.user.name} berhasil menamatkan Game ABCD!`,
-              stats: [
-                { val: gameState.level, lbl: "Level Selesai" },
-                { val: gameState.score, lbl: "Total Skor" },
-                { val: "100%", lbl: "Status" }
-              ]
-            });
-          }
-        } else {
-          if (gameState.score > 0) await saveScore("Game ABCD", gameState.score);
-          showResult({
-            emoji: "💥",
-            score: gameState.score,
-            label: "Skor Akhir",
-            title: "Game Over!",
-            desc: `Terhenti di Level ${gameState.level + 1}. Coba lagi untuk memecahkan rekor!`,
-            stats: [
-              { val: gameState.level, lbl: "Level Lolos" },
-              { val: gameState.score, lbl: "Skor" },
-              { val: correct, lbl: "Jawaban Benar" }
-            ]
-          });
-        }
-      }, 900);
-    }
-
-    function showResult({ emoji, score, label, title, desc, stats }) {
-      document.getElementById("resultEmoji").textContent = emoji;
-      document.getElementById("finalScore").textContent = score;
-      document.getElementById("finalScoreLabel").textContent = label;
-      document.getElementById("resultTitle").textContent = title;
-      document.getElementById("resultDesc").textContent = desc;
-      document.getElementById("resultStats").innerHTML = stats.map(s => `
-        <div class="stat-pill"><strong>${escapeHtml(s.val)}</strong><span>${escapeHtml(s.lbl)}</span></div>
-      `).join("");
-      showOnly("resultSection");
-    }
-
-    // ================= LEADERBOARD & MATERI =================
-    async function saveScore(mode, score) {
-      const entry = {
-        name: state.user.name,
-        kelas: state.user.kelas,
-        mode,
-        score: Number(score),
-        date: new Date().toLocaleDateString("id-ID")
-      };
-      if (isFirebaseOnline && db) {
-        try {
-          const ref = await addDoc(collection(db, "leaderboard"), { ...entry, createdAt: serverTimestamp() });
-          state.leaderboard.push({ id: ref.id, ...entry });
-        } catch {
-          state.leaderboard.push({ id: "lb_" + Date.now(), ...entry });
-        }
-      } else {
-        state.leaderboard.push({ id: "lb_" + Date.now(), ...entry });
-      }
-      saveLocalCache();
-      renderDashboard();
-    }
-
-    function showLeaderboard() { showOnly("leaderboardSection"); renderLeaderboard(); }
-    function renderLeaderboard() {
-      const sorted = [...state.leaderboard].sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 20);
-      const box = document.getElementById("leaderboardList");
-      if (!sorted.length) {
-        box.innerHTML = `<div class="admin-card" style="text-align:center;color:var(--gray)">Belum ada skor. Jadilah yang pertama menyelesaikan Kuis atau Game ABCD!</div>`;
-        return;
-      }
-      box.innerHTML = sorted.map((item, i) => `
-        <div class="lb-row">
-          <div class="lb-left">
-            <div class="lb-rank ${i === 0 ? "r1" : i === 1 ? "r2" : i === 2 ? "r3" : ""}">${i + 1}</div>
+        <div class="app-body">
+          <div class="hero-card">
+            <div class="hero-greeting">Selamat Datang di ${escapeHtml(state.store.name)},</div>
+            <div class="hero-name">${escapeHtml(firstName)}! 👋</div>
             <div>
-              <strong>${escapeHtml(item.name || "Siswa")}</strong>
-              <div style="font-size:12px;color:var(--gray)">${escapeHtml(item.kelas || "X PPLG")} · ${escapeHtml(item.mode || "Kuis")} · ${escapeHtml(item.date || "")}</div>
+              <span class="store-pill">
+                <span class="${state.store.isOpen ? 'dot-open' : 'dot-closed'}"></span>
+                ${state.store.isOpen ? 'Buka • ' + escapeHtml(state.store.hours) : 'Toko Tutup Sementara'}
+              </span>
+              <span class="store-pill">📍 Tondano, Minahasa</span>
             </div>
           </div>
-          <div class="lb-score">${item.score || 0} pts</div>
+
+          ${latestActive ? `
+            <div class="card mb-12" style="border-left:4px solid var(--amber-500);cursor:pointer;" onclick="openOrderStatus('${latestActive.id}')">
+              <div class="flex-between">
+                <div>
+                  <div style="font-size:11.5px;color:var(--gray-600);font-weight:700;">PESANAN AKTIF ANDA • #${escapeHtml(latestActive.id)}</div>
+                  <div style="font-size:13.5px;font-weight:800;margin-top:2px;">${latestActive.status === 'Diproses' ? 'Sedang diracik / dimasak oleh dapur' : 'Menunggu konfirmasi kasir'}</div>
+                </div>
+                ${statusBadge(latestActive.status)}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="tabs">
+            <button class="tab-pill active" onclick="ui.menuCategory='Semua'; goCust('menu')">🍽️ Semua Menu</button>
+            <button class="tab-pill" onclick="ui.menuCategory='Makanan'; goCust('menu')">🍛 Makanan</button>
+            <button class="tab-pill" onclick="ui.menuCategory='Minuman'; goCust('menu')">☕ Minuman</button>
+            <button class="tab-pill" onclick="ui.menuCategory='Cemilan'; goCust('menu')">🍌 Cemilan</button>
+          </div>
+
+          <div class="section-head">
+            <h3>Menu Rekomendasi</h3>
+            <button class="section-link" onclick="ui.menuCategory='Semua'; goCust('menu')">Lihat Semua →</button>
+          </div>
+
+          <div class="menu-grid">
+            ${recMenus.map(m => `
+              <div class="menu-card" onclick="openMenuDetail('${m.id}')">
+                <div class="menu-thumb" style="background:${m.bg};">
+                  <span class="menu-cat-tag">${escapeHtml(m.category)}</span>
+                  <span>${m.icon}</span>
+                </div>
+                <div class="menu-info">
+                  <div class="menu-title">${escapeHtml(m.name)}</div>
+                  <div class="menu-bottom">
+                    <span class="menu-price">${rp(m.price)}</span>
+                    <button class="add-circle" onclick="quickAddToCart('${m.id}', event)" title="Tambah ke keranjang">+</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
         </div>
-      `).join("");
-    }
+        ${renderCustomerBottomNav('home')}
+      </div>
+    `;
+  }
 
-    function showMaterials() { showOnly("materialsSection"); renderMaterials(); }
-    function renderMaterials() {
-      const box = document.getElementById("materialsList");
-      if (!state.materials.length) {
-        box.innerHTML = `<div class="admin-card" style="color:var(--gray)">Belum ada materi belajar.</div>`;
-        return;
-      }
-      box.innerHTML = state.materials.map(m => `
-        <div class="materi-card">
-          <span class="materi-cat">${escapeHtml(m.category || "PPLG")}</span>
-          <h3>${escapeHtml(m.title)}</h3>
-          <p>${escapeHtml(m.description)}</p>
-          <a href="${escapeHtml(m.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="text-decoration:none;align-self:flex-start">Buka Materi ↗</a>
+  // 2. DAFTAR MENU
+  if (s === 'menu') {
+    const q = ui.menuSearch.toLowerCase();
+    const filtered = state.menus.filter(m =>
+      m.active &&
+      (ui.menuCategory === 'Semua' || m.category === ui.menuCategory) &&
+      (m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q))
+    );
+
+    return `
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('home')">←</button>
+            <h2>Daftar Menu</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn" onclick="goCust('cart')">
+              🛒 ${getCartCount() > 0 ? `<span class="badge-count">${getCartCount()}</span>` : ''}
+            </button>
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="search-box">
+            <span>🔍</span>
+            <input id="custSearchInput" type="text" placeholder="Cari kopi, nasi goreng, cemilan..." value="${escapeHtml(ui.menuSearch)}"
+                   oninput="ui.menuSearch=this.value; render();" />
+          </div>
+
+          <div class="tabs">
+            ${['Semua', 'Makanan', 'Minuman', 'Cemilan'].map(cat =>
+              `<button class="tab-pill ${ui.menuCategory===cat?'active':''}" onclick="ui.menuCategory='${cat}'; render();">${cat}</button>`
+            ).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="empty-state">
+              <div class="empty-ic">🍽️</div>
+              <div class="text-bold">Menu tidak ditemukan</div>
+              <div class="text-muted">Coba kata kunci atau kategori lain.</div>
+            </div>
+          ` : `
+            <div class="menu-list">
+              ${filtered.map(m => `
+                <div class="menu-row" onclick="openMenuDetail('${m.id}')">
+                  <div class="menu-row-thumb" style="background:${m.bg};">${m.icon}</div>
+                  <div class="menu-row-info">
+                    <div class="menu-title">${escapeHtml(m.name)}</div>
+                    <div class="menu-row-desc">${escapeHtml(m.desc)}</div>
+                    <div class="menu-price" style="margin-top:4px;">${rp(m.price)}</div>
+                  </div>
+                  <button class="add-circle" onclick="quickAddToCart('${m.id}', event)" title="Tambah">+</button>
+                </div>
+              `).join('')}
+            </div>
+          `}
         </div>
-      `).join("");
-    }
+        ${renderCustomerBottomNav('menu')}
+      </div>
+    `;
+  }
 
-    // ================= PANEL ADMIN =================
-    function openAdminAuth() {
-      if (state.isAdmin) {
-        showOnly("adminSection");
-        renderAdminAll();
-      } else {
-        document.getElementById("inAdminPass").value = "";
-        document.getElementById("adminLoginModal").classList.remove("hidden");
-      }
-    }
+  // 3. DETAIL MENU
+  if (s === 'detail') {
+    const m = state.menus.find(x => x.id === ui.selectedMenuId) || state.menus[0];
+    return `
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('menu')">←</button>
+            <h2>Detail Menu</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn" onclick="goCust('cart')">
+              🛒 ${getCartCount() > 0 ? `<span class="badge-count">${getCartCount()}</span>` : ''}
+            </button>
+          </div>
+        </header>
 
-    function submitAdminLogin(e) {
-      e.preventDefault();
-      const pass = document.getElementById("inAdminPass").value;
-      if (pass === ADMIN_PASSWORD) {
-        state.isAdmin = true;
-        sessionStorage.setItem("lms_pplg_admin", "1");
-        closeModal("adminLoginModal");
-        updateUserBadge();
-        showOnly("adminSection");
-        renderAdminAll();
-        showToast("Berhasil masuk ke Panel Admin!");
-      } else {
-        showToast("Password salah! Default: admin123");
-      }
-    }
+        <div class="app-body">
+          <div style="border-radius:18px;height:190px;background:${m.bg};display:grid;place-items:center;font-size:80px;margin-bottom:16px;position:relative;">
+            <span class="menu-cat-tag" style="top:12px;left:12px;font-size:11.5px;padding:4px 10px;">${escapeHtml(m.category)}</span>
+            ${m.icon}
+          </div>
 
-    function logoutAdmin() {
-      state.isAdmin = false;
-      sessionStorage.removeItem("lms_pplg_admin");
-      updateUserBadge();
-      backToDashboard();
-      showToast("Logout dari Panel Admin.");
-    }
-
-    function switchAdminTab(tab) {
-      ["questions", "announcements", "materials", "leaderboard", "sync"].forEach(t => {
-        document.getElementById(`adminTab-${t}`).classList.toggle("hidden", t !== tab);
-        document.getElementById(`tabBtn-${t}`).classList.toggle("active", t === tab);
-      });
-    }
-
-    function renderAdminAll() {
-      document.getElementById("cntQ").textContent = state.questions.length;
-      document.getElementById("cntA").textContent = state.announcements.length;
-      document.getElementById("cntM").textContent = state.materials.length;
-      document.getElementById("cntL").textContent = state.leaderboard.length;
-
-      // Soal
-      document.getElementById("adminQuestionsList").innerHTML = state.questions.length
-        ? state.questions.map((q, idx) => `
-          <div class="admin-item">
-            <div class="admin-item-body">
-              <strong>${idx + 1}. ${escapeHtml(q.question)}</strong>
-              <small>A: ${escapeHtml(q.optionA)} | B: ${escapeHtml(q.optionB)} | C: ${escapeHtml(q.optionC)} | D: ${escapeHtml(q.optionD)}</small>
-              <small style="color:var(--accent)">Jawaban Benar: <strong>${escapeHtml(q.correct)}</strong></small>
+          <div class="card">
+            <div class="flex-between" style="align-items:flex-start;">
+              <h3 style="font-size:19px;font-weight:800;color:var(--coffee-900);">${escapeHtml(m.name)}</h3>
+              <span class="price-lg">${rp(m.price)}</span>
             </div>
-            <div class="admin-actions">
-              <button class="btn btn-secondary btn-sm" onclick="editQuestion('${q.id}')">✏️ Edit</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteQuestion('${q.id}')">🗑️ Hapus</button>
+            <p class="text-muted mt-8" style="line-height:1.55;font-size:13.5px;">${escapeHtml(m.desc)}</p>
+
+            <div class="form-group mt-16">
+              <label class="form-label">Catatan Pesanan (Opsional)</label>
+              <input id="detailNoteInput" class="form-input" placeholder="Contoh: Tidak pedas, less sugar, es sedikit..." value="${escapeHtml(ui.detailNote)}" oninput="ui.detailNote=this.value" />
             </div>
-          </div>`).join("")
-        : `<p style="color:var(--gray)">Belum ada soal.</p>`;
 
-      // Pengumuman
-      document.getElementById("adminAnnounceList").innerHTML = state.announcements.length
-        ? state.announcements.map(a => `
-          <div class="admin-item">
-            <div class="admin-item-body">
-              <strong>${escapeHtml(a.title)}</strong>
-              <small>${escapeHtml(a.date)} — ${escapeHtml(a.content)}</small>
+            <div class="flex-between mt-16" style="padding-top:12px;border-top:1px solid var(--gray-100);">
+              <span class="text-bold" style="font-size:13.5px;">Jumlah Pesanan</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="if(ui.detailQty>1){ui.detailQty--;render();}">−</button>
+                <span class="qty-val">${ui.detailQty}</span>
+                <button class="qty-btn" onclick="ui.detailQty++;render();">+</button>
+              </div>
             </div>
-            <div class="admin-actions">
-              <button class="btn btn-secondary btn-sm" onclick="editAnnouncement('${a.id}')">✏️ Edit</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteAnnouncement('${a.id}')">🗑️ Hapus</button>
+
+            <button class="btn btn-primary mt-16" onclick="addDetailToCart()">
+              🛒 Tambah ke Keranjang • ${rp(m.price * ui.detailQty)}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 4. KERANJANG SAYA
+  if (s === 'cart') {
+    const items = getCartDetailed();
+    const total = getCartTotal();
+    return `
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('menu')">←</button>
+            <h2>Keranjang Saya</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          ${items.length === 0 ? `
+            <div class="empty-state">
+              <div class="empty-ic">🛒</div>
+              <div class="text-bold" style="font-size:15px;">Keranjang masih kosong</div>
+              <p class="text-muted mt-8">Pilih kopi dan makanan favoritmu di daftar menu.</p>
+              <button class="btn btn-primary mt-16" style="max-width:220px;" onclick="goCust('menu')">Lihat Daftar Menu</button>
             </div>
-          </div>`).join("")
-        : `<p style="color:var(--gray)">Belum ada pengumuman.</p>`;
-
-      // Materi
-      document.getElementById("adminMaterialsList").innerHTML = state.materials.length
-        ? state.materials.map(m => `
-          <div class="admin-item">
-            <div class="admin-item-body">
-              <strong>[${escapeHtml(m.category)}] ${escapeHtml(m.title)}</strong>
-              <small>${escapeHtml(m.description)} · ${escapeHtml(m.link)}</small>
+          ` : `
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${items.map((it, idx) => `
+                <div class="card" style="display:flex;align-items:center;gap:12px;padding:12px;">
+                  <div class="menu-row-thumb" style="width:56px;height:56px;font-size:26px;background:${it.menu.bg};">${it.menu.icon}</div>
+                  <div style="flex:1;min-width:0;">
+                    <div class="menu-title">${escapeHtml(it.menu.name)}</div>
+                    <div class="menu-price">${rp(it.menu.price)}</div>
+                    ${it.note ? `<div style="font-size:11px;color:var(--gray-600);">Catatan: ${escapeHtml(it.note)}</div>` : ''}
+                  </div>
+                  <div class="qty-control">
+                    <button class="qty-btn" onclick="updateCartQty(${idx}, -1)">−</button>
+                    <span class="qty-val">${it.qty}</span>
+                    <button class="qty-btn" onclick="updateCartQty(${idx}, 1)">+</button>
+                  </div>
+                </div>
+              `).join('')}
             </div>
-            <div class="admin-actions">
-              <button class="btn btn-secondary btn-sm" onclick="editMaterial('${m.id}')">✏️ Edit</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteMaterial('${m.id}')">🗑️ Hapus</button>
+
+            <div class="card mt-16">
+              <div class="flex-between">
+                <span class="text-muted">Total (${getCartCount()} item)</span>
+                <span class="price-lg">${rp(total)}</span>
+              </div>
+              <button class="btn btn-primary mt-12" onclick="goCust('checkout')">Lanjut ke Checkout →</button>
             </div>
-          </div>`).join("")
-        : `<p style="color:var(--gray)">Belum ada materi.</p>`;
+          `}
+        </div>
+        ${renderCustomerBottomNav('cart')}
+      </div>
+    `;
+  }
 
-      // Leaderboard
-      const sortedLb = [...state.leaderboard].sort((a, b) => (b.score || 0) - (a.score || 0));
-      document.getElementById("adminLeaderboardList").innerHTML = sortedLb.length
-        ? sortedLb.map(l => `
-          <div class="admin-item">
-            <div class="admin-item-body">
-              <strong>${escapeHtml(l.name)} (${escapeHtml(l.kelas || "-")}) — ${l.score} pts</strong>
-              <small>Mode: ${escapeHtml(l.mode || "Kuis")} · ${escapeHtml(l.date || "")}</small>
+  // 5. CHECKOUT
+  if (s === 'checkout') {
+    const items = getCartDetailed();
+    const total = getCartTotal();
+    const activeTables = state.store.tables.filter(t => t.active);
+    const activePayments = state.store.payments.filter(p => p.enabled);
+    if (activeTables.length && !activeTables.some(t => t.name === ui.checkoutTable)) {
+      ui.checkoutTable = activeTables[0].name;
+    }
+    if (activePayments.length && !activePayments.some(p => p.name === ui.checkoutPayment)) {
+      ui.checkoutPayment = activePayments[0].name;
+    }
+
+    return `
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('cart')">←</button>
+            <h2>Checkout Pesanan</h2>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <form onsubmit="placeOrder(event)">
+            <div class="card mb-12">
+              <h3 style="font-size:14.5px;font-weight:800;margin-bottom:10px;">Data Pemesan</h3>
+              <div class="form-group">
+                <label class="form-label">Nama Lengkap</label>
+                <input id="coName" class="form-input" value="${escapeHtml(session.name)}" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input id="coEmail" type="email" class="form-input" value="${escapeHtml(session.email)}" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">No. HP / WhatsApp (Opsional)</label>
+                <input id="coPhone" class="form-input" placeholder="0812-xxxx-xxxx" value="${escapeHtml(session.phone || '')}" />
+              </div>
             </div>
-            <div class="admin-actions">
-              <button class="btn btn-danger btn-sm" onclick="deleteLeaderboardItem('${l.id}')">🗑️ Hapus</button>
+
+            <div class="card mb-12">
+              <h3 style="font-size:14.5px;font-weight:800;margin-bottom:10px;">Metode Pengambilan</h3>
+              <div class="option-grid">
+                <button type="button" class="option-card ${ui.checkoutMethod==='Dine In'?'selected':''}" onclick="ui.checkoutMethod='Dine In';render();">
+                  <span class="opt-icon">🍽️</span>
+                  <div class="opt-title">Makan di Tempat</div>
+                  <div class="opt-sub">(Dine In)</div>
+                </button>
+                <button type="button" class="option-card ${ui.checkoutMethod==='Take Away'?'selected':''}" onclick="ui.checkoutMethod='Take Away';render();">
+                  <span class="opt-icon">🛍️</span>
+                  <div class="opt-title">Bawa Pulang</div>
+                  <div class="opt-sub">(Take Away)</div>
+                </button>
+              </div>
+
+              ${ui.checkoutMethod === 'Dine In' ? `
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">Pilih Meja Dine In</label>
+                  <select class="form-select" onchange="ui.checkoutTable=this.value">
+                    ${activeTables.map(t =>
+                      `<option value="${escapeHtml(t.name)}" ${ui.checkoutTable===t.name?'selected':''}>${escapeHtml(t.name)}</option>`
+                    ).join('')}
+                  </select>
+                </div>
+              ` : ''}
             </div>
-          </div>`).join("")
-        : `<p style="color:var(--gray)">Leaderboard kosong.</p>`;
+
+            <div class="card mb-12">
+              <h3 style="font-size:14.5px;font-weight:800;margin-bottom:10px;">Metode Pembayaran</h3>
+              <select class="form-select" onchange="ui.checkoutPayment=this.value">
+                ${activePayments.map(p =>
+                  `<option value="${escapeHtml(p.name)}" ${ui.checkoutPayment===p.name?'selected':''}>${escapeHtml(p.name)}</option>`
+                ).join('')}
+              </select>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:14.5px;font-weight:800;margin-bottom:8px;">Ringkasan Pesanan</h3>
+              ${items.map(it => `
+                <div class="flex-between" style="font-size:13px;margin-bottom:5px;">
+                  <span>${it.qty}x ${escapeHtml(it.menu.name)}</span>
+                  <span class="text-bold">${rp(it.subtotal)}</span>
+                </div>
+              `).join('')}
+              <div class="flex-between mt-12" style="padding-top:10px;border-top:1px solid var(--gray-200);">
+                <span class="text-bold">Total Pembayaran</span>
+                <span class="price-lg">${rp(total)}</span>
+              </div>
+              <button type="submit" class="btn btn-primary mt-12" ${items.length===0?'disabled':''}>
+                ✓ Konfirmasi & Buat Pesanan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    `;
+  }
+
+  // 6. STATUS PESANAN
+  if (s === 'status') {
+    const o = state.orders.find(x => x.id === ui.activeOrderId) || getCustomerOrders()[0] || state.orders[0];
+    if (!o) {
+      return `
+        <div class="app-shell customer-shell">
+          <div class="app-body"><div class="empty-state">Belum ada pesanan.</div></div>
+          ${renderCustomerBottomNav('history')}
+        </div>
+      `;
     }
 
-    // ---- CRUD HELPER (HYBRID FIREBASE + LOKAL) ----
-    async function saveRecord(colName, arrKey, editId, payload) {
-      if (editId) {
-        if (isFirebaseOnline && db && !editId.startsWith("d") && !editId.startsWith("loc_")) {
-          try { await updateDoc(doc(db, colName, editId), payload); } catch (e) { console.warn(e); }
-        }
-        const i = state[arrKey].findIndex(x => x.id === editId);
-        if (i >= 0) state[arrKey][i] = { id: editId, ...payload };
-      } else {
-        let newId = "loc_" + Date.now() + "_" + Math.floor(Math.random() * 999);
-        if (isFirebaseOnline && db) {
-          try {
-            const ref = await addDoc(collection(db, colName), payload);
-            newId = ref.id;
-          } catch (e) { console.warn(e); }
-        }
-        state[arrKey].unshift({ id: newId, ...payload });
-      }
-      saveLocalCache();
-      renderDashboard();
-      renderMaterials();
-      renderLeaderboard();
-      renderAdminAll();
-    }
+    const stepIndex = { 'Menunggu': 0, 'Diproses': 1, 'Selesai': 2, 'Dibatalkan': -1 }[o.status] ?? 0;
+    const statusDesc = {
+      'Menunggu': 'Pesanan diterima sistem, menunggu konfirmasi kasir.',
+      'Diproses': 'Pesanan Anda sedang disiapkan oleh dapur & barista.',
+      'Selesai': 'Pesanan telah selesai & siap dinikmati!',
+      'Dibatalkan': 'Pesanan ini telah dibatalkan.'
+    }[o.status];
 
-    async function deleteRecord(colName, arrKey, id) {
-      if (isFirebaseOnline && db && !id.startsWith("d") && !id.startsWith("loc_") && !id.startsWith("lb_")) {
-        try { await deleteDoc(doc(db, colName, id)); } catch (e) { console.warn(e); }
-      }
-      state[arrKey] = state[arrKey].filter(x => x.id !== id);
-      saveLocalCache();
-      renderDashboard();
-      renderMaterials();
-      renderLeaderboard();
-      renderAdminAll();
-    }
+    return `
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('history')">←</button>
+            <h2>Status Pesanan</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn" onclick="openReceipt('${o.id}')">🧾 Struk PDF</button>
+          </div>
+        </header>
 
-    // ---- CRUD SOAL ----
-    async function saveQuestion(e) {
-      e.preventDefault();
-      const editId = document.getElementById("editQId").value;
-      await saveRecord("questions", "questions", editId, {
-        question: document.getElementById("inQText").value.trim(),
-        optionA: document.getElementById("inQA").value.trim(),
-        optionB: document.getElementById("inQB").value.trim(),
-        optionC: document.getElementById("inQC").value.trim(),
-        optionD: document.getElementById("inQD").value.trim(),
-        correct: document.getElementById("inQCorrect").value
-      });
-      resetQuestionForm();
-      showToast(editId ? "Soal berhasil diperbarui!" : "Soal baru ditambahkan!");
-    }
-    function editQuestion(id) {
-      const q = state.questions.find(x => x.id === id);
-      if (!q) return;
-      document.getElementById("editQId").value = q.id;
-      document.getElementById("inQText").value = q.question;
-      document.getElementById("inQA").value = q.optionA;
-      document.getElementById("inQB").value = q.optionB;
-      document.getElementById("inQC").value = q.optionC;
-      document.getElementById("inQD").value = q.optionD;
-      document.getElementById("inQCorrect").value = q.correct || "A";
-      document.getElementById("qFormTitle").textContent = "✏️ Edit Soal";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    function resetQuestionForm() {
-      document.getElementById("editQId").value = "";
-      ["inQText", "inQA", "inQB", "inQC", "inQD"].forEach(i => document.getElementById(i).value = "");
-      document.getElementById("inQCorrect").value = "A";
-      document.getElementById("qFormTitle").textContent = "➕ Tambah Soal Baru";
-    }
-    async function deleteQuestion(id) {
-      if (!confirm("Hapus soal ini?")) return;
-      await deleteRecord("questions", "questions", id);
-      showToast("Soal dihapus!");
-    }
-    async function deleteAllQuestions() {
-      if (!confirm("Yakin hapus SEMUA soal?")) return;
-      for (const q of [...state.questions]) await deleteRecord("questions", "questions", q.id);
-      showToast("Semua soal berhasil dihapus!");
-    }
+        <div class="app-body">
+          <div class="card mb-12" style="text-align:center;background:linear-gradient(180deg, #FFFDF9, #FBF4EB);">
+            <div style="width:54px;height:54px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:26px;background:${o.status==='Dibatalkan'?'var(--red-100)':'var(--green-100)'};">
+              ${o.status === 'Dibatalkan' ? '❌' : '✅'}
+            </div>
+            <h3 style="font-size:17px;font-weight:800;color:var(--coffee-900);">
+              ${o.status === 'Dibatalkan' ? 'Pesanan Dibatalkan' : 'Pesanan Berhasil Dibuat!'}
+            </h3>
+            <p class="text-muted" style="margin-top:4px;">${statusDesc}</p>
+          </div>
 
-    // ---- CRUD PENGUMUMAN ----
-    async function saveAnnouncement(e) {
-      e.preventDefault();
-      const editId = document.getElementById("editAId").value;
-      await saveRecord("announcements", "announcements", editId, {
-        title: document.getElementById("inATitle").value.trim(),
-        date: document.getElementById("inADate").value.trim(),
-        content: document.getElementById("inAContent").value.trim()
-      });
-      resetAnnouncementForm();
-      showToast("Pengumuman disimpan!");
-    }
-    function editAnnouncement(id) {
-      const a = state.announcements.find(x => x.id === id);
-      if (!a) return;
-      document.getElementById("editAId").value = a.id;
-      document.getElementById("inATitle").value = a.title;
-      document.getElementById("inADate").value = a.date;
-      document.getElementById("inAContent").value = a.content;
-      document.getElementById("aFormTitle").textContent = "✏️ Edit Pengumuman";
-    }
-    function resetAnnouncementForm() {
-      document.getElementById("editAId").value = "";
-      ["inATitle", "inADate", "inAContent"].forEach(i => document.getElementById(i).value = "");
-      document.getElementById("aFormTitle").textContent = "➕ Tambah Pengumuman";
-    }
-    async function deleteAnnouncement(id) {
-      if (!confirm("Hapus pengumuman ini?")) return;
-      await deleteRecord("announcements", "announcements", id);
-      showToast("Pengumuman dihapus!");
-    }
+          <div class="card mb-12">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="text-muted">No. Pesanan</span>
+              <strong>#${escapeHtml(o.id)}</strong>
+            </div>
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="text-muted">Pemesan</span>
+              <strong>${escapeHtml(o.customerName)}</strong>
+            </div>
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="text-muted">Total Pembayaran</span>
+              <strong style="color:var(--coffee-700);">${rp(o.total)}</strong>
+            </div>
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="text-muted">Metode</span>
+              <strong>${o.method === 'Dine In' ? 'Makan di Tempat' : 'Bawa Pulang'}</strong>
+            </div>
+            ${o.method === 'Dine In' ? `
+              <div class="flex-between" style="margin-bottom:8px;">
+                <span class="text-muted">Meja</span>
+                <strong>${escapeHtml(o.table)}</strong>
+              </div>
+            ` : ''}
+            <div class="flex-between">
+              <span class="text-muted">Status Saat Ini</span>
+              ${statusBadge(o.status)}
+            </div>
+          </div>
 
-    // ---- CRUD MATERI ----
-    async function saveMaterial(e) {
-      e.preventDefault();
-      const editId = document.getElementById("editMId").value;
-      await saveRecord("materials", "materials", editId, {
-        category: document.getElementById("inMCat").value.trim(),
-        title: document.getElementById("inMTitle").value.trim(),
-        description: document.getElementById("inMDesc").value.trim(),
-        link: document.getElementById("inMLink").value.trim()
-      });
-      resetMaterialForm();
-      showToast("Materi disimpan!");
-    }
-    function editMaterial(id) {
-      const m = state.materials.find(x => x.id === id);
-      if (!m) return;
-      document.getElementById("editMId").value = m.id;
-      document.getElementById("inMCat").value = m.category;
-      document.getElementById("inMTitle").value = m.title;
-      document.getElementById("inMDesc").value = m.description;
-      document.getElementById("inMLink").value = m.link;
-      document.getElementById("mFormTitle").textContent = "✏️ Edit Materi Belajar";
-    }
-    function resetMaterialForm() {
-      document.getElementById("editMId").value = "";
-      ["inMCat", "inMTitle", "inMDesc", "inMLink"].forEach(i => document.getElementById(i).value = "");
-      document.getElementById("mFormTitle").textContent = "➕ Tambah Materi Belajar";
-    }
-    async function deleteMaterial(id) {
-      if (!confirm("Hapus materi ini?")) return;
-      await deleteRecord("materials", "materials", id);
-      showToast("Materi dihapus!");
-    }
+          <div class="card mb-12">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:6px;">Progres Pesanan (Real-Time)</h3>
+            ${o.status === 'Dibatalkan' ? `
+              <div class="timeline">
+                <div class="tl-step cancel">
+                  <div class="tl-dot">✕</div>
+                  <div>
+                    <div class="tl-title">Pesanan Dibatalkan</div>
+                    <div class="tl-sub">Silakan buat pesanan baru atau hubungi kasir.</div>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="timeline">
+                <div class="tl-step ${stepIndex > 0 ? 'done' : 'active'}">
+                  <div class="tl-dot">${stepIndex > 0 ? '✓' : '1'}</div>
+                  <div>
+                    <div class="tl-title">Menunggu Konfirmasi</div>
+                    <div class="tl-sub">Pesanan masuk ke layar kasir Rumah Kopi Teras Tondano.</div>
+                  </div>
+                </div>
+                <div class="tl-step ${stepIndex > 1 ? 'done' : stepIndex === 1 ? 'active' : ''}">
+                  <div class="tl-dot">${stepIndex > 1 ? '✓' : '2'}</div>
+                  <div>
+                    <div class="tl-title">Sedang Diproses</div>
+                    <div class="tl-sub">Pesanan Anda sedang disiapkan oleh dapur & barista.</div>
+                  </div>
+                </div>
+                <div class="tl-step ${stepIndex === 2 ? 'done' : ''}">
+                  <div class="tl-dot">${stepIndex === 2 ? '✓' : '3'}</div>
+                  <div>
+                    <div class="tl-title">Pesanan Selesai</div>
+                    <div class="tl-sub">Siap diantar ke meja / diambil di konter.</div>
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
 
-    // ---- CRUD LEADERBOARD ----
-    async function deleteLeaderboardItem(id) {
-      if (!confirm("Hapus skor siswa ini?")) return;
-      await deleteRecord("leaderboard", "leaderboard", id);
-      showToast("Skor dihapus!");
-    }
-    async function resetLeaderboard() {
-      if (!confirm("Reset SEMUA skor Leaderboard?")) return;
-      for (const l of [...state.leaderboard]) await deleteRecord("leaderboard", "leaderboard", l.id);
-      showToast("Leaderboard berhasil di-reset!");
-    }
+          <div class="card mb-12">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">Rincian Item</h3>
+            ${o.items.map(it => `
+              <div class="flex-between" style="font-size:13px;margin-bottom:5px;">
+                <span>${it.qty}x ${escapeHtml(it.name)}</span>
+                <span class="text-bold">${rp(it.price * it.qty)}</span>
+              </div>
+            `).join('')}
+          </div>
 
-    // ---- UPLOAD OTOMATIS 1-KLIK KE FIREBASE ----
-    async function seedToFirebase() {
-      if (!db) return showToast("Firebase belum aktif.");
-      if (!confirm("Upload semua Soal, Pengumuman, dan Materi yang ada saat ini ke Firebase Firestore?")) return;
-      showToast("⏳ Mengunggah data ke Firebase...");
-      try {
-        for (const q of state.questions) {
-          const { id, ...data } = q;
-          await addDoc(collection(db, "questions"), data);
-        }
-        for (const a of state.announcements) {
-          const { id, ...data } = a;
-          await addDoc(collection(db, "announcements"), data);
-        }
-        for (const m of state.materials) {
-          const { id, ...data } = m;
-          await addDoc(collection(db, "materials"), data);
-        }
-        isFirebaseOnline = true;
-        await refreshAllData();
-        showToast("✅ Semua data berhasil masuk ke Firebase!");
-      } catch (err) {
-        alert("Gagal upload ke Firebase: " + err.message + "\n\nPastikan Firestore Rules sudah diubah dan klik Publish.");
-      }
-    }
+          <button class="btn btn-outline" onclick="goCust('home')">← Kembali ke Beranda</button>
+        </div>
+      </div>
+    `;
+  }
 
-    function restoreDefaultData() {
-      if (!confirm("Kembalikan 20 Soal, 3 Pengumuman, dan 6 Materi bawaan ke tampilan lokal?")) return;
-      state.questions = structuredClone(DEFAULT_QUESTIONS);
-      state.announcements = structuredClone(DEFAULT_ANNOUNCEMENTS);
-      state.materials = structuredClone(DEFAULT_MATERIALS);
-      saveLocalCache();
-      renderDashboard();
-      renderMaterials();
-      renderAdminAll();
-      showToast("Data bawaan berhasil dikembalikan!");
-    }
-
-    // Expose ke window untuk onclick HTML
-    Object.assign(window, {
-      backToDashboard, confirmBack, openProfileModal, closeModal, saveProfile,
-      startQuiz, selectQuizOption, nextQuestion,
-      startGame, selectGameOption,
-      showLeaderboard, showMaterials, refreshAllData,
-      openAdminAuth, submitAdminLogin, logoutAdmin, switchAdminTab,
-      saveQuestion, editQuestion, resetQuestionForm, deleteQuestion, deleteAllQuestions,
-      saveAnnouncement, editAnnouncement, resetAnnouncementForm, deleteAnnouncement,
-      saveMaterial, editMaterial, resetMaterialForm, deleteMaterial,
-      deleteLeaderboardItem, resetLeaderboard, seedToFirebase, restoreDefaultData
+  // 7. RIWAYAT PESANAN PELANGGAN
+  if (s === 'history') {
+    const tab = ui.historyTab;
+    const baseList = getCustomerOrders();
+    const filtered = baseList.filter(o => {
+      if (tab === 'Semua') return true;
+      if (tab === 'Diproses') return o.status === 'Diproses' || o.status === 'Menunggu';
+      return o.status === tab;
     });
 
-    // STARTUP
-    updateUserBadge();
-    refreshAllData();
-  </script>
+    return `
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('home')">←</button>
+            <div>
+              <h2>Pesanan Saya</h2>
+              <span class="header-sub">${escapeHtml(session.name)}</span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="tabs">
+            ${['Semua', 'Diproses', 'Selesai', 'Dibatalkan'].map(t =>
+              `<button class="tab-pill ${tab===t?'active':''}" onclick="ui.historyTab='${t}';render();">${t}</button>`
+            ).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="empty-state">
+              <div class="empty-ic">🧾</div>
+              <div class="text-bold">Belum ada pesanan atas nama ${escapeHtml(session.name)}</div>
+              <p class="text-muted mt-8">Mulai pesan menu favorit Anda dari tab Beranda atau Menu.</p>
+              <button class="btn btn-primary mt-16" style="max-width:210px;" onclick="goCust('menu')">Pesan Sekarang</button>
+            </div>
+          ` : filtered.map(o => `
+            <div class="order-card" onclick="openOrderStatus('${o.id}')">
+              <div class="flex-between">
+                <strong style="font-size:14px;color:var(--coffee-900);">#${escapeHtml(o.id)}</strong>
+                ${statusBadge(o.status)}
+              </div>
+              <div class="text-muted" style="margin:4px 0 8px;">${escapeHtml(o.dateLabel)} • ${escapeHtml(o.method)}</div>
+              <div class="flex-between" style="padding-top:8px;border-top:1px solid var(--gray-100);">
+                <span style="font-size:12px;color:var(--gray-600);">${o.items.length} jenis item</span>
+                <strong style="color:var(--coffee-700);">${rp(o.total)}</strong>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${renderCustomerBottomNav('history')}
+      </div>
+    `;
+  }
+}
+
+// ===== RENDERER 3: ADMIN APPLICATION =====
+function renderAdminBottomNav(active) {
+  const pendingCount = state.orders.filter(o => o.status === 'Menunggu' || o.status === 'Diproses').length;
+  return `
+    <nav class="bottom-nav">
+      <button class="nav-item ${active==='dashboard'?'active':''}" onclick="goAdmin('dashboard')">
+        <span class="nav-icon">📊</span><span>Dashboard</span>
+      </button>
+      <button class="nav-item ${active==='orders'?'active':''}" onclick="goAdmin('orders')">
+        <span class="nav-icon">📦</span><span>Pesanan</span>
+        ${pendingCount > 0 ? `<span class="nav-badge">${pendingCount}</span>` : ''}
+      </button>
+      <button class="nav-item ${active==='menus'?'active':''}" onclick="goAdmin('menus')">
+        <span class="nav-icon">🍽️</span><span>Menu</span>
+      </button>
+      <button class="nav-item ${active==='reports'?'active':''}" onclick="goAdmin('reports')">
+        <span class="nav-icon">📈</span><span>Laporan</span>
+      </button>
+      <button class="nav-item ${active==='settings'?'active':''}" onclick="goAdmin('settings')">
+        <span class="nav-icon">⚙️</span><span>Pengaturan</span>
+      </button>
+    </nav>
+  `;
+}
+
+function renderAdminApp() {
+  const s = ui.adminScreen;
+
+  // 1. DASHBOARD ADMIN
+  if (s === 'dashboard') {
+    const activeOrdersCount = state.orders.filter(o => o.status === 'Menunggu' || o.status === 'Diproses').length;
+    const activeMenusCount = state.menus.filter(m => m.active).length;
+    const validOrders = state.orders.filter(o => o.status !== 'Dibatalkan');
+    const totalRevenue = validOrders.reduce((sum, o) => sum + o.total, 0);
+
+    return `
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <span style="font-size:22px;">🛡️</span>
+            <div>
+              <h2>TerasFood Admin</h2>
+              <span class="header-sub">${escapeHtml(state.store.name)}</span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn" onclick="ui.soundEnabled=!ui.soundEnabled; render();" title="Suara Notifikasi">
+              ${ui.soundEnabled ? '🔔' : '🔕'}
+            </button>
+            <button class="header-btn" onclick="goAdmin('settings')">
+              <span class="${state.store.isOpen ? 'dot-open' : 'dot-closed'}"></span>
+              ${state.store.isOpen ? 'Buka' : 'Tutup'}
+            </button>
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="hero-card" style="padding:18px;">
+            <div class="hero-greeting">Halo, ${escapeHtml(state.adminAccount.name)}!</div>
+            <div style="font-size:15.5px;font-weight:800;">Panel Kasir & Operasional Real-Time</div>
+            <div class="mt-8">
+              <span class="store-pill">
+                <span class="${firebaseConnected ? 'dot-open' : 'dot-closed'}"></span>
+                ${firebaseConnected ? 'Firebase Cloud Terhubung' : 'Sinkronisasi Lokal'}
+              </span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card" style="cursor:pointer;" onclick="goAdmin('orders');">
+              <div class="stat-label">Total Transaksi</div>
+              <div class="stat-val">${validOrders.length}</div>
+              <div class="stat-sub">Pesanan aktif/selesai</div>
+            </div>
+            <div class="stat-card" style="cursor:pointer;" onclick="goAdmin('reports');">
+              <div class="stat-label">Total Omzet</div>
+              <div class="stat-val" style="font-size:17px;">${rp(totalRevenue)}</div>
+              <div class="stat-sub">Terekam real-time</div>
+            </div>
+            <div class="stat-card" style="cursor:pointer;" onclick="ui.adminOrderTab='Menunggu'; goAdmin('orders');">
+              <div class="stat-label">Perlu Diproses</div>
+              <div class="stat-val" style="color:var(--amber-500);">${activeOrdersCount}</div>
+              <div class="stat-sub" style="color:var(--gray-600);">Antrean dapur/kasir</div>
+            </div>
+            <div class="stat-card" style="cursor:pointer;" onclick="goAdmin('menus');">
+              <div class="stat-label">Menu Tersedia</div>
+              <div class="stat-val">${activeMenusCount}</div>
+              <div class="stat-sub" style="color:var(--gray-600);">dari ${state.menus.length} item</div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h3>Pesanan Masuk Terbaru</h3>
+            <button class="section-link" onclick="goAdmin('orders')">Kelola Semua →</button>
+          </div>
+
+          ${state.orders.slice(0, 6).map(o => `
+            <div class="order-card" onclick="openAdminOrder('${o.id}')">
+              <div class="flex-between">
+                <div>
+                  <strong style="font-size:14px;">#${escapeHtml(o.id)} — ${escapeHtml(o.customerName)}</strong>
+                  <div class="text-muted" style="margin-top:2px;">
+                    ${escapeHtml(o.method)}${o.method==='Dine In'?' • '+escapeHtml(o.table):''} • ${escapeHtml(o.dateLabel)}
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-weight:800;color:var(--coffee-700);margin-bottom:4px;">${rp(o.total)}</div>
+                  ${statusBadge(o.status)}
+                </div>
+              </div>
+              ${o.status === 'Menunggu' ? `
+                <div class="flex-gap mt-8" style="justify-content:flex-end;padding-top:8px;border-top:1px solid var(--gray-100);">
+                  <button class="btn btn-amber btn-sm" onclick="quickAdvanceOrder('${o.id}', 'Diproses', event)">✓ Terima & Proses</button>
+                </div>
+              ` : o.status === 'Diproses' ? `
+                <div class="flex-gap mt-8" style="justify-content:flex-end;padding-top:8px;border-top:1px solid var(--gray-100);">
+                  <button class="btn btn-success btn-sm" onclick="quickAdvanceOrder('${o.id}', 'Selesai', event)">✓ Tandai Selesai</button>
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+        ${renderAdminBottomNav('dashboard')}
+      </div>
+    `;
+  }
+
+  // 2. KELOLA PESANAN
+  if (s === 'orders') {
+    const tab = ui.adminOrderTab;
+    const q = ui.adminOrderSearch.toLowerCase();
+    const filtered = state.orders.filter(o => {
+      const matchTab = tab === 'Semua' || o.status === tab;
+      const matchQ = !q || o.id.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q);
+      return matchTab && matchQ;
+    });
+
+    return `
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
+            <h2>Kelola Pesanan</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="search-box">
+            <span>🔍</span>
+            <input id="adminOrderSearchInput" type="text" placeholder="Cari nomor pesanan (#TRS...) atau nama pelanggan..." value="${escapeHtml(ui.adminOrderSearch)}"
+                   oninput="ui.adminOrderSearch=this.value; render();" />
+          </div>
+
+          <div class="tabs">
+            ${['Semua', 'Menunggu', 'Diproses', 'Selesai', 'Dibatalkan'].map(t =>
+              `<button class="tab-pill ${tab===t?'active':''}" onclick="ui.adminOrderTab='${t}';render();">${t}</button>`
+            ).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="empty-state">
+              <div class="empty-ic">📦</div>
+              <div class="text-bold">Tidak ada pesanan ditemukan</div>
+            </div>
+          ` : filtered.map(o => `
+            <div class="order-card" onclick="openAdminOrder('${o.id}')">
+              <div class="flex-between">
+                <strong style="font-size:14.5px;color:var(--coffee-900);">#${escapeHtml(o.id)} • ${escapeHtml(o.customerName)}</strong>
+                ${statusBadge(o.status)}
+              </div>
+              <div class="text-muted" style="margin:5px 0 8px;">
+                ${escapeHtml(o.method)}${o.method==='Dine In'?' ('+escapeHtml(o.table)+')':''} • ${escapeHtml(o.payment)}
+              </div>
+              <div class="flex-between" style="padding-top:8px;border-top:1px solid var(--gray-100);">
+                <span style="font-size:12px;color:var(--gray-600);">${escapeHtml(o.dateLabel)}</span>
+                <strong style="color:var(--coffee-700);font-size:14px;">${rp(o.total)}</strong>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${renderAdminBottomNav('orders')}
+      </div>
+    `;
+  }
+
+  // 3. DETAIL PESANAN ADMIN
+  if (s === 'orderDetail') {
+    const o = state.orders.find(x => x.id === ui.activeOrderId) || state.orders[0];
+    if (!o) return `<div class="app-shell"><div class="app-body"><div class="empty-state">Belum ada pesanan.</div></div></div>`;
+
+    return `
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('orders')">←</button>
+            <h2>Detail Pesanan #${escapeHtml(o.id)}</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn" onclick="openReceipt('${o.id}')">🖨️ Cetak Struk</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="card mb-12">
+            <div class="flex-between">
+              <div>
+                <div style="font-size:15.5px;font-weight:800;color:var(--coffee-900);">Pesanan #${escapeHtml(o.id)}</div>
+                <div style="font-size:14px;font-weight:700;color:var(--coffee-700);margin-top:2px;">${escapeHtml(o.customerName)}</div>
+              </div>
+              ${statusBadge(o.status)}
+            </div>
+            <div class="text-muted mt-8" style="line-height:1.65;">
+              ✉️ Email: <strong>${escapeHtml(o.customerEmail || '-')}</strong><br/>
+              📞 No. HP: <strong>${escapeHtml(o.phone || '-')}</strong><br/>
+              🍽️ Metode: <strong>${o.method === 'Dine In' ? 'Makan di Tempat (Dine In)' : 'Bawa Pulang (Take Away)'}</strong>
+              ${o.method === 'Dine In' ? `<br/>🪑 Meja: <strong>${escapeHtml(o.table)}</strong>` : ''}<br/>
+              💳 Pembayaran: <strong>${escapeHtml(o.payment)}</strong>
+            </div>
+          </div>
+
+          <div class="card mb-12">
+            <h3 style="font-size:14.5px;font-weight:800;margin-bottom:10px;">Item Pesanan</h3>
+            ${o.items.map(it => `
+              <div class="flex-between" style="padding:7px 0;border-bottom:1px solid var(--gray-100);">
+                <div>
+                  <div style="font-size:13.5px;font-weight:700;">${escapeHtml(it.name)}</div>
+                  <div class="text-muted">${it.qty}x @ ${rp(it.price)}${it.note ? ' • ' + escapeHtml(it.note) : ''}</div>
+                </div>
+                <strong style="font-size:13.5px;">${rp(it.price * it.qty)}</strong>
+              </div>
+            `).join('')}
+            <div class="flex-between mt-12">
+              <span class="text-bold">Total Pembayaran</span>
+              <span class="price-lg">${rp(o.total)}</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:14.5px;font-weight:800;margin-bottom:10px;">Update Status Pesanan</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+              ${[
+                ['Menunggu', 'Pesanan baru masuk antrean'],
+                ['Diproses', 'Sedang dimasak / diracik oleh dapur'],
+                ['Selesai', 'Pesanan selesai diantar / diambil'],
+                ['Dibatalkan', 'Batalkan pesanan ini']
+              ].map(([val, desc]) => `
+                <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid ${o.status===val?'var(--coffee-700)':'var(--gray-200)'};background:${o.status===val?'var(--coffee-100)':'#fff'};border-radius:11px;cursor:pointer;">
+                  <input type="radio" name="adminStatusRadio" value="${val}" ${o.status===val?'checked':''} style="accent-color:var(--coffee-800);width:16px;height:16px;" />
+                  <div>
+                    <div style="font-size:13px;font-weight:700;">${val}</div>
+                    <div style="font-size:11px;color:var(--gray-600);">${desc}</div>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+            <button class="btn btn-primary" onclick="updateOrderStatus('${o.id}')">✓ Simpan Perubahan Status</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 4. KELOLA MENU ADMIN
+  if (s === 'menus') {
+    const q = ui.adminMenuSearch.toLowerCase();
+    const list = state.menus.filter(m => m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q));
+
+    return `
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
+            <h2>Kelola Menu</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn" style="background:var(--amber-500);border-color:var(--amber-500);" onclick="openAddMenuForm()">+ Tambah</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="search-box">
+            <span>🔍</span>
+            <input id="adminSearchInput" type="text" placeholder="Cari menu..." value="${escapeHtml(ui.adminMenuSearch)}"
+                   oninput="ui.adminMenuSearch=this.value; render();" />
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            ${list.map(m => `
+              <div class="card" style="padding:12px;opacity:${m.active?1:0.65};">
+                <div class="flex-between" style="align-items:flex-start;">
+                  <div class="flex-gap" style="align-items:center;">
+                    <div class="menu-row-thumb" style="width:52px;height:52px;font-size:25px;background:${m.bg};">${m.icon}</div>
+                    <div>
+                      <div class="menu-title">${escapeHtml(m.name)}</div>
+                      <div class="menu-price">${rp(m.price)} <span class="badge badge-neutral" style="margin-left:4px;">${escapeHtml(m.category)}</span></div>
+                    </div>
+                  </div>
+                  <label class="switch" title="Aktifkan/Nonaktifkan menu">
+                    <input type="checkbox" ${m.active?'checked':''} onchange="toggleMenuActive('${m.id}')" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="flex-gap mt-8" style="justify-content:flex-end;padding-top:8px;border-top:1px solid var(--gray-100);">
+                  <button class="btn btn-outline btn-sm" onclick="openEditMenuForm('${m.id}')">✏️ Edit</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteMenu('${m.id}')">🗑️ Hapus</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        ${renderAdminBottomNav('menus')}
+      </div>
+    `;
+  }
+
+  // 5. TAMBAH / EDIT MENU
+  if (s === 'menuForm') {
+    const editing = ui.editingMenuId ? state.menus.find(x => x.id === ui.editingMenuId) : null;
+    const icons = ['🍛', '🍜', '🍌', '🧋', '☕', '🍗', '🍟', '🥤', '🍰', '🥪', '🍲', '🍵'];
+
+    return `
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('menus')">←</button>
+            <h2>${editing ? 'Edit Menu' : 'Tambah Menu Baru'}</h2>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <form class="card" onsubmit="saveMenuForm(event)">
+            <div class="form-group">
+              <label class="form-label">Nama Menu</label>
+              <input id="mfName" class="form-input" placeholder="Contoh: Nasi Goreng Spesial" value="${editing ? escapeHtml(editing.name) : ''}" required />
+            </div>
+
+            <div class="option-grid" style="margin-bottom:12px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Kategori</label>
+                <select id="mfCat" class="form-select">
+                  ${['Makanan', 'Minuman', 'Cemilan'].map(c =>
+                    `<option value="${c}" ${editing && editing.category===c?'selected':''}>${c}</option>`
+                  ).join('')}
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Harga (Rp)</label>
+                <input id="mfPrice" type="number" min="1000" step="500" class="form-input" placeholder="25000" value="${editing ? editing.price : ''}" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Ikon Visual Menu</label>
+              <select id="mfIcon" class="form-select">
+                ${icons.map(ic => `<option value="${ic}" ${editing && editing.icon===ic?'selected':''}>${ic} Ikon ${ic}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Deskripsi</label>
+              <textarea id="mfDesc" class="form-textarea" placeholder="Jelaskan bahan & cita rasa menu...">${editing ? escapeHtml(editing.desc) : ''}</textarea>
+            </div>
+
+            <div class="flex-between mb-12">
+              <span style="font-size:13px;font-weight:600;">Tampilkan di Menu Rekomendasi</span>
+              <label class="switch">
+                <input id="mfRec" type="checkbox" ${!editing || editing.recommended ? 'checked' : ''} />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="flex-between mb-12">
+              <span style="font-size:13px;font-weight:600;">Status Menu Aktif (Tersedia)</span>
+              <label class="switch">
+                <input id="mfActive" type="checkbox" ${!editing || editing.active ? 'checked' : ''} />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-8">💾 Simpan Menu</button>
+          </form>
+        </div>
+      </div>
+    `;
+  }
+
+  // 6. LAPORAN PENJUALAN
+  if (s === 'reports') {
+    const p = ui.reportPeriod;
+    const validOrders = state.orders.filter(o => o.status !== 'Dibatalkan');
+    const liveRev = validOrders.reduce((sum, o) => sum + o.total, 0);
+    const liveExtra = Math.max(0, liveRev - 93000);
+
+    const presets = {
+      hari: {
+        total: liveRev,
+        trx: validOrders.length,
+        bars: [
+          ['09:00', 110], ['11:00', 165], ['13:00', 220],
+          ['15:00', 140], ['17:00', 190], ['20:00', Math.max(93, Math.round(liveRev/1000))]
+        ]
+      },
+      minggu: {
+        total: 2480000 + liveExtra,
+        trx: 78 + Math.max(0, validOrders.length - 3),
+        bars: [
+          ['Sen', 290], ['Sel', 320], ['Rab', 275], ['Kam', 360],
+          ['Jum', 440], ['Sab', 510], ['Min', 485 + Math.round(liveExtra/1000)]
+        ]
+      },
+      bulan: {
+        total: 4250000 + liveExtra,
+        trx: 146 + Math.max(0, validOrders.length - 3),
+        bars: [
+          ['Mg 1', 920], ['Mg 2', 1080], ['Mg 3', 1010], ['Mg 4', 1240 + Math.round(liveExtra/1000)]
+        ]
+      }
+    };
+    const cur = presets[p];
+    const maxVal = Math.max(...cur.bars.map(b => b[1]), 1);
+
+    const soldMap = {};
+    state.menus.forEach(m => soldMap[m.id] = { name: m.name, icon: m.icon, qty: m.soldBase || 0, rev: (m.soldBase || 0) * m.price });
+    validOrders.forEach(o => {
+      o.items.forEach(it => {
+        if (!soldMap[it.menuId]) soldMap[it.menuId] = { name: it.name, icon: '🍽️', qty: 0, rev: 0 };
+        soldMap[it.menuId].qty += it.qty;
+        soldMap[it.menuId].rev += it.price * it.qty;
+      });
+    });
+    const topMenus = Object.values(soldMap).sort((a, b) => b.qty - a.qty).slice(0, 4);
+
+    return `
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
+            <h2>Laporan Penjualan</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn" onclick="exportReportCSV()">⬇ Export CSV</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="tabs">
+            <button class="tab-pill ${p==='hari'?'active':''}" onclick="ui.reportPeriod='hari';render();">Hari Ini (Live)</button>
+            <button class="tab-pill ${p==='minggu'?'active':''}" onclick="ui.reportPeriod='minggu';render();">Minggu Ini</button>
+            <button class="tab-pill ${p==='bulan'?'active':''}" onclick="ui.reportPeriod='bulan';render();">Bulan Ini</button>
+          </div>
+
+          <div class="hero-card" style="padding:18px;">
+            <div class="hero-greeting">Total Pendapatan (${p === 'hari' ? 'Hari Ini' : p === 'minggu' ? 'Minggu Ini' : 'Bulan Ini'})</div>
+            <div style="font-size:26px;font-weight:800;margin:4px 0;">${rp(cur.total)}</div>
+            <div class="store-pill">🧾 ${cur.trx} Total Transaksi Berhasil</div>
+          </div>
+
+          <div class="card mb-12">
+            <div class="flex-between">
+              <h3 style="font-size:14px;font-weight:800;">Grafik Penjualan (ribuan Rp)</h3>
+              <span class="text-muted" style="font-size:11px;">Real-time</span>
+            </div>
+            <div class="chart-box">
+              ${cur.bars.map(([lbl, val]) => {
+                const pct = Math.max(10, Math.round((val / maxVal) * 100));
+                return `
+                  <div class="chart-col">
+                    <span class="chart-val">${val}k</span>
+                    <div class="chart-bar-wrap">
+                      <div class="chart-bar" style="height:${pct}%;" title="${lbl}: Rp${val}.000"></div>
+                    </div>
+                    <span class="chart-lbl">${lbl}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">🏆 Menu Terlaris</h3>
+            ${topMenus.map((m, i) => `
+              <div class="flex-between" style="padding:8px 0;border-bottom:${i<topMenus.length-1?'1px solid var(--gray-100)':'none'};">
+                <div class="flex-gap">
+                  <span style="width:24px;height:24px;border-radius:7px;background:var(--coffee-100);color:var(--coffee-800);display:grid;place-items:center;font-size:12px;font-weight:800;">${i+1}</span>
+                  <span style="font-size:18px;">${m.icon}</span>
+                  <div>
+                    <div style="font-size:13px;font-weight:700;">${escapeHtml(m.name)}</div>
+                    <div class="text-muted" style="font-size:11px;">${m.qty} porsi terjual</div>
+                  </div>
+                </div>
+                <strong style="font-size:12.5px;color:var(--coffee-700);">${rp(m.rev)}</strong>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        ${renderAdminBottomNav('reports')}
+      </div>
+    `;
+  }
+
+  // 7. PENGATURAN TOKO & ADMIN
+  if (s === 'settings') {
+    const open = ui.openSetting;
+    const toggleAcc = (key) => { ui.openSetting = (ui.openSetting === key ? null : key); render(); };
+    window._toggleAcc = toggleAcc;
+
+    return `
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
+            <h2>Pengaturan Toko</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="card mb-12">
+            <div class="flex-between">
+              <div>
+                <div style="font-size:14.5px;font-weight:800;">Status Operasional: <span style="color:${state.store.isOpen?'var(--green-600)':'var(--red-600)'};">${state.store.isOpen ? 'BUKA' : 'TUTUP'}</span></div>
+                <div class="text-muted" style="font-size:12px;">Jika ditutup, pelanggan tidak dapat membuat pesanan baru.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" ${state.store.isOpen?'checked':''} onchange="toggleStoreOpen()" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Info Rumah Kopi -->
+          <div class="setting-item">
+            <button class="setting-head" onclick="_toggleAcc('info')">
+              <span class="setting-head-left"><span>🏪</span> Info Rumah Kopi</span>
+              <span>${open==='info'?'▾':'▸'}</span>
+            </button>
+            ${open==='info' ? `
+              <form class="setting-panel" onsubmit="saveStoreInfo(event)">
+                <div class="form-group">
+                  <label class="form-label">Nama Toko</label>
+                  <input id="setStoreName" class="form-input" value="${escapeHtml(state.store.name)}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Alamat</label>
+                  <input id="setStoreAddr" class="form-input" value="${escapeHtml(state.store.address)}" />
+                </div>
+                <div class="option-grid">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Jam Operasional</label>
+                    <input id="setStoreHours" class="form-input" value="${escapeHtml(state.store.hours)}" />
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">No. WhatsApp</label>
+                    <input id="setStorePhone" class="form-input" value="${escapeHtml(state.store.phone)}" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm mt-8" style="width:100%;">Simpan Info Toko</button>
+              </form>
+            ` : ''}
+          </div>
+
+          <!-- Kelola Meja Dine In -->
+          <div class="setting-item">
+            <button class="setting-head" onclick="_toggleAcc('tables')">
+              <span class="setting-head-left"><span>🪑</span> Kelola Meja Dine In (${state.store.tables.filter(t=>t.active).length} Aktif)</span>
+              <span>${open==='tables'?'▾':'▸'}</span>
+            </button>
+            ${open==='tables' ? `
+              <div class="setting-panel">
+                <div class="flex-gap mb-12">
+                  <input id="newTableName" class="form-input" placeholder="Tambah meja baru (mis. Meja 07)" />
+                  <button type="button" class="btn btn-primary btn-sm" onclick="addTable()">+ Tambah</button>
+                </div>
+                ${state.store.tables.map((t, idx) => `
+                  <div class="flex-between" style="padding:7px 0;border-bottom:1px solid var(--gray-100);">
+                    <span style="font-size:13px;font-weight:600;opacity:${t.active?1:0.5};">${escapeHtml(t.name)}</span>
+                    <div class="flex-gap">
+                      <label class="switch">
+                        <input type="checkbox" ${t.active?'checked':''} onchange="toggleTable(${idx})" />
+                        <span class="slider"></span>
+                      </label>
+                      <button class="btn btn-danger btn-sm" onclick="removeTable(${idx})" title="Hapus">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Metode Pembayaran -->
+          <div class="setting-item">
+            <button class="setting-head" onclick="_toggleAcc('payments')">
+              <span class="setting-head-left"><span>💳</span> Metode Pembayaran</span>
+              <span>${open==='payments'?'▾':'▸'}</span>
+            </button>
+            ${open==='payments' ? `
+              <div class="setting-panel">
+                ${state.store.payments.map((p, idx) => `
+                  <div class="flex-between" style="padding:7px 0;border-bottom:1px solid var(--gray-100);">
+                    <span style="font-size:13px;font-weight:600;">${escapeHtml(p.name)}</span>
+                    <label class="switch">
+                      <input type="checkbox" ${p.enabled?'checked':''} onchange="togglePayment(${idx})" />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Akun & Keamanan Admin -->
+          <div class="setting-item">
+            <button class="setting-head" onclick="_toggleAcc('account')">
+              <span class="setting-head-left"><span>🔐</span> Akun & Password Admin</span>
+              <span>${open==='account'?'▾':'▸'}</span>
+            </button>
+            ${open==='account' ? `
+              <form class="setting-panel" onsubmit="saveAdminAccount(event)">
+                <div class="form-group">
+                  <label class="form-label">Nama Tampilan Admin</label>
+                  <input id="setAdmName" class="form-input" value="${escapeHtml(state.adminAccount.name)}" required />
+                </div>
+                <div class="option-grid">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Username Login</label>
+                    <input id="setAdmUsername" class="form-input" value="${escapeHtml(state.adminAccount.username)}" required />
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Password Login</label>
+                    <input id="setAdmPassword" class="form-input" value="${escapeHtml(state.adminAccount.password)}" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm mt-8" style="width:100%;">Simpan Akun Admin</button>
+              </form>
+            ` : ''}
+          </div>
+
+          <!-- Cloud Sync Firebase -->
+          <div class="setting-item">
+            <button class="setting-head" onclick="_toggleAcc('cloud')">
+              <span class="setting-head-left"><span>☁️</span> Database Cloud (Firebase RTDB)</span>
+              <span>${open==='cloud'?'▾':'▸'}</span>
+            </button>
+            ${open==='cloud' ? `
+              <div class="setting-panel">
+                <form onsubmit="updateFirebaseUrlFromSettings(event)">
+                  <div class="form-group">
+                    <label class="form-label">URL Firebase Realtime Database</label>
+                    <input id="setFbUrl" class="form-input" value="${escapeHtml(firebaseUrl)}" required />
+                  </div>
+                  <div class="flex-gap">
+                    <button type="submit" class="btn btn-primary btn-sm">Simpan & Sinkronkan</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="resetAllDataToDefault()">↺ Reset Data Awal</button>
+                  </div>
+                </form>
+              </div>
+            ` : ''}
+          </div>
+
+          <button class="btn btn-danger mt-12" onclick="logoutAccount()">
+            🚪 Keluar dari Sesi Admin
+          </button>
+        </div>
+        ${renderAdminBottomNav('settings')}
+      </div>
+    `;
+  }
+}
+
+// ===== MASTER RENDER =====
+function render() {
+  const active = document.activeElement;
+  const activeId = active && active.id ? active.id : null;
+  const selStart = active && typeof active.selectionStart === 'number' ? active.selectionStart : null;
+  const selEnd = active && typeof active.selectionEnd === 'number' ? active.selectionEnd : null;
+
+  const root = document.getElementById('appRoot');
+  if (!session) {
+    root.innerHTML = renderLoginGateway();
+  } else if (session.role === 'customer') {
+    root.innerHTML = renderCustomerApp();
+  } else {
+    root.innerHTML = renderAdminApp();
+  }
+
+  if (activeId && ['custSearchInput', 'adminSearchInput', 'adminOrderSearchInput', 'detailNoteInput'].includes(activeId)) {
+    const restored = document.getElementById(activeId);
+    if (restored) {
+      restored.focus();
+      if (selStart !== null && selEnd !== null) {
+        try { restored.setSelectionRange(selStart, selEnd); } catch (e) {}
+      }
+    }
+  }
+}
+
+// Initialize Firebase & App
+initFirebase();
+render();
+</script>
 </body>
 </html>
